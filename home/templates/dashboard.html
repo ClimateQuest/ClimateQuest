@@ -290,7 +290,7 @@
             max-width: 100%;
         }
     </style>
-    <p>{% blocktrans with weekly_klimapunkte=weekly_klimapunkte|floatformat:-4 weekly_goal=weekly_goal %}
+    <p>{% blocktrans with weekly_klimapunkte=weekly_klimapunkte|kp weekly_goal=weekly_goal %}
         {{ weekly_klimapunkte }} Klimapunkte bis zum wöchentlichen Ziel von
         {{ weekly_goal }} Klimapunkten geschafft{% endblocktrans %}</p>
     <a href="{% url 'settings_view' %}#change_goal_h3" class="redirect-link ">
@@ -435,7 +435,7 @@
     <h2>{% trans "Klimapunkte" %}</h2>
     <p data-tg-order="0"
        data-tg-tour="{% trans 'Die <b>Klimapunkte</b> geben an, wie viele Klimapunkte du insgesamt bereits gesammelt hast.' %}">
-        {% blocktrans with klimapunkte=klimapunkte|floatformat:-4 %}Du hast bereits
+        {% blocktrans with klimapunkte=klimapunkte|kp %}Du hast bereits
             {{ klimapunkte }} Klimapunkte
             gesammelt.{% endblocktrans %}</p>
     <a href="{% url 'klimapunkte_me' %}" class="redirect-link ">

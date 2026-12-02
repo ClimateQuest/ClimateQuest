@@ -19,7 +19,7 @@
             {% endfor %}
         {% endif %}
 
-        <p>{% blocktrans with all_klimapunkte=all_klimapunkte|floatformat:-4 username=username %}<strong>{{ all_klimapunkte }}</strong> Klimapunkte besitzt {{ username }}{% endblocktrans %}</p>
+        <p>{% blocktrans with all_klimapunkte=all_klimapunkte|kp username=username %}<strong>{{ all_klimapunkte }}</strong> Klimapunkte besitzt {{ username }}{% endblocktrans %}</p>
         <p><strong>#{{ worldwide_ranking_rank }}</strong> {% trans "ist" %} {{ username }} {% trans "im worldwide ranking" %}</p>
         <p>{% blocktrans with entries=hall_of_fame_entries username=username %}<strong>{{ entries }}</strong> Einträge hat {{ username}} in der Hall of Fame.{% endblocktrans %}</p>
 
@@ -61,7 +61,7 @@
                     max-width: 100%;
                 }
             </style>
-            <p>{% blocktrans with weekly_klimapunkte=weekly_klimapunkte|floatformat:-4 weekly_goal=weekly_goal %}{{ weekly_klimapunkte }} Klimapunkte bis zum wöchentlichen Ziel von {{ weekly_goal }}
+            <p>{% blocktrans with weekly_klimapunkte=weekly_klimapunkte|kp weekly_goal=weekly_goal %}{{ weekly_klimapunkte }} Klimapunkte bis zum wöchentlichen Ziel von {{ weekly_goal }}
                 Klimapunkten
                 geschafft{% endblocktrans %}</p>
 

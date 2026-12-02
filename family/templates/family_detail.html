@@ -78,9 +78,9 @@
     </script>
 
     {% if family.name != 'worldwide ranking' %}
-        <p>{% blocktrans with avg=average_klimapunkte|floatformat:-4 %}Durchschnittliche Klimapunkte:
+        <p>{% blocktrans with avg=average_klimapunkte|kp %}Durchschnittliche Klimapunkte:
             {{ avg }}{% endblocktrans %}</p>
-        <p>{% blocktrans with total=total_klimapunkte|floatformat:-4 %}Gesamte Klimapunkte:
+        <p>{% blocktrans with total=total_klimapunkte|kp %}Gesamte Klimapunkte:
             {{ total }}{% endblocktrans %}</p>
     {% endif %}
 
@@ -101,7 +101,7 @@
                     {% blocktrans with url=user_url username=member.member.username %}
                         <a href="{{ url }}">{{ username }}</a>{% endblocktrans %}</span>
                 <br>
-                <span class="fontSize-0-95em color-888">{% blocktrans with points=member.klimapunkte|floatformat:-4 %}({{ points }} Klimapunkte){% endblocktrans %}</span>
+                <span class="fontSize-0-95em color-888">{% blocktrans with points=member.klimapunkte|kp %}({{ points }} Klimapunkte){% endblocktrans %}</span>
             </li>
             <script nonce="{{ request.csp_script_nonce }}">
                 rank_span = document.getElementById("rank_{{member.member.id}}");

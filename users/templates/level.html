@@ -59,7 +59,7 @@
         {% endfor %}
     {% endif %}
 
-    <p>{% trans "Klimapunkte:" %} {{ level_data.klimapunkte|floatformat:-4 }}</p>
+    <p>{% trans "Klimapunkte:" %} {{ level_data.klimapunkte|kp }}</p>
 
     {% if level_data.info %}
         <p id="info">{{ level_data.info|safe_html }}</p>
@@ -80,7 +80,7 @@
             }
         </style>
         <p>
-            {% blocktrans with progress_percent=level_data.progress_percent klimapunkte_missing=level_data.klimapunkte_missing|floatformat:-4 %}
+            {% blocktrans with progress_percent=level_data.progress_percent klimapunkte_missing=level_data.klimapunkte_missing|kp %}
                 {{ progress_percent }} % bis zum nächsten Level geschafft. Es fehlen also noch
                 {{ klimapunkte_missing }} Klimapunkte.{% endblocktrans %}</p>
     {% endif %}
