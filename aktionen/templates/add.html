@@ -313,7 +313,7 @@
                             {
                                 id: "{{ action.id }}",
                                 name: `{% if request.LANGUAGE_CODE == 'de' %}{{ action.name }}{% else %}{{ action.name_en }}{% endif %}`,
-                                klimapunkte: `{{ action.klimapunkte|floatformat:-4 }}`,
+                                klimapunkte: `{{ action.klimapunkte|kp }}`,
                                 anmerkung: `{% if request.LANGUAGE_CODE == 'de' %}{{ action.anmerkung|safe }}{% else %}{{ action.anmerkung_en|safe }}{% endif %}`,
                                 mengebeschreibung: `{% if request.LANGUAGE_CODE == 'de' %}{{ action.mengeBeschreibung }}{% else %}{{ action.mengeBeschreibung_en }}{% endif %}`,
                                 mengebeschreibungsingular: `{% if request.LANGUAGE_CODE == 'de' %}{{ action.mengeBeschreibungSingular }}{% else %}{{ action.mengeBeschreibungSingular_en }}{% endif %}`,

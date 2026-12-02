@@ -28,7 +28,7 @@
             max-width: 100%;
         }
     </style>
-    <p>{% blocktrans with percent_done=percent_done klimapunkte_missing=klimapunkte_missing|floatformat:-4 %}
+    <p>{% blocktrans with percent_done=percent_done klimapunkte_missing=klimapunkte_missing|kp %}
         {{ percent_done }} % bis zum nächsten Credit geschafft. Dir fehlen also noch {{ klimapunkte_missing }}
         Klimapunkte.{% endblocktrans %}</p>
     <form method="post">

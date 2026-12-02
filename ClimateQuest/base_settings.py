@@ -97,13 +97,19 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "ClimateQuest.urls"
 
+# Decimals shown for Klimapunkte/CO2 values (Django floatformat semantics: -4 = up to 4, trailing zeros dropped)
+KLIMAPUNKTE_DECIMALS = -4
+
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
-            "builtins": ["core.templatetags.safe_html"],
+            "builtins": [
+                "core.templatetags.safe_html",
+                "core.templatetags.klimapunkte_format",
+            ],
             "context_processors": [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",

@@ -88,7 +88,7 @@
                 <span><span class="color-888" id="rank_{{ member.member.id }}"></span><a
                         href="{% url 'family_detail' member.member.id %}">{{ member.member.name }}</a></span>
                 <br>
-                <span class="fontSize-0-95em color-888">{% blocktrans with avg=member.klimapunkte|floatformat:-4 %}(durchschnittlich {{ avg }} Klimapunkte){% endblocktrans %}</span>
+                <span class="fontSize-0-95em color-888">{% blocktrans with avg=member.klimapunkte|kp %}(durchschnittlich {{ avg }} Klimapunkte){% endblocktrans %}</span>
             </li>
             <script nonce="{{ request.csp_script_nonce }}">
                 rank_span = document.getElementById("rank_{{member.member.id}}");
