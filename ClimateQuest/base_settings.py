@@ -98,7 +98,7 @@ MIDDLEWARE = [
 ROOT_URLCONF = "ClimateQuest.urls"
 
 # Decimals shown for Klimapunkte/CO2 values (Django floatformat semantics: -4 = up to 4, trailing zeros dropped)
-KLIMAPUNKTE_DECIMALS = 0
+KLIMAPUNKTE_DECIMALS = -2
 
 TEMPLATES = [
     {
