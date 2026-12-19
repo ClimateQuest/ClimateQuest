@@ -358,7 +358,6 @@ msgstr ""
 "        is:"
 
 #: home/templates/datenschutz.html:19
-#, fuzzy
 #| msgid "Fraqment Film GbR"
 msgid "Fraqment Film"
 msgstr "Fraqment Film"
