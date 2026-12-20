@@ -25,18 +25,42 @@ from django.urls import include, path
 from django.views.decorators.cache import cache_control, cache_page
 from django.views.generic import RedirectView, TemplateView
 
+import newsletter
 from aktionen.sitemaps import AddAktionenSitemap
-from artikel.sitemaps import AddArtikelSitemap, ArtikelDetailSitemap, ArtikelOverviewSitemap
-from community.sitemaps import AddCommunitySitemap, CommunityOverviewSitemap, JoinCommunitySitemap
+from artikel.sitemaps import (
+    AddArtikelSitemap,
+    ArtikelDetailSitemap,
+    ArtikelOverviewSitemap,
+)
+from community.sitemaps import (
+    AddCommunitySitemap,
+    CommunityOverviewSitemap,
+    JoinCommunitySitemap,
+)
 from core.localized_sitemap_helper import build_localized_sitemaps
 from events.sitemaps import AddEventSitemap, EventDetailSitemap, EventsOverviewSitemap
 from family.sitemaps import AddFamilySitemap, FamilyOverviewSitemap, JoinFamilySitemap
-from forum.sitemaps import AddForumPostSitemap, ForumOverviewSitemap, ForumPostDetailSitemap
+from forum.sitemaps import (
+    AddForumPostSitemap,
+    ForumOverviewSitemap,
+    ForumPostDetailSitemap,
+)
 from hall_of_fame.sitemaps import HallOfFameDetailSitemap
-from home.sitemaps import FeedbackSitemap, HomeSitemap, NutzungsbedingungenSitemap, SupportSitemap
+from home.sitemaps import (
+    FeedbackSitemap,
+    HomeSitemap,
+    NutzungsbedingungenSitemap,
+    SupportSitemap,
+)
 from pages.sitemaps import AknachhaltigkeitSitemap, MobileAppsSitemap
-from personals.sitemaps import LoginSitemap, PersonalSettingsSitemap, RegisterSitemap, ResetPasswordSitemap
+from personals.sitemaps import (
+    LoginSitemap,
+    PersonalSettingsSitemap,
+    RegisterSitemap,
+    ResetPasswordSitemap,
+)
 from users.sitemaps import HistorySitemap, KlimapunkteViewSitemap, LevelViewSitemap
+from newsletter.sitemaps import NewsletterSitemap
 
 raw_sitemap_classes: dict[str, type[Sitemap]] = {
     "home": HomeSitemap,
@@ -69,13 +93,15 @@ raw_sitemap_classes: dict[str, type[Sitemap]] = {
     "mobile_apps": MobileAppsSitemap,
     "aknachhaltigkeit": AknachhaltigkeitSitemap,
     "hall_of_fame_detail": HallOfFameDetailSitemap,
+    "newsletter": NewsletterSitemap,
 }
 
 sitemaps = build_localized_sitemaps(raw_sitemap_classes)
 SECONDS_PER_DAY = 24 * 60 * 60
 
 urlpatterns = [
-    # Crawler endpoints change rarely: render once a day instead of on every crawler visit.
+    # Crawler endpoints change rarely: render once a day instead of on every crawler
+    # visit.
     path(
         "sitemap.xml",
         cache_page(SECONDS_PER_DAY)(sitemap),
@@ -85,7 +111,7 @@ urlpatterns = [
     path(
         "robots.txt",
         cache_control(public=True, max_age=SECONDS_PER_DAY)(
-            TemplateView.as_view(template_name="robots.txt", content_type="text/plain")
+            TemplateView.as_view(template_name="robots.txt", content_type="text/plain"),
         ),
     ),
     path("ClimateQuestAdmin/", admin.site.urls),
@@ -100,15 +126,29 @@ urlpatterns = [
     path("forum/", include("forum.urls")),
     path("petitions/", include("petitions.urls")),
     path("hall_of_fame/", include("hall_of_fame.urls")),
+    path("newsletter/", include("newsletter.urls")),
     path("pages/", include("pages.urls")),
     # Notifications
-    path("sw.js", TemplateView.as_view(template_name="sw.js", content_type="application/x-javascript")),
     path(
-        ".well-known/assetlinks.json",
-        TemplateView.as_view(template_name="assetlinks.json", content_type="application/json"),
+        "sw.js",
+        TemplateView.as_view(
+            template_name="sw.js",
+            content_type="application/x-javascript",
+        ),
     ),
     path(
-        "apple-app-site-association", TemplateView.as_view(template_name="aasa.json", content_type="application/json")
+        ".well-known/assetlinks.json",
+        TemplateView.as_view(
+            template_name="assetlinks.json",
+            content_type="application/json",
+        ),
+    ),
+    path(
+        "apple-app-site-association",
+        TemplateView.as_view(
+            template_name="aasa.json",
+            content_type="application/json"
+        ),
     ),
     # Webpush
     path("webpush/", include("webpush.urls")),

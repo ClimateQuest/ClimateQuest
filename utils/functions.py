@@ -76,15 +76,19 @@ MAIL_UNSUBSCRIBE_FOOTER = (
     "<p>Du erhältst diese E-Mail, weil du <i>Benachrichtigungen auch per E-Mail erhalten</i> aktiviert hast "
     '<a href="https://climate-quest.de/personals/settings/#mailinglist_checkbox">Hier abmelden</a>.</p>'
 )
+MAIL_UNSUBSCRIBE_NEWSLETTER_FOOTER = (
+    "<p>Du erhältst diese E-Mail, weil du den Newsletter bestellt hast "
+    '<a href="https://climate-quest.de/personals/settings/#newsletter_checkbox">Hier abmelden</a>.</p>'
+)
 MAIL_LEGAL_FOOTER = (
     '<p><a href="https://climate-quest.de/impressum/">Impressum</a> • '
     '<a href="https://climate-quest.de/datenschutz/">Datenschutz</a></p>'
 )
 
 
-def build_mail_html(subject, message, url, include_unsubscribe):
+def build_mail_html(subject, message, url, include_unsubscribe, newsletter = False):
     """HTML body of a notification mail. ``message`` is trusted HTML, ``subject`` and ``url`` are escaped."""
-    footer = (MAIL_UNSUBSCRIBE_FOOTER if include_unsubscribe else "") + MAIL_LEGAL_FOOTER
+    footer = ((MAIL_UNSUBSCRIBE_FOOTER if not newsletter else MAIL_UNSUBSCRIBE_NEWSLETTER_FOOTER) if include_unsubscribe else "") + MAIL_LEGAL_FOOTER
     return f"""<!doctype html>
 <html lang="de">
   <head>
@@ -115,6 +119,7 @@ def send_mail_function(**kwargs):
     message = kwargs.get("message")
     mailinglist_needless = kwargs.get("mailinglist_needless", False)
     url = kwargs.get("url", "/dashboard/")
+    newsletter = kwargs.get("newsletter", False)
 
     if subject is None or message is None:
         create_internal_error(
@@ -421,14 +426,17 @@ def create_internal_error(request, beschreibung, fehlermeldung="interner Fehler"
         file.write(f"{error_message}\n\n")
 
 
-def create_notification(request, notification_de, notification_en, user=None, url=None):
+def create_notification(request, notification_de, notification_en, user=None, url=None, newsletter=False):
     if user is None:
         user = request.user
     if url is None:
         url = reverse("dashboard")
 
     is_german = user.usererweitert.lang == "de"
-    head = "Neue Benachrichtigung" if is_german else "New notification"
+    if not newsletter:
+        head = ("Neue Benachrichtigung" if is_german else "New notification")
+    else:
+        head = ("Neuer Newsletter" if is_german else "New newsletter")
 
     # PostgreSQL rejects values longer than the column, so only the stored copy is shortened.
     max_length = Benachrichtigung._meta.get_field("benachrichtigung_de").max_length
@@ -447,7 +455,7 @@ def create_notification(request, notification_de, notification_en, user=None, ur
             else "An error occurred while sending the email during the creation of the notification. "
             "The notification can only be found in the notifications section here on the website!"
         ),
-        subject="ClimateQuest - neue Benachrichtigung",
+        subject=f"ClimateQuest - {head}",
         message=notification_de if is_german else notification_en,
         recipient_list=user.email,
         user=user,

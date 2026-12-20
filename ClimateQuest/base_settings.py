@@ -67,6 +67,7 @@ INSTALLED_APPS = [
     "petitions",
     "pages",
     "hall_of_fame",
+    "newsletter",
     # AllAuth
     "django.contrib.sites",
     "allauth",

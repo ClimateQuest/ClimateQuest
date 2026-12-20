@@ -14,6 +14,10 @@
             <p class="{{ message.level_tag }}-message">{{ message }}</p>
         {% endfor %}
     {% endif %}
+    <a href="{% url 'add_newsletter' %}" class="redirect-link">
+        <span>Newsletter erstellen</span>
+        <span class="redirect-link-icon">→</span>
+    </a>
     <form method="post" class="form-confirm"
           data-confirm="{% trans "Möchtest du diese Benachrichtigung wirklich erstellen?" %}">
         {% csrf_token %}

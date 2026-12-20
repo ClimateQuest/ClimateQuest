@@ -251,4 +251,8 @@ all_messages = {
     "invalid_file_type": _("Ungültiger Dateityp"),
     "invalid_mime_type": _("Ungültiger MIME-Typ"),
     "invalid_img_proportions": _("Ungültiges Seitenverhältnis"),
+    # --------
+    # Newsletter
+    # --------
+    "newsletter_created": _("Newsletter erstellt und an alle Abonent:innen versendet"),
 }

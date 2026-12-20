@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block meta %}
+    <meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
+{% block title %}{% trans "Newsletter erstellen - Admin" %}{% endblock %}
+
+{% block content %}
+    <h1>{% trans "Newsletter erstellen - Admin" %}</h1>
+    {% if messages %}
+        {% for message in messages %}
+            <p class="{{ message.level_tag }}-message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    <a href="{% url 'add_newsletter' %}" class="redirect-link">
+        <span>Newsletter erstellen</span>
+        <span class="redirect-link-icon">→</span>
+    </a>
+    <form method="post" class="form-confirm fill-editor"
+          data-confirm="{% trans "Möchtest du diesen Newsletter wirklich erstellen?" %}">
+        {% csrf_token %}
+        <label for="title_en">{% trans 'Titel (Englisch)' %}</label>
+        <input type="text" name="title_en" id="title_en" placeholder="{% trans 'Name' %}" maxlength="200" required>
+        <label for="title_de">{% trans 'Titel (Deutsch)' %}</label>
+        <input type="text" name="title_de" id="title_de" placeholder="{% trans 'Name' %}" maxlength="200" required>
+
+        <label>{% trans 'Inhalt (Englisch)' %}</label>
+        <div id="" class="quill-editor content_editor"></div>
+        <input type="hidden" name="content_en">
+
+        <label>{% trans 'Inhalt (Deutsch)' %}</label>
+        <div class="quill-editor content_editor"></div>
+        <input type="hidden" name="content_de">
+
+        <button type="submit" name="Newsletter">{% trans "Erstellen" %}</button>
+    </form>
+    <script nonce="{{ request.csp_script_nonce }}">
+        document.addEventListener('DOMContentLoaded', initializeQuill);
+    </script>
+{% endblock %}

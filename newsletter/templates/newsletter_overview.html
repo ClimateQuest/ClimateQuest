@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% load i18n %}
+
+{% block meta %}
+    <meta name="description" content="{% trans 'Hier findest du alle bisher geschriebenen Newsletter' %}">
+{% endblock %}
+
+{% block title %}{% trans 'Newsletter' %}{% endblock %}
+
+{% block content %}
+    <h1>{% trans 'Newsletter' %}</h1>
+    {% if messages %}
+        {% for message in messages %}
+            <p class="{{ message.level_tag }}-message">{{ message|safe }}</p>
+        {% endfor %}
+    {% endif %}
+
+{% endblock %}

@@ -16,6 +16,7 @@ class TreeCodes(models.Model):
 class UserErweitert(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
     mailinglist = models.BooleanField(default=True)
+    newsletter = models.BooleanField(default=True)
     mail_verified = models.BooleanField(default=False)
     statement = models.TextField(default="Hallo. Ich benutze ClimateQuest.")
     weekly_goal = models.PositiveIntegerField(default=20, validators=[MinValueValidator(1)])
