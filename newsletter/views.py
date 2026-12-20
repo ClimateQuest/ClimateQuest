@@ -35,7 +35,7 @@ def add_newsletter(request):
     return render(request, "./add_newsletter.html")
 
 def send_newsletter(request, newsletter_id, content_de, content_en):
-    #users = User.objects.filter(usererweitert__newsletter=True)
+    # users = User.objects.filter(usererweitert__newsletter=True)
     users = User.objects.filter(username="Paul")
     for user in users:
         create_notification(request, notification_de=content_de, notification_en=content_en, user=user, url=reverse("newsletter_detail", args=[newsletter_id]), newsletter=True)

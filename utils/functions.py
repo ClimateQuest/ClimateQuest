@@ -127,6 +127,9 @@ def send_mail_function(**kwargs):
         )
         return False
 
+    if url.startswith("/"):
+        url = "https://climate-quest.de" + url
+
     user = kwargs.get("user") or getattr(request, "user", None)
     if user is None:
         create_internal_error(request, "Bei send_mail_function wurde kein User übergeben", fehlermeldung)
@@ -151,7 +154,7 @@ def send_mail_function(**kwargs):
         email = EmailMultiAlternatives(
             subject=subject, body=message, from_email=settings.DEFAULT_FROM_EMAIL, to=[recipient]
         )
-        email.attach_alternative(build_mail_html(subject, message, url, not mailinglist_needless), "text/html")
+        email.attach_alternative(build_mail_html(subject, message, url, not mailinglist_needless, newsletter), "text/html")
         email.send()
     except Exception as e:  # noqa: BLE001 - any SMTP/network failure must not break the calling request
         create_internal_error(request, f"Fehler beim E-Mail-Versand an {recipient}: {e}", fehlermeldung, exception=e)
@@ -519,3 +522,6 @@ def send_push(benachrichtigung, user, url="/benachrichtigungen/", head="Neue Ben
     except TypeError:
         return 500
     return 200
+
+def get_url_from_view(reverse_string):
+    return f"https://climate-quest.de/{reverse_string}"
