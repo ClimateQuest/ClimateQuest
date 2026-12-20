@@ -73,11 +73,11 @@ MAIL_STYLE = """
 """
 
 MAIL_UNSUBSCRIBE_FOOTER = (
-    "<p>Du erhältst diese E-Mail, weil du <i>Benachrichtigungen auch per E-Mail erhalten</i> aktiviert hast "
+    "<p>Du erhältst diese E-Mail, weil du <i>Benachrichtigungen auch per E-Mail erhalten</i> aktiviert hast. "
     '<a href="https://climate-quest.de/personals/settings/#mailinglist_checkbox">Hier abmelden</a>.</p>'
 )
 MAIL_UNSUBSCRIBE_NEWSLETTER_FOOTER = (
-    "<p>Du erhältst diese E-Mail, weil du den Newsletter bestellt hast "
+    "<p>Du erhältst diese E-Mail, weil du den Newsletter bestellt hast. "
     '<a href="https://climate-quest.de/personals/settings/#newsletter_checkbox">Hier abmelden</a>.</p>'
 )
 MAIL_LEGAL_FOOTER = (
@@ -463,6 +463,7 @@ def create_notification(request, notification_de, notification_en, user=None, ur
         recipient_list=user.email,
         user=user,
         url=url,
+        newsletter=newsletter,
     )
 
     redirect_url = reverse("benachrichtigungen_view_focused", args=[benachrichtigung.id])
