@@ -43,6 +43,7 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="icon" href="{% static 'icons/favicon.ico' %}" type="image/x-icon">
     <script src="{% static 'js/cookie-consent.js' %}" defer></script>
+    <script src="{% static 'js/christmas.js' %}" defer></script>
 
     {% if request.user.usererweitert.show_tour_banner %}
         <link rel="stylesheet" href="{% static 'libraries/tourguidejs/tour.min.css' %}">
@@ -796,7 +797,8 @@
                     <a  href="{% url 'benachrichtigungen_view' %}">
                         <div class="benachrichtigung-wrapper">
                             <span class="emoji">&#x1F514;</span>
-                            {% if benachrichtigungen_count %}<span id="benachrichtigungen-count" class="count">{{ benachrichtigungen_count }}</span>{% endif %}
+                            {% if benachrichtigungen_count %}<span id="benachrichtigungen-count" class="count">
+            {{ benachrichtigungen_count }}</span>{% endif %}
                         </div>
                     </a>
                     {% else %}
