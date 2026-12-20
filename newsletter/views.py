@@ -17,6 +17,8 @@ def newsletter_detail(request, newsletter_id):
     newsletter: Newsletter = Newsletter.objects.get(id=newsletter_id)
     return render(request, "./newsletter_detail.html", {"newsletter": newsletter})
 
+# ToDo: Add both overview and detail, add overview to dashboard and home
+
 def add_newsletter(request):
     if request.method == "POST":
         title_de = request.POST.get("title_de")
@@ -34,6 +36,6 @@ def add_newsletter(request):
 
 def send_newsletter(request, newsletter_id, content_de, content_en):
     #users = User.objects.filter(usererweitert__newsletter=True)
-    users = User.objects.get(id=request.user.id)
+    users = User.objects.filter(username="Paul")
     for user in users:
         create_notification(request, notification_de=content_de, notification_en=content_en, user=user, url=reverse("newsletter_detail", args=[newsletter_id]), newsletter=True)
