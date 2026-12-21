@@ -131,7 +131,18 @@ def test_later_non_timely_conflicting_action_is_skipped(user, day_type, action_t
 def test_add_get(logged_in, action_type):
     response = logged_in.get("/aktionen/add/")
     assert response.status_code == 200
-    assert list(response.context["categories"]) == [action_type.category]
+    catalog = response.context["action_catalog"]
+    assert list(catalog) == [str(action_type.category_id)]
+    assert catalog[str(action_type.category_id)]["actions"][0]["name"] == "Fahrrad"
+
+
+def test_action_texts_with_quotes_cannot_break_the_picker(en_client, user, action_type):
+    action_type.name_en = "Don't `drive` </script><b>"
+    action_type.save()
+    en_client.force_login(user)
+    html = en_client.get("/aktionen/add/").content.decode()
+    assert "</script><b>" not in html  # json_script escapes it
+    assert 'id="action-catalog"' in html
 
 
 def test_add_requires_login(client, db):

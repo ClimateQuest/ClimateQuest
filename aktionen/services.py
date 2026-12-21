@@ -8,10 +8,12 @@ from dateutil.relativedelta import relativedelta
 from django.db.models import Sum
 from django.utils import timezone
 
+from core import translated_queries
 from core.all_messages import all_messages
+from core.templatetags.klimapunkte_format import kp
 from utils.functions import QUANTITY_DECIMAL_PLACES, parse_id
 
-from .models import Aktion, AktionenListe
+from .models import Aktion, AktionenListe, Category
 
 MAX_DESCRIPTION_LENGTH = 200
 MAX_PAST_MONTHS = 1
@@ -153,3 +155,27 @@ def _parse_form_date(raw):
         return datetime.strptime(raw, FORM_DATE_FORMAT).date()
     except ValueError:
         raise ActionInputError(all_messages["invalid_date"]) from None
+
+
+def action_catalog() -> dict[str, dict]:
+    """Every category with its action types in the active language, for the action picker (``json_script``)."""
+    categories = translated_queries.order_by(Category.objects.prefetch_related("actions"), "name", "pk")
+    return {
+        str(category.id): {
+            "name": category.name,
+            "actions": [
+                {
+                    "id": action.id,
+                    "name": action.name,
+                    "klimapunkte": kp(action.klimapunkte),
+                    "anmerkung": action.anmerkung,
+                    "mengebeschreibung": action.mengeBeschreibung,
+                    "mengebeschreibungsingular": action.mengeBeschreibungSingular,
+                    "source": action.source,
+                    "category_name": category.name,
+                }
+                for action in category.actions.all()
+            ],
+        }
+        for category in categories
+    }

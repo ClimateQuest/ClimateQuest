@@ -9,6 +9,7 @@ from core.i18n import parse_time_zone
 
 # Set by static/js/locale.js to the browser's IANA time zone (e.g. "Europe/Berlin").
 TIME_ZONE_COOKIE = "cq_time_zone"
+SESSION_KEY = "time_zone"
 
 
 class UserTimeZoneMiddleware:
@@ -36,12 +37,23 @@ class UserTimeZoneMiddleware:
 def resolve_time_zone(request: HttpRequest) -> zoneinfo.ZoneInfo | None:
     browser_time_zone_name = request.COOKIES.get(TIME_ZONE_COOKIE, "")
     browser_time_zone = parse_time_zone(browser_time_zone_name)
-    profile = getattr(request.user, "usererweitert", None) if request.user.is_authenticated else None
+    if not request.user.is_authenticated:
+        return browser_time_zone
+    if session_time_zone := parse_time_zone(request.session.get(SESSION_KEY)):
+        return session_time_zone  # saves loading the profile on every page
+    profile = getattr(request.user, "usererweitert", None)
     if profile is None:
         return browser_time_zone
-    if profile_time_zone := parse_time_zone(profile.time_zone):
-        return profile_time_zone
-    if browser_time_zone is not None:
+    if not parse_time_zone(profile.time_zone) and browser_time_zone is not None:
         type(profile).objects.filter(pk=profile.pk).update(time_zone=browser_time_zone_name)
         profile.time_zone = browser_time_zone_name
-    return browser_time_zone
+    remember_time_zone(request, profile.time_zone)
+    return parse_time_zone(profile.time_zone)
+
+
+def remember_time_zone(request: HttpRequest, name: str) -> None:
+    """Store the user's time zone for the following requests of this session (empty: none known yet)."""
+    if parse_time_zone(name):
+        request.session[SESSION_KEY] = name
+    else:
+        request.session.pop(SESSION_KEY, None)

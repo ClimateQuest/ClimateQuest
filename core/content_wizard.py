@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from functools import cached_property
 
 from django import forms
 from django.urls import reverse
@@ -204,7 +205,7 @@ class ContentWizard:
         results += [self.translation_forms[code].is_valid() for code in self.selected_languages]
         return all(results)
 
-    @property
+    @cached_property
     def errors(self) -> list[WizardError]:
         """Every error with the number and title of its step, in step order."""
         errors = []

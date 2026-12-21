@@ -269,3 +269,34 @@ def test_absolute_links_in_mails_stay_untouched(make_user):
     request.user = recipient
     assert send_mail_function(request=request, subject="s", message="m", user=recipient, url="https://example.org/x")
     assert "https://example.org/x" in mail.outbox[0].alternatives[0][0]
+
+
+def test_newsletter_mails_follow_the_newsletter_setting_only(client, staff, make_user):
+    reader = make_user("reader", email="r@x.de", mail_verified=True, mailinglist=False)
+    client.force_login(staff)
+    client.post("/newsletter/add_newsletter/", newsletter_form())
+    assert [message.to for message in mail.outbox] == [[reader.email]]
+
+
+def test_weekly_tracking_uses_the_users_day(make_user, action_type):
+    from aktionen.models import Aktion, TrackedActions
+    from aktionen.views import add_weekly_tracking_action
+
+    action_type.track_weekly = True
+    action_type.save()
+    tokyo = make_user("tokyo")
+    UserErweitert.objects.filter(user=tokyo).update(time_zone="Asia/Tokyo")
+    late_evening_in_berlin = datetime.datetime(2026, 3, 18, 22, 30, tzinfo=datetime.UTC)  # already the 19th in Tokyo
+    TrackedActions.objects.create(action=action_type, user=tokyo, since=datetime.date(2026, 3, 1))
+    with mock.patch("django.utils.timezone.now", return_value=late_evening_in_berlin):
+        add_weekly_tracking_action()
+    assert Aktion.objects.get(user=tokyo).date == datetime.date(2026, 3, 19)
+
+
+def test_the_time_zone_is_remembered_for_the_session(logged_in, user):
+    UserErweitert.objects.filter(user=user).update(time_zone="Asia/Tokyo")
+    assert current_zone(logged_in) == "Asia/Tokyo"
+    UserErweitert.objects.filter(user=user).update(time_zone="America/Lima")  # e.g. changed on another device
+    assert current_zone(logged_in) == "Asia/Tokyo"
+    logged_in.post("/personals/settings/", {"change_time_zone": "1", "time_zone": "Europe/Paris"})
+    assert current_zone(logged_in) == "Europe/Paris"

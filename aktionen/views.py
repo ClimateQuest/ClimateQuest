@@ -6,12 +6,12 @@ from django.utils import timezone, translation
 from django.utils.translation import gettext_lazy as _
 
 from core.all_messages import all_messages
-from core.i18n import user_language
+from core.i18n import user_language, user_time_zone
 from utils.action_feedback import report_action_change
 from utils.functions import get_level, get_streak_from_user, parse_id
 
-from .models import Aktion, AktionenListe, Category, TrackedActions
-from .services import ActionInputError, action_date_invalid, validate_action_input
+from .models import Aktion, AktionenListe, TrackedActions
+from .services import ActionInputError, action_catalog, action_date_invalid, validate_action_input
 
 METERS_PER_KILOMETER = 1000
 TRACKING_DESCRIPTION = _("Diese Aktion wurde vom ClimateQuest Tracking Service automatisch getrackt.")
@@ -47,7 +47,7 @@ def add(request):
         messages.success(request, all_messages["action_added"])
         return redirect("action_detail", aktion.id, request.user.id)
 
-    return render(request, "./add.html", {"categories": Category.objects.order_by("name")})
+    return render(request, "./add.html", {"action_catalog": action_catalog()})
 
 
 def _toggle_weekly_tracking(request):
@@ -123,8 +123,8 @@ def track_actions(request):
 
 def add_weekly_tracking_action():
     """Cron job: add one action per week for every action a user tracks weekly."""
-    today = timezone.localdate()
     for tracked in TrackedActions.objects.select_related("user__usererweitert", "action"):
+        today = timezone.localdate(timezone=user_time_zone(tracked.user))  # the user's day, not the server's
         if (today - tracked.since).days < WEEKLY_TRACKING_INTERVAL_DAYS:
             continue
         if action_date_invalid(tracked.action, today, 1, tracked.user):

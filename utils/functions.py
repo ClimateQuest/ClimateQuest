@@ -179,7 +179,8 @@ def send_mail_function(**kwargs):
             return False
         if not user_erweitert.mail_verified:
             return True
-        if not user_erweitert.mailinglist:
+        wants_mail = user_erweitert.newsletter if newsletter else user_erweitert.mailinglist
+        if not wants_mail:
             return False
 
     try:

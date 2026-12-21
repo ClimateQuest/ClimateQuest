@@ -5,8 +5,8 @@ from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.utils.html import escape
 
-from aktionen.models import Aktion, Category
-from aktionen.services import ActionInputError, validate_action_input
+from aktionen.models import Aktion
+from aktionen.services import ActionInputError, action_catalog, validate_action_input
 from core.all_messages import all_messages
 from home.models import ReportedUser
 from personals.models import UserErweitert
@@ -177,7 +177,7 @@ def action_detail(request, action_id, user_id):
     return render(
         request,
         "./action_detail.html",
-        {"categories": Category.objects.order_by("name"), "current_action": current_action, "user": user},
+        {"action_catalog": action_catalog(), "current_action": current_action, "user": user},
     )
 
 

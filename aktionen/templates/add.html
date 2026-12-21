@@ -120,10 +120,10 @@
             <div id="page-categories">
                 <h2>{% trans 'Kategorien' %}</h2>
                 <ul>
-                    {% for category in categories %}
+                    {% for category_id, category in action_catalog.items %}
                         <li>
                             <button class="category-btn"
-                                    data-categoryid="{{ category.id }}">
+                                    data-categoryid="{{ category_id }}">
                                 {{ category.name }}</button>
                         </li>
                     {% endfor %}
@@ -302,28 +302,27 @@
         }
     </style>
 
+    {{ action_catalog|json_script:"action-catalog" }}
     <script nonce="{{ request.csp_script_nonce }}">
-        const data = {
-            {% for category in categories %}
-                "{{ category.id }}": {
-                    name: "{{ category.name|escapejs }}",
-                    actions: [
-                        {% for action in category.actions.all %}
-                            {
-                                id: "{{ action.id }}",
-                                name: `{{ action.name }}`,
-                                klimapunkte: `{{ action.klimapunkte|kp }}`,
-                                anmerkung: `{{ action.anmerkung|safe }}`,
-                                mengebeschreibung: `{{ action.mengeBeschreibung }}`,
-                                mengebeschreibungsingular: `{{ action.mengeBeschreibungSingular }}`,
-                                source: `{{ action.source|safe }}`,
-                                category_name: `{{ action.category.name }}`
-                            },
-                        {% endfor %}
-                    ]
-                },
-            {% endfor %}
-        };
+        const data = JSON.parse(document.getElementById('action-catalog').textContent);
+
+        // Built with DOM APIs: translated texts may contain quotes or markup characters.
+        function actionButton(action) {
+            const button = document.createElement('button');
+            button.className = 'item-btn';
+            button.textContent = action.name;
+            Object.assign(button.dataset, {
+                id: action.id,
+                name: action.name,
+                klimapunkte: action.klimapunkte,
+                anmerkung: action.anmerkung,
+                mengebeschreibung: action.mengebeschreibung,
+                mengebeschreibungsingular: action.mengebeschreibungsingular,
+                source: action.source,
+                category_name: action.category_name,
+            });
+            return button;
+        }
 
         const modal = document.getElementById("modal");
         const openModal = document.getElementById("openModal");
@@ -370,7 +369,7 @@
                 itemsList.innerHTML = "";
                 category.actions.forEach(action => {
                     const li = document.createElement("li");
-                    li.innerHTML = `<button class='item-btn' data-id='${action.id}' data-name='${action.name}' data-klimapunkte='${action.klimapunkte}' data-anmerkung='${action.anmerkung}' data-mengebeschreibung='${action.mengebeschreibung}' data-mengebeschreibungsingular='${action.mengebeschreibungsingular}' data-source='${action.source}' data-category_name='${action.category_name}'>${action.name}</button>`;
+                    li.appendChild(actionButton(action));
                     itemsList.appendChild(li);
                 });
 

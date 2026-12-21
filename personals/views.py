@@ -27,6 +27,7 @@ from django.views.decorators.csrf import csrf_exempt
 from aktionen.models import Aktion, Category
 from core.all_messages import all_messages
 from core.i18n import available_time_zones, is_supported_language, parse_time_zone
+from core.middleware.time_zone_middleware import remember_time_zone
 from family.models import Family
 from personals.models import UserErweitert
 from utils.functions import (
@@ -316,6 +317,7 @@ def _change_time_zone(request):
         messages.error(request, all_messages["invalid_time_zone"])
         return
     UserErweitert.objects.filter(user=request.user).update(time_zone=time_zone)
+    remember_time_zone(request, time_zone)
     messages.success(request, all_messages["time_zone_changed"])
 
 
