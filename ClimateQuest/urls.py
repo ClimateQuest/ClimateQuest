@@ -25,7 +25,6 @@ from django.urls import include, path
 from django.views.decorators.cache import cache_control, cache_page
 from django.views.generic import RedirectView, TemplateView
 
-import newsletter
 from aktionen.sitemaps import AddAktionenSitemap
 from artikel.sitemaps import (
     AddArtikelSitemap,
@@ -52,6 +51,7 @@ from home.sitemaps import (
     NutzungsbedingungenSitemap,
     SupportSitemap,
 )
+from newsletter.sitemaps import NewsletterSitemap
 from pages.sitemaps import AknachhaltigkeitSitemap, MobileAppsSitemap
 from personals.sitemaps import (
     LoginSitemap,
@@ -60,7 +60,6 @@ from personals.sitemaps import (
     ResetPasswordSitemap,
 )
 from users.sitemaps import HistorySitemap, KlimapunkteViewSitemap, LevelViewSitemap
-from newsletter.sitemaps import NewsletterSitemap
 
 raw_sitemap_classes: dict[str, type[Sitemap]] = {
     "home": HomeSitemap,

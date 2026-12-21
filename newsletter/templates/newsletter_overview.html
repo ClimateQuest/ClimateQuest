@@ -12,12 +12,12 @@
     <h1>{% trans 'Newsletter' %}</h1>
     {% if messages %}
         {% for message in messages %}
-            <p class="{{ message.level_tag }}-message">{{ message|safe }}</p>
+            <p class="{{ message.level_tag }}-message">{{ message|safe_html }}</p>
         {% endfor %}
     {% endif %}
 
     <a href="{% url 'settings_view' %}#newsletter_checkbox" class="redirect-link">
-        <span>Zu den Newsletter-Einstellungen</span>
+        <span>{% trans 'Zu den Newsletter-Einstellungen' %}</span>
         <span class="redirect-link-icon">→</span>
     </a>
 

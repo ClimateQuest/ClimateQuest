@@ -86,9 +86,13 @@ MAIL_LEGAL_FOOTER = (
 )
 
 
-def build_mail_html(subject, message, url, include_unsubscribe, newsletter = False):
+def build_mail_html(subject, message, url, include_unsubscribe, newsletter=False):
     """HTML body of a notification mail. ``message`` is trusted HTML, ``subject`` and ``url`` are escaped."""
-    footer = ((MAIL_UNSUBSCRIBE_FOOTER if not newsletter else MAIL_UNSUBSCRIBE_NEWSLETTER_FOOTER) if include_unsubscribe else "") + MAIL_LEGAL_FOOTER
+    footer = (
+        (MAIL_UNSUBSCRIBE_FOOTER if not newsletter else MAIL_UNSUBSCRIBE_NEWSLETTER_FOOTER)
+        if include_unsubscribe
+        else ""
+    ) + MAIL_LEGAL_FOOTER
     return f"""<!doctype html>
 <html lang="de">
   <head>
@@ -154,7 +158,9 @@ def send_mail_function(**kwargs):
         email = EmailMultiAlternatives(
             subject=subject, body=message, from_email=settings.DEFAULT_FROM_EMAIL, to=[recipient]
         )
-        email.attach_alternative(build_mail_html(subject, message, url, not mailinglist_needless, newsletter), "text/html")
+        email.attach_alternative(
+            build_mail_html(subject, message, url, not mailinglist_needless, newsletter), "text/html"
+        )
         email.send()
     except Exception as e:  # noqa: BLE001 - any SMTP/network failure must not break the calling request
         create_internal_error(request, f"Fehler beim E-Mail-Versand an {recipient}: {e}", fehlermeldung, exception=e)
@@ -437,9 +443,9 @@ def create_notification(request, notification_de, notification_en, user=None, ur
 
     is_german = user.usererweitert.lang == "de"
     if not newsletter:
-        head = ("Neue Benachrichtigung" if is_german else "New notification")
+        head = "Neue Benachrichtigung" if is_german else "New notification"
     else:
-        head = ("Neuer Newsletter" if is_german else "New newsletter")
+        head = "Neuer Newsletter" if is_german else "New newsletter"
 
     # PostgreSQL rejects values longer than the column, so only the stored copy is shortened.
     max_length = Benachrichtigung._meta.get_field("benachrichtigung_de").max_length
@@ -523,6 +529,3 @@ def send_push(benachrichtigung, user, url="/benachrichtigungen/", head="Neue Ben
     except TypeError:
         return 500
     return 200
-
-def get_url_from_view(reverse_string):
-    return f"https://climate-quest.de/{reverse_string}"

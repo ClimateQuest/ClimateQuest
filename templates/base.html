@@ -797,8 +797,7 @@
                     <a  href="{% url 'benachrichtigungen_view' %}">
                         <div class="benachrichtigung-wrapper">
                             <span class="emoji">&#x1F514;</span>
-                            {% if benachrichtigungen_count %}<span id="benachrichtigungen-count" class="count">
-            {{ benachrichtigungen_count }}</span>{% endif %}
+                            {% if benachrichtigungen_count %}<span id="benachrichtigungen-count" class="count">{{ benachrichtigungen_count }}</span>{% endif %}
                         </div>
                     </a>
                     {% else %}

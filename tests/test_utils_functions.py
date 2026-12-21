@@ -398,7 +398,10 @@ def test_create_notification_german_and_english(make_user):
     assert push.call_args_list[0].kwargs["head"] == "Neue Benachrichtigung"
     assert push.call_args_list[1].kwargs["benachrichtigung"] == "english"
     assert push.call_args_list[1].kwargs["head"] == "New notification"
-    assert [m.subject for m in mail.outbox] == ["ClimateQuest - neue Benachrichtigung"] * 2
+    assert [m.subject for m in mail.outbox] == [
+        "ClimateQuest - Neue Benachrichtigung",
+        "ClimateQuest - New notification",
+    ]
 
 
 def test_create_notification_defaults_to_request_user(user):

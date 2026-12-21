@@ -14,8 +14,8 @@
             <p class="{{ message.level_tag }}-message">{{ message }}</p>
         {% endfor %}
     {% endif %}
-    <a href="{% url 'add_newsletter' %}" class="redirect-link">
-        <span>Newsletter erstellen</span>
+    <a href="{% url 'newsletter_overview' %}" class="redirect-link">
+        <span>{% trans 'Zur Newsletter-Übersicht' %}</span>
         <span class="redirect-link-icon">→</span>
     </a>
     <form method="post" class="form-confirm fill-editor"
@@ -27,7 +27,7 @@
         <input type="text" name="title_de" id="title_de" placeholder="{% trans 'Name' %}" maxlength="200" required>
 
         <label>{% trans 'Inhalt (Englisch)' %}</label>
-        <div id="" class="quill-editor content_editor"></div>
+        <div class="quill-editor content_editor"></div>
         <input type="hidden" name="content_en">
 
         <label>{% trans 'Inhalt (Deutsch)' %}</label>
