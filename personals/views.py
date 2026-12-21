@@ -29,6 +29,7 @@ from core.all_messages import all_messages
 from core.i18n import available_time_zones, is_supported_language, parse_time_zone
 from core.middleware.time_zone_middleware import remember_time_zone
 from family.models import Family
+from personals.ios_devices import user_for_registration_token
 from personals.models import UserErweitert
 from utils.functions import (
     WORLDWIDE_RANKING_NAME,
@@ -107,7 +108,6 @@ def login_view(request):
                 next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
             ):
                 next_url = "dashboard"
-            messages.info(request, "logged-in")
             return redirect(next_url)
         messages.error(request, all_messages["invalid_login_data"])
         return redirect("login_view")
@@ -181,11 +181,9 @@ def register_view(request):
 
     if not email:
         messages.success(request, all_messages["successfully_signed_up"])
-        messages.info(request, "logged-in")
         return redirect("dashboard")
 
     messages.success(request, all_messages["successfully_signed_up_email_not_verified"])
-    messages.info(request, "logged-in")
     send_activation_mail(
         request,
         user,
@@ -512,28 +510,32 @@ def _fits_device_column(field, value):
     return isinstance(value, str) and len(value) <= IOSDevice._meta.get_field(field).max_length
 
 
+# No CSRF check: the iOS app has no CSRF token. That is only safe because the user comes from the signed
+# registration token in the body, never from the session cookie a foreign site could send along.
 @csrf_exempt
 def register_ios_device(request):
     if request.method != "POST":
         return JsonResponse({"error": "POST required"}, status=405)
     try:
         data = json.loads(request.body.decode("utf-8"))
-        user_id = data.get("user_id")
         apns_token = data.get("apns_token")
         bundle_id = data.get("bundle_id", "")
         app_version = data.get("app_version", "")
+        claimed_user_id = data.get("user_id")
+        token = data.get("registration_token")
     except (ValueError, AttributeError):
         return JsonResponse({"error": "invalid json"}, status=400)
 
-    if not user_id or not apns_token:
-        return JsonResponse({"error": "user_id and apns_token required"}, status=400)
+    if not apns_token:
+        return JsonResponse({"error": "apns_token required"}, status=400)
     fields = {"apns_token": apns_token, "bundle_id": bundle_id, "app_version": app_version}
     if not all(_fits_device_column(field, value) for field, value in fields.items()):
         return JsonResponse({"error": "invalid device data"}, status=400)
 
-    user = User.objects.filter(pk=user_id).first() if str(user_id).isdecimal() else None
-    if user is None:
-        return JsonResponse({"error": "user not found"}, status=404)
+    user = user_for_registration_token(token)
+    if user is None or (claimed_user_id is not None and str(claimed_user_id) != str(user.pk)):
+        logger.warning("iOS device registration rejected: missing, invalid or expired registration token")
+        return JsonResponse({"error": "invalid registration_token"}, status=403)
 
     device, _created = IOSDevice.objects.update_or_create(
         apns_token=apns_token, defaults={"user": user, "bundle_id": bundle_id, "app_version": app_version}

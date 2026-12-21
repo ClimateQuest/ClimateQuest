@@ -185,6 +185,24 @@ Zeitzonen: Zeiten werden in UTC gespeichert und in der Zeitzone der Person angez
 Browser erkannt und im Cookie `cq_time_zone` gemerkt, sonst `TIME_ZONE`). E-Mails nutzen Sprache und Zeitzone der
 Empfänger:innen.
 
+## iOS-App: Push-Token registrieren
+
+Nach dem Login schickt die Seite der App die Nachricht `logged-in`
+(`window.webkit.messageHandlers["logged-in"]`) mit `user_id` und einem signierten `registration_token`
+(30 Tage gültig, ungültig nach Passwortänderung). Die App muss den Token speichern und bei der Registrierung
+mitsenden:
+
+```http
+POST /personals/api/devices/ios/register/
+Content-Type: application/json
+
+{"apns_token": "...", "registration_token": "...", "bundle_id": "...", "app_version": "...", "user_id": 42}
+```
+
+`user_id` ist optional, muss aber zum Token passen. Ohne gültigen Token antwortet der Server mit `403`; dann den
+Nutzer erneut anmelden lassen, um einen frischen Token zu bekommen. Die Session-Cookies werden hier bewusst nicht
+ausgewertet.
+
 ## Deployment der Mehrsprachigkeits-Migrationen
 
 Die Migrationen kopieren bestehende Texte in die Sprachspalten (`RunPython`, umkehrbar). Die alten Spalten bleiben

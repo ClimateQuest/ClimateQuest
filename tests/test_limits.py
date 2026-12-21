@@ -31,6 +31,7 @@ from core.views import create_reminder
 from events.models import Event
 from home.models import Benachrichtigung
 from home.views import total_klimapunkte_of_all_users
+from personals.ios_devices import registration_token
 from personals.models import IOSDevice, TreeCodes, UserErweitert
 from personals.tokens import email_verification_token
 from petitions.forms import MAX_GOAL, MIN_GOAL
@@ -235,10 +236,10 @@ def test_credits_never_exceed_the_earned_points_after_deleting_actions(
 
 
 @pytest.mark.parametrize("user_id", ["9" * 30, -1, 1.5, True, [1]])
-def test_ios_registration_with_strange_user_ids_finds_nobody(client: LangClient, db, user_id: object) -> None:
-    payload = {"user_id": user_id, "apns_token": "t"}
+def test_ios_registration_with_strange_user_ids_is_refused(client: LangClient, user: User, user_id: object) -> None:
+    payload = {"user_id": user_id, "apns_token": "t", "registration_token": registration_token(user)}
     response = client.post("/personals/api/devices/ios/register/", payload, content_type="application/json")
-    assert response.status_code == 404
+    assert response.status_code == 403
     assert not IOSDevice.objects.exists()
 
 

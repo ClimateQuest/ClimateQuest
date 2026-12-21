@@ -19,12 +19,7 @@ No issues found.
 
 ## Security Vulnerabilities
 
-- [ ] personals/views.py:515 `register_ios_device` - High: no login check and `csrf_exempt`; anyone can link an APNs
-  token to any `user_id` and then receive that user's push messages (notification texts). Expected: authenticate the
-  request (session or a signed token the app gets at login) and only register devices for the logged-in user.
-  <!-- needs a change in the iOS app as well; not fixed here -->
-
-Otherwise no issues found (wizard input is validated by Django forms, rich text goes through `clean_html`, translated fields
+No issues found (wizard input is validated by Django forms, rich text goes through `clean_html`, translated fields
 are escaped in notifications, the newsletter view checks `is_staff`).
 
 ## Decided (not a bug)
@@ -39,6 +34,9 @@ are escaped in notifications, the newsletter view checks `is_staff`).
 
 ## Known, previously-investigated limitations
 
+- iOS app versions released before the registration token cannot register new push tokens (403) until the app
+  sends `registration_token` (README, "iOS-App: Push-Token registrieren"). Devices registered earlier keep working.
+  Users who stay logged in only get a token at their next login.
 - Sending a newsletter notifies every subscriber in the request (mail + push per user). Fine for the current
   number of users; a background queue is needed before the list grows into the thousands.
 
@@ -90,3 +88,8 @@ are escaped in notifications, the newsletter view checks `is_staff`).
 - [x] home/templates/datenschutz.html - cookies, localStorage, the service worker cache, Google/Apple sign-in and push
   notifications were not documented; wrong name of the TDDDG - fixed: sections 4.2-4.5, tests keep the storage table
   and the code in sync (tests/test_privacy.py).
+
+- [x] personals/views.py `register_ios_device` - High: anybody could register an APNs token for any `user_id` and
+  receive that user's push messages - fixed: the page hands the app a signed registration token at login (30 days,
+  void after a password change or deactivation); the endpoint requires it and ignores the session cookie, so the
+  missing CSRF check cannot be abused; rejected attempts are logged. Requires the iOS app update.

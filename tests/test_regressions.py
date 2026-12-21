@@ -22,6 +22,7 @@ from core.views import create_reminder
 from events.models import Event
 from family.models import Family
 from home.models import Benachrichtigung
+from personals.ios_devices import registration_token
 from personals.models import IOSDevice, UserErweitert
 from petitions.models import Category as PetitionCategory
 from petitions.models import Petition, Update
@@ -142,7 +143,7 @@ def test_long_family_chat_message_creates_storable_notifications(
 def test_ios_device_values_longer_than_their_column_are_rejected(
     client: LangClient, user: User, field: str, length: int
 ) -> None:
-    payload = {"user_id": user.id, "apns_token": "tok", field: "x" * length}
+    payload = {"apns_token": "tok", "registration_token": registration_token(user), field: "x" * length}
     response = client.post("/personals/api/devices/ios/register/", payload, content_type="application/json")
     assert response.status_code == 400
     assert not IOSDevice.objects.exists()

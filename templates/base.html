@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 {% load static %}
 {% load development %}
-{% load i18n %}
+{% load i18n ios_devices %}
 <html lang="{{ LANGUAGE_CODE }}" dir="{{ TEXT_DIRECTION }}">
 
 <head>
@@ -1362,13 +1362,16 @@
                     </script>
                 {% endif %}
                 {% if message.message == "logged-in" %}
+                    {% ios_registration_token request.user as registration_token %}
                     <script nonce="{{ request.csp_script_nonce }}">
                         if (isStandalone) {
                             if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers["logged-in"]) {
                                 try {
                                     window.webkit.messageHandlers["logged-in"].postMessage({
                                         reason: "logged_in",
-                                        user_id: "{{ request.user.id }}"
+                                        user_id: "{{ request.user.id }}",
+                                        // The app must send this back when registering its push token.
+                                        registration_token: "{{ registration_token|escapejs }}"
                                     });
                                 } catch (e) {
                                     console.warn("logged-in postMessage failed:", e);
