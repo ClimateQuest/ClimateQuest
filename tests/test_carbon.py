@@ -121,8 +121,12 @@ def make_middleware(settings, tmp_path: Path) -> Iterator[Callable[..., EnergyMe
     def _make(response: Callable = lambda request: HttpResponse(b"12345")) -> EnergyMeterMiddleware:
         return EnergyMeterMiddleware(response)
 
-    # The test process must not keep a handler that writes the log when it exits.
-    with mock.patch.object(meter_module.atexit, "register") as register:
+    # The test process must not keep a handler that writes the log when it exits. The database meter is tested above;
+    # here it must not open a real connection, which the PostgreSQL test run would otherwise refuse (no db fixture).
+    with (
+        mock.patch.object(meter_module.atexit, "register") as register,
+        mock.patch("carbon.cpu.connection", vendor="sqlite"),
+    ):
         yield _make
     assert all(call.args[0].__name__ == "flush" for call in register.call_args_list)
 

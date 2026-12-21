@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 10:55+0100\n"
+"POT-Creation-Date: 2026-12-21 14:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -55,8 +55,8 @@ msgid ""
 "Wir machen eine Challenge: Wer schafft es von heute bis nächste Woche "
 "Sonntag am meisten Klimapunkte zu sammeln?"
 msgstr ""
-"We are doing a challenge: Who can collect the most climate points from today"
-" until next Sunday?"
+"We are doing a challenge: Who can collect the most climate points from today "
+"until next Sunday?"
 
 #: family/templates/chat_family.html:162
 #, python-format
@@ -89,11 +89,9 @@ msgid ""
 "Erstelle eine neue Family bei ClimateQuest, um dich mit anderen Nutzern zu "
 "vergleichen und auszutauschen."
 msgstr ""
-"Create a new family on ClimateQuest to compare and exchange with other "
-"users."
+"Create a new family on ClimateQuest to compare and exchange with other users."
 
-#: family/templates/create_family.html:9
-#: family/templates/create_family.html:12
+#: family/templates/create_family.html:9 family/templates/create_family.html:12
 #: family/templates/create_family.html:37
 msgid "Family erstellen"
 msgstr "Create family"
@@ -130,8 +128,8 @@ msgid ""
 "Wir empfehlen folgende Admin-Passwort-Anforderungen, um die Family vor "
 "unerlaubter Bearbeitung zu schützen:"
 msgstr ""
-"We recommend the following admin password requirements to protect the family"
-" from unauthorized editing:"
+"We recommend the following admin password requirements to protect the family "
+"from unauthorized editing:"
 
 #: family/templates/create_family.html:30 family/templates/edit_family.html:86
 msgid "Mindestens acht Zeichen"
@@ -354,8 +352,8 @@ msgid ""
 "Weder die Chat-Funktion noch die Bearbeiten-Funktion sind für die Family "
 "worldwide ranking freigeschaltet"
 msgstr ""
-"Neither the chat function nor the edit function are available for the family"
-" worldwide ranking"
+"Neither the chat function nor the edit function are available for the family "
+"worldwide ranking"
 
 #: family/templates/family_detail.html:38
 msgid "Zeitraum"
@@ -458,3 +456,46 @@ msgstr ""
 #, python-format
 msgid "Oder <a href=\"%(url)s\">eine Family gründen</a>."
 msgstr "Or <a href=\"%(url)s\">create a family</a>."
+
+#: family/views.py:73
+#, python-brace-format
+msgid "User {actor} ist der Family {family} beigetreten"
+msgstr "User {actor} has joined the family {family}"
+
+#: family/views.py:114
+#, python-brace-format
+msgid "Neue Nachricht in Family {family} von User {actor}: {text}"
+msgstr "New message in the family {family} from user {actor}: {text}"
+
+#: family/views.py:161
+#, python-brace-format
+msgid ""
+"Der Familyname der Family {old_name} wurde von {actor} zu {name} geändert"
+msgstr ""
+"The family name of the family {old_name} was changed to {name} by {actor}"
+
+#: family/views.py:185
+#, python-brace-format
+msgid "Passwort der Family {family} wurde von User {actor} geändert"
+msgstr "The password of the family {family} was changed by user {actor}"
+
+#: family/views.py:208
+#, python-brace-format
+msgid ""
+"Das Family-Admin-Passwort der Family {family} wurde von User {actor} geändert"
+msgstr "The admin password of the family {family} was changed by user {actor}"
+
+#: family/views.py:234
+#, python-brace-format
+msgid "Du wurdest von User {actor} aus der Family {family} entfernt"
+msgstr "You were removed from the family {family} by user {actor}"
+
+#: family/views.py:244
+#, python-brace-format
+msgid "User {removed} wurde von User {actor} aus Family {family} entfernt."
+msgstr "User {removed} was removed from the family {family} by user {actor}."
+
+#: family/views.py:276
+#, python-brace-format
+msgid "Family {family} wurde von User {actor} gelöscht."
+msgstr "The family {family} was deleted by user {actor}."

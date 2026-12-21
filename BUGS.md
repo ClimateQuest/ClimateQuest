@@ -48,3 +48,11 @@ are escaped in notifications, the newsletter view checks `is_staff`).
 - [x] core/content_wizard.py - errors were computed twice per render - fixed: `cached_property`.
 - [x] core/middleware/time_zone_middleware.py - profile query on every request - fixed: time zone remembered in the
   session and refreshed when changed in the settings; test.
+- [x] core/content_wizard.py - rich text holding only `&nbsp;` counted as filled in - fixed: HTML entities are
+  unescaped before the emptiness check; tests in tests/test_content_wizard.py.
+- [x] tests/test_carbon.py - middleware tests failed on PostgreSQL (database access without db fixture) - fixed: the
+  fixture makes the database meter inert; pre-existing, also failing on the base commit.
+- [x] tests/test_translations.py - plural entries were checked against the empty `msgstr` - fixed: every plural form
+  is checked for placeholders and apostrophes.
+- [x] personals/templates/personal_settings.html, core/all_messages.py - typos "Einstellungen Einstellungen" and
+  "Abonent:innen" in source texts - fixed.

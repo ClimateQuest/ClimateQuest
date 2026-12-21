@@ -262,5 +262,5 @@ all_messages = {
     # --------
     # Newsletter
     # --------
-    "newsletter_created": _("Newsletter erstellt und an alle Abonent:innen versendet"),
+    "newsletter_created": _("Newsletter erstellt und an alle Abonnent:innen versendet"),
 }

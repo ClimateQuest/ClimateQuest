@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 16:10+0100\n"
+"POT-Creation-Date: 2026-12-21 14:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -59,12 +59,10 @@ msgstr "This costs one credit"
 
 #: personals/templates/credit_view.html:40
 #, python-format
-msgid ""
-"Du hast\n"
-"            bereits %(tree_count)s Bäume gepflanzt:"
-msgstr ""
-"You have\n"
-"            already planted %(tree_count)s trees:"
+msgid "Du hast bereits %(tree_count)s Baum gepflanzt:"
+msgid_plural "Du hast bereits %(tree_count)s Bäume gepflanzt:"
+msgstr[0] "You have already planted %(tree_count)s tree:"
+msgstr[1] "You have already planted %(tree_count)s trees:"
 
 #: personals/templates/credit_view.html:44
 #, python-format
@@ -202,10 +200,12 @@ msgstr ""
 #: personals/templates/personal_settings.html:56
 #: personals/templates/personal_settings.html:219
 #: personals/templates/personal_settings.html:244
-#: personals/templates/personal_settings.html:263
-#: personals/templates/personal_settings.html:278
-#: personals/templates/personal_settings.html:290
+#: personals/templates/personal_settings.html:269
+#: personals/templates/personal_settings.html:288
 #: personals/templates/personal_settings.html:303
+#: personals/templates/personal_settings.html:317
+#: personals/templates/personal_settings.html:331
+#: personals/templates/personal_settings.html:344
 msgid "Speichern"
 msgstr "Save"
 
@@ -330,10 +330,18 @@ msgid "Benachrichtigungen per E-Mail erhalten"
 msgstr "Receive notifications by email"
 
 #: personals/templates/personal_settings.html:236
+msgid "Newsletter-Einstellungen"
+msgstr "Newsletter settings"
+
+#: personals/templates/personal_settings.html:242
+msgid "Newsletter abonnieren"
+msgstr "Subscribe to the newsletter"
+
+#: personals/templates/personal_settings.html:261
 msgid "Einsicht persönlicher Daten"
 msgstr "Personal data visibility"
 
-#: personals/templates/personal_settings.html:242
+#: personals/templates/personal_settings.html:267
 msgid ""
 "Einsicht der persönlichen Daten (Level, Klimapunkte, Aktionen, wöchentliches "
 "Ziel, Streak) für andere User erlauben"
@@ -341,51 +349,63 @@ msgstr ""
 "Permit other users to see personal data (level, climate points, actions, "
 "weekly goal, streak)"
 
-#: personals/templates/personal_settings.html:257
+#: personals/templates/personal_settings.html:282
 msgid "Statement ändern"
 msgstr "Change statement"
 
-#: personals/templates/personal_settings.html:260
+#: personals/templates/personal_settings.html:285
 msgid "Statement"
 msgstr "Statement"
 
-#: personals/templates/personal_settings.html:272
+#: personals/templates/personal_settings.html:297
 msgid "Wöchentliches Ziel ändern"
 msgstr "Change weekly goal"
 
-#: personals/templates/personal_settings.html:275
+#: personals/templates/personal_settings.html:300
 msgid "Wöchentliches Ziel"
 msgstr "Weekly goal"
 
-#: personals/templates/personal_settings.html:282
+#: personals/templates/personal_settings.html:307
 msgid "Sprache ändern"
 msgstr "Change language"
 
-#: personals/templates/personal_settings.html:285
+#: personals/templates/personal_settings.html:310
 msgid "Sprache"
 msgstr "Language"
 
-#: personals/templates/personal_settings.html:294
+#: personals/templates/personal_settings.html:321
+msgid "Zeitzone ändern"
+msgstr "Change time zone"
+
+#: personals/templates/personal_settings.html:324
+msgid "Zeitzone"
+msgstr "Time zone"
+
+#: personals/templates/personal_settings.html:330
+msgid "Zeiten werden dir in dieser Zeitzone angezeigt."
+msgstr "Times are shown to you in this time zone."
+
+#: personals/templates/personal_settings.html:335
 msgid "Tour-Banner anzeigen / ausblenden"
 msgstr "Show / Hide tour-banner"
 
-#: personals/templates/personal_settings.html:301
+#: personals/templates/personal_settings.html:342
 msgid "Tour-Banner anzeigen"
 msgstr "Show tour-banner"
 
-#: personals/templates/personal_settings.html:307
+#: personals/templates/personal_settings.html:348
 msgid "Account löschen"
 msgstr "Delete account"
 
-#: personals/templates/personal_settings.html:308
+#: personals/templates/personal_settings.html:349
 msgid "Willst du deinen Account wirklich löschen?"
 msgstr "Do you really want to delete your account?"
 
-#: personals/templates/personal_settings.html:310
+#: personals/templates/personal_settings.html:351
 msgid "Diesen Account löschen"
 msgstr "Delete this account"
 
-#: personals/templates/personal_settings.html:311
+#: personals/templates/personal_settings.html:352
 msgid ""
 "Dadurch werden alle mit deinem Konto verknüpften Daten wie Aktionen oder "
 "Chat-Nachrichten gelöscht. Alle Mitglieder deiner Families und Communities "
@@ -395,11 +415,11 @@ msgstr ""
 "deleted. All members of your families and communities will be notified about "
 "this."
 
-#: personals/templates/personal_settings.html:315
+#: personals/templates/personal_settings.html:356
 msgid "Löschen einzelner Daten"
 msgstr "Delete individual data"
 
-#: personals/templates/personal_settings.html:317
+#: personals/templates/personal_settings.html:358
 #, python-format
 msgid ""
 "Wenn du nur einige mit deinem Konto verknüpften Daten\n"
@@ -415,7 +435,7 @@ msgstr ""
 "you want to delete. If the data can already be deleted via the website, it "
 "will actually be deleted and stored as a backup for a maximum of 14 days."
 
-#: personals/templates/personal_settings.html:325
+#: personals/templates/personal_settings.html:366
 #, python-format
 msgid ""
 "<a href=\"%(url)s\">\n"
@@ -559,7 +579,41 @@ msgstr "Climate points by category over time."
 msgid "Gesamt"
 msgstr "Total"
 
-#: personals/views.py:80
+#: personals/templates/statistics.html:213
+#, python-format
+msgid "%(category)s: %(points)s Pkt."
+msgstr "%(category)s: %(points)s pts"
+
+#: personals/templates/statistics.html:214
+#, python-format
+msgid "Summe: %(points)s Pkt."
+msgstr "Total: %(points)s pts"
+
+#: personals/views.py:60
+msgid "ClimateQuest - dein Aktivierungslink ist da!"
+msgstr "ClimateQuest - your activation link is here!"
+
+#: personals/views.py:63
+#, python-brace-format
+msgid ""
+"User {username}, mit dem / der du zusammen in einer Family warst, hat den "
+"eigenen Account gelöscht. Von {username} gesendete Nachrichten werden auch "
+"gelöscht."
+msgstr ""
+"User {username}, who you were in a family with, has deleted their account. "
+"Messages sent by {username} will be deleted as well."
+
+#: personals/views.py:67
+#, python-brace-format
+msgid ""
+"User {username}, mit dem / der du zusammen in einer Community warst, hat den "
+"eigenen Account gelöscht. Von {username} gesendete Nachrichten werden auch "
+"gelöscht."
+msgstr ""
+"User {username}, who you were in a community with, has deleted their "
+"account. Messages sent by {username} will be deleted as well."
+
+#: personals/views.py:91
 #, python-format
 msgid ""
 "Bitte klick auf den folgenden Link, um deine E-Mail-Adresse zu verifizieren: "
@@ -568,7 +622,7 @@ msgstr ""
 "Please click the following link to verify your email address: "
 "%(activation_link)s"
 
-#: personals/views.py:183
+#: personals/views.py:194
 msgid ""
 "Fehler beim E-Mail-Versand. Probiere die Registrierung ohne E-Mail und füge "
 "deine E-Mail-Adresse später in den Einstellungen hinzu."
@@ -576,11 +630,15 @@ msgstr ""
 "Error sending email. Try registering without email and add your email "
 "address later in the settings."
 
-#: personals/views.py:214
+#: personals/views.py:225
 msgid "Fehler beim E-Mail-Versand. Probiere es später erneut."
 msgstr "Error sending email. Please try again later."
 
-#: personals/views.py:407
+#: personals/views.py:421
+msgid "ClimateQuest - Passwort Reset"
+msgstr "ClimateQuest - Password reset"
+
+#: personals/views.py:423
 #, python-format
 msgid ""
 "Wir haben dir ein neues, zufällig generiertes Passwort erstellt: "

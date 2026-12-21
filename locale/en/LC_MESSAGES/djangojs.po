@@ -1,0 +1,111 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 14:54+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: static/js/content-wizard.js:42
+msgid "Schritt %(current)s von %(total)s"
+msgstr "Step %(current)s of %(total)s"
+
+#: static/js/content-wizard.js:71
+msgid "Wähle mindestens eine Sprache aus."
+msgstr "Select at least one language."
+
+#: static/js/content-wizard.js:76 static/js/content-wizard.js:86
+msgid "Bitte fülle alle Felder dieses Schritts aus."
+msgstr "Please fill in all fields of this step."
+
+#: static/js/cookie-consent.js:3
+msgid "Wir verwenden Cookies,"
+msgstr "We use cookies"
+
+#: static/js/cookie-consent.js:4
+msgid ""
+"um die Funktionalität unserer Webseite zu gewährleisten und sie vor Spam und "
+"Missbrauch zu schützen."
+msgstr "to keep our website working and to protect it from spam and abuse."
+
+#: static/js/cookie-consent.js:5
+msgid "Mehr erfahren"
+msgstr "Learn more"
+
+#: static/js/cookie-consent.js:6
+msgid ""
+"Durch das Akzeptieren der Cookies bestätigst du, dass du volljährig bist "
+"oder dass eine erziehungsberechtigte Person diese Einwilligung erteilt hat."
+msgstr ""
+"By accepting cookies, you confirm that you are of legal age or that a parent "
+"or guardian has given this consent."
+
+#: static/js/cookie-consent.js:7
+msgid "Alle akzeptieren"
+msgstr "Accept all"
+
+#: static/js/cookie-consent.js:8
+msgid "Alle ablehnen"
+msgstr "Reject all"
+
+#: static/js/cookie-consent.js:9
+msgid "Genauere Einstellungen"
+msgstr "Customize settings"
+
+#: static/js/cookie-consent.js:10
+msgid "Cookie-Auswahl:"
+msgstr "Cookie preferences:"
+
+#: static/js/cookie-consent.js:11
+msgid "Einstellungen speichern"
+msgstr "Save settings"
+
+#: static/js/cookie-consent.js:12
+msgid "Erklärung anzeigen"
+msgstr "Show explanation"
+
+#: static/js/cookie-consent.js:14
+msgid ""
+"Dieses Element ist blockiert. Bitte '%(type)s'-Cookies erlauben, um es zu "
+"sehen. Evtl. musst du die Seite anschließend neu laden."
+msgstr ""
+"This element is blocked. Please allow '%(type)s' cookies to see it. You may "
+"need to reload the page afterwards."
+
+#: static/js/cookie-consent.js:16
+msgid "Cookie-Einstellungen"
+msgstr "Cookie settings"
+
+#: static/js/cookie-consent.js:17
+msgid "Cookie-Einstellungen anzeigen"
+msgstr "Show cookie settings"
+
+#: static/js/cookie-consent.js:22
+msgid "Essenzielle Cookies"
+msgstr "Essential cookies"
+
+#: static/js/cookie-consent.js:23
+msgid ""
+"Unverzichtbar für den Betrieb der Website. Dazu gehört die Verwendung des "
+"localStorage."
+msgstr ""
+"Required for the website to work. This includes the use of localStorage."
+
+#: static/js/cookie-consent.js:26
+msgid "reCAPTCHA"
+msgstr "reCAPTCHA"
+
+#: static/js/cookie-consent.js:27
+msgid "Wird zur Registrierung benötigt."
+msgstr "Required for registration."

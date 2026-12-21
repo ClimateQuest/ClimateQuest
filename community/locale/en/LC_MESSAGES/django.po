@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 10:55+0100\n"
+"POT-Creation-Date: 2026-12-21 14:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -65,8 +65,8 @@ msgid ""
 "Wir machen eine Challenge: Wer schafft es von heute bis nächste Woche "
 "Sonntag am meisten Klimapunkte zu sammeln?"
 msgstr ""
-"We are doing a challenge: Who can collect the most climate points from today"
-" until next Sunday?"
+"We are doing a challenge: Who can collect the most climate points from today "
+"until next Sunday?"
 
 #: community/templates/chat_community.html:157
 #, python-format
@@ -100,8 +100,8 @@ msgstr "Send"
 
 #: community/templates/communities.html:5
 msgid ""
-"Übersicht über deine Communities bei ClimateQuest. Vergleiche deine Families"
-" mit anderen und tausche dich aus."
+"Übersicht über deine Communities bei ClimateQuest. Vergleiche deine Families "
+"mit anderen und tausche dich aus."
 msgstr ""
 "Overview of your communities on ClimateQuest. Compare your families with "
 "others and exchange ideas."
@@ -474,8 +474,8 @@ msgid ""
 "Tritt einer Community bei ClimateQuest bei, um dich mit anderen Families zu "
 "vergleichen und auszutauschen."
 msgstr ""
-"Join a community on ClimateQuest to compare yourself with other families and"
-" exchange ideas."
+"Join a community on ClimateQuest to compare yourself with other families and "
+"exchange ideas."
 
 #: community/templates/join_community.html:32
 #, python-format
@@ -485,3 +485,52 @@ msgid ""
 msgstr ""
 "Or\n"
 " <a href=\"%(create_community_link)s\">found a community</a>."
+
+#: community/views.py:59
+#, python-brace-format
+msgid ""
+"Die Family {family}, in der auch du Mitglied bist, ist der Community "
+"{community} beigetreten"
+msgstr ""
+"The family {family}, which you are a member of, has joined the community "
+"{community}"
+
+#: community/views.py:179
+#, python-brace-format
+msgid ""
+"Der Communityname der Community {old_name} wurde von {actor} zu {name} "
+"geändert"
+msgstr "The name of the community {old_name} was changed to {name} by {actor}"
+
+#: community/views.py:202
+#, python-brace-format
+msgid "Das Passwort der Community {community} wurde von {actor} geändert."
+msgstr "The password of the community {community} was changed by {actor}."
+
+#: community/views.py:225
+#, python-brace-format
+msgid "Das Admin-Passwort der Community {community} wurde von {actor} geändert"
+msgstr "The admin password of the community {community} was changed by {actor}"
+
+#: community/views.py:239
+#, python-brace-format
+msgid ""
+"Die Family {removed_family} wurde von {actor} aus der Community {community} "
+"entfernt"
+msgstr ""
+"The family {removed_family} was removed from the community {community} by "
+"{actor}"
+
+#: community/views.py:291
+#, python-brace-format
+msgid "Die Community {community} wurde von {actor} gelöscht"
+msgstr "The community {community} was deleted by {actor}"
+
+#: community/views.py:346
+#, python-brace-format
+msgid ""
+"Neue Nachricht in Community {community} von Family {family} / User {actor}: "
+"{text}"
+msgstr ""
+"New message in the community {community} from the family {family} / user "
+"{actor}: {text}"

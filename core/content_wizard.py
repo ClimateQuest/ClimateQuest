@@ -10,6 +10,7 @@ The languages come from ``settings.LANGUAGES``; a new language appears here with
 
 from __future__ import annotations
 
+import html
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from functools import cached_property
@@ -134,7 +135,7 @@ def _has_text(value: str | None, field: forms.Field) -> bool:
     if not value:
         return False
     if _is_rich_text(field):
-        return bool(strip_tags(value).replace("\xa0", " ").strip())
+        return bool(html.unescape(strip_tags(value)).strip())  # str.strip() also removes no-break spaces
     return True
 
 

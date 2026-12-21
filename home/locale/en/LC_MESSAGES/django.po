@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 16:10+0100\n"
+"POT-Creation-Date: 2026-12-21 14:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,77 +21,82 @@ msgstr ""
 msgid "Benachrichtigungen erstellen - Admin"
 msgstr "Create Notifications - Admin"
 
-#: home/templates/admin.html:18
+#: home/templates/admin.html:22
 msgid "Möchtest du diese Benachrichtigung wirklich erstellen?"
 msgstr "Are you sure you want to create this notification?"
 
-#: home/templates/admin.html:20
+#: home/templates/admin.html:24
 msgid "Empfänger-Typ:"
 msgstr "Receiver-Type:"
 
-#: home/templates/admin.html:22
+#: home/templates/admin.html:26
 msgid "User"
 msgstr "User"
 
-#: home/templates/admin.html:23
+#: home/templates/admin.html:27
 msgid "Family-Members"
 msgstr "Family Members"
 
-#: home/templates/admin.html:24
+#: home/templates/admin.html:28
 msgid "Community-Members"
 msgstr "Community Members"
 
-#: home/templates/admin.html:25
+#: home/templates/admin.html:29
 msgid "Event-Teilnehmer"
 msgstr "Event Participants"
 
-#: home/templates/admin.html:27
+#: home/templates/admin.html:31
 msgid "Name:"
 msgstr "Name:"
 
-#: home/templates/admin.html:28 home/templates/admin.html:46
+#: home/templates/admin.html:32 home/templates/admin.html:51
 msgid "Username"
 msgstr "Username"
 
-#: home/templates/admin.html:30
-msgid "Nachricht (Deutsch):"
-msgstr "Message (Deutsch):"
+#: home/templates/admin.html:34
+msgid ""
+"Nachricht in mindestens einer Sprache; fehlende Sprachen zeigen eine "
+"vorhandene Übersetzung."
+msgstr ""
+"Enter the message in at least one language; missing languages show an "
+"existing translation."
 
-#: home/templates/admin.html:31 home/templates/admin.html:34
+#: home/templates/admin.html:36
+#, python-format
+msgid "Nachricht (%(language)s):"
+msgstr "Message (%(language)s):"
+
+#: home/templates/admin.html:38
 msgid "Nachricht"
 msgstr "Message"
 
-#: home/templates/admin.html:33
-msgid "Nachricht (Englisch):"
-msgstr "Message (English):"
-
-#: home/templates/admin.html:36
+#: home/templates/admin.html:41
 msgid "URL:"
 msgstr "URL:"
 
-#: home/templates/admin.html:37
+#: home/templates/admin.html:42
 msgid "URL"
 msgstr "URL"
 
-#: home/templates/admin.html:38
+#: home/templates/admin.html:43
 msgid "Erstellen"
 msgstr "Create"
 
-#: home/templates/admin.html:39
+#: home/templates/admin.html:44
 msgid ""
 "Wenn alle User erreicht werden sollen, bitte Family 'worldwide ranking' "
 "angeben"
 msgstr "To reach all users, please specify the Family 'worldwide ranking'"
 
-#: home/templates/admin.html:48
+#: home/templates/admin.html:53
 msgid "Family-Name"
 msgstr "Family Name"
 
-#: home/templates/admin.html:50
+#: home/templates/admin.html:55
 msgid "Community-Name"
 msgstr "Community Name"
 
-#: home/templates/admin.html:52
+#: home/templates/admin.html:57
 msgid "Event-Id"
 msgstr "Event ID"
 
@@ -99,11 +104,11 @@ msgstr "Event ID"
 msgid "Benachrichtigungen"
 msgstr "Notifications"
 
-#: home/templates/benachrichtigungen.html:129
+#: home/templates/benachrichtigungen.html:127
 msgid "Mehr"
 msgstr "More"
 
-#: home/templates/benachrichtigungen.html:145
+#: home/templates/benachrichtigungen.html:143
 msgid "Du hast keine Benachrichtigungen"
 msgstr "You have no notifications"
 
@@ -122,6 +127,15 @@ msgstr "Schools"
 #: home/templates/companies_and_schools.html:13 home/templates/home.html:1085
 msgid "ClimateQuest für Schulen"
 msgstr "ClimateQuest for Schools"
+
+#: home/templates/companies_and_schools.html:21
+#, python-format
+msgid ""
+"Kooperationen mit ClimateQuest sind derzeit nur auf %(language)s verfügbar. "
+"Danke für dein Verständnis!"
+msgstr ""
+"Partnerships with ClimateQuest are currently only available in %(language)s. "
+"Thank you for your understanding!"
 
 #: home/templates/dashboard.html:7
 msgid "Eine Übersicht über all deine Aktivitäten und Erfolge bei ClimateQuest."
@@ -208,23 +222,30 @@ msgstr ""
 msgid "Zur Hall of Fame"
 msgstr "To the hall of fame"
 
-#: home/templates/dashboard.html:87
+#: home/templates/dashboard.html:88
+msgid "Newsletter"
+msgstr "Newsletter"
+
+#: home/templates/dashboard.html:93
 #, python-format
 msgid ""
 "Du bist auf Platz <strong>#%(rank)s</strong> im worldwide\n"
 "        ranking"
 msgstr "You are ranked <strong>#%(rank)s</strong> in the worldwide ranking"
 
-#: home/templates/dashboard.html:89
+#: home/templates/dashboard.html:95
 #, python-format
-msgid "Du hast <strong>%(entries)s</strong> Einträge in der Hall of Fame"
-msgstr "You have <strong>%(entries)s</strong> entries in the hall of fame"
+msgid "Du hast <strong>%(entries)s</strong> Eintrag in der Hall of Fame"
+msgid_plural ""
+"Du hast <strong>%(entries)s</strong> Einträge in der Hall of Fame"
+msgstr[0] "You have <strong>%(entries)s</strong> entry in the Hall of Fame"
+msgstr[1] "You have <strong>%(entries)s</strong> entries in the Hall of Fame"
 
-#: home/templates/dashboard.html:244
+#: home/templates/dashboard.html:251
 msgid "Perfekte Woche"
 msgstr "Perfect Week"
 
-#: home/templates/dashboard.html:247
+#: home/templates/dashboard.html:254
 msgid ""
 "Die <b>perfekte Woche</b> kannst du erreichen, wenn du Aktionen aus jeder "
 "Kategorie eingetragen und dein wöchentliches Ziel erreicht hast."
@@ -232,15 +253,15 @@ msgstr ""
 "You can reach the <b>perfect week</b> if you logged actions from every "
 "category and reached your weekly goal."
 
-#: home/templates/dashboard.html:252 home/templates/dashboard.html:281
+#: home/templates/dashboard.html:259 home/templates/dashboard.html:279
 msgid "Wöchentliches Ziel"
 msgstr "Weekly Goal"
 
-#: home/templates/dashboard.html:272
+#: home/templates/dashboard.html:270
 msgid "Du hast eine perfekte Woche!"
 msgstr "You have a perfect week!"
 
-#: home/templates/dashboard.html:284
+#: home/templates/dashboard.html:282
 msgid ""
 "Das <b>wöchentliche Ziel</b> gibt an, wie viele Klimapunkte du jede Woche "
 "erreichen willst. Du kannst es selbstständig verändern."
@@ -248,7 +269,7 @@ msgstr ""
 "The <b>weekly goal</b> indicates how many climate points you want to reach "
 "every week. You can change it on your own."
 
-#: home/templates/dashboard.html:293
+#: home/templates/dashboard.html:291
 #, python-format
 msgid ""
 "\n"
@@ -259,15 +280,15 @@ msgstr ""
 "        %(weekly_klimapunkte)s climate points towards the weekly goal of\n"
 "        %(weekly_goal)s climate points achieved"
 
-#: home/templates/dashboard.html:297
+#: home/templates/dashboard.html:295
 msgid "Ziel ändern"
 msgstr "Change Goal"
 
-#: home/templates/dashboard.html:408
+#: home/templates/dashboard.html:406
 msgid "Streak"
 msgstr "Streak"
 
-#: home/templates/dashboard.html:411
+#: home/templates/dashboard.html:409
 msgid ""
 "Die <b>Streak</b> gibt an, wie oft das wöchentliche Ziel hintereinander "
 "erreicht wurde."
@@ -275,27 +296,27 @@ msgstr ""
 "The <b>streak</b> indicates how often the weekly goal was achieved "
 "consecutively."
 
-#: home/templates/dashboard.html:418
+#: home/templates/dashboard.html:416
 msgid "Aktuelle Streak"
 msgstr "Current Streak"
 
-#: home/templates/dashboard.html:422
+#: home/templates/dashboard.html:420
 msgid "Wochen mit erreichtem wöchentlichen Ziel"
 msgstr "weeks with weekly goal achieved"
 
-#: home/templates/dashboard.html:427
+#: home/templates/dashboard.html:425
 msgid "Du hast dein wöchentliches Ziel diese Woche bereits erreicht"
 msgstr "You have already reached your weekly goal this week"
 
-#: home/templates/dashboard.html:428
+#: home/templates/dashboard.html:426
 msgid "Du hast dein wöchentliches Ziel diese Woche noch nicht erreicht"
 msgstr "You haven't reached your weekly goal this week yet"
 
-#: home/templates/dashboard.html:435
+#: home/templates/dashboard.html:433
 msgid "Klimapunkte"
 msgstr "Climate Points"
 
-#: home/templates/dashboard.html:437
+#: home/templates/dashboard.html:435
 msgid ""
 "Die <b>Klimapunkte</b> geben an, wie viele Klimapunkte du insgesamt bereits "
 "gesammelt hast."
@@ -303,7 +324,7 @@ msgstr ""
 "The <b>climate points</b> indicate, how many climate points you already "
 "collected overall."
 
-#: home/templates/dashboard.html:438
+#: home/templates/dashboard.html:436
 #, python-format
 msgid ""
 "Du hast bereits\n"
@@ -311,27 +332,27 @@ msgid ""
 "            gesammelt."
 msgstr "You have already collected %(klimapunkte)s climate points."
 
-#: home/templates/dashboard.html:442
+#: home/templates/dashboard.html:440
 msgid "Zu den Klimapunkten"
 msgstr "To Climate Points"
 
-#: home/templates/dashboard.html:447
+#: home/templates/dashboard.html:445
 msgid "Level"
 msgstr "Level"
 
-#: home/templates/dashboard.html:449
+#: home/templates/dashboard.html:447
 msgid ""
 "Je nachdem, wie viele Klimapunkte du bereits insgesamt gesammelt hast, "
 "besitzt du ein anderes <b>Level</b>."
 msgstr ""
-"Depending on how many Climate Points you have accumulated in total so "
-"far,you hold a different <b>level</b>."
+"Depending on how many Climate Points you have accumulated in total so far,"
+"you hold a different <b>level</b>."
 
-#: home/templates/dashboard.html:449
+#: home/templates/dashboard.html:447
 msgid "Du bist im Level"
 msgstr "You are at level"
 
-#: home/templates/dashboard.html:453
+#: home/templates/dashboard.html:450
 msgid "Zu den Levels"
 msgstr "To Levels"
 
@@ -358,7 +379,6 @@ msgstr ""
 "        is:"
 
 #: home/templates/datenschutz.html:19
-#| msgid "Fraqment Film GbR"
 msgid "Fraqment Film"
 msgstr "Fraqment Film"
 

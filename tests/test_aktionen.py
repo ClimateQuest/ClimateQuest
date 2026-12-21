@@ -349,7 +349,7 @@ def test_weekly_cron_adds_actions(user, make_user, week_type):
     assert Aktion.objects.filter(user=user).count() == 1
     assert Aktion.objects.filter(user=recent).count() == 0
     assert "Eingetragen" in Aktion.objects.get(user=user).description
-    assert "added by" in Aktion.objects.get(user=english).description
+    assert "Added by" in Aktion.objects.get(user=english).description
 
 
 def test_weekly_cron_query_count(make_user, week_type, django_assert_max_num_queries):

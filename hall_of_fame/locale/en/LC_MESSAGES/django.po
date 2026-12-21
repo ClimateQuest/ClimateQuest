@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 10:55+0100\n"
+"POT-Creation-Date: 2026-12-21 14:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,96 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: hall_of_fame/services.py:84
+#, python-brace-format
+msgid ""
+"Hat zwischen dem {start} und dem {end} 50 oder mehr Klimapunkte gesammelt."
+msgstr "Collected 50 or more climate points between {start} and {end}."
+
+#: hall_of_fame/services.py:85
+#, python-brace-format
+msgid ""
+"War zwischen dem {start} und dem {end} einer der Top-5 Klimapunkt-Sammler."
+msgstr ""
+"Was one of the top 5 climate point collectors between {start} and {end}."
+
+#: hall_of_fame/services.py:86
+#, python-brace-format
+msgid ""
+"Ist zwischen dem {start} und dem {end} mindestens 50 Kilometer Fahrrad "
+"gefahren."
+msgstr "Cycled at least 50 kilometers between {start} and {end}."
+
+#: hall_of_fame/services.py:87
+#, python-brace-format
+msgid "Hat sich zwischen dem {start} und dem {end} vegetarisch ernährt."
+msgstr "Ate a vegetarian diet between {start} and {end}."
+
+#: hall_of_fame/services.py:88
+#, python-brace-format
+msgid "Hat sich zwischen dem {start} und dem {end} vegan ernährt."
+msgstr "Ate a vegan diet between {start} and {end}."
+
+#: hall_of_fame/services.py:89
+#, python-brace-format
+msgid "Hat zwischen dem {start} und dem {end} einen Artikel veröffentlicht."
+msgstr "Published an article between {start} and {end}."
+
+#: hall_of_fame/services.py:90
+#, python-brace-format
+msgid "Hat zwischen dem {start} und dem {end} ein Event veröffentlicht."
+msgstr "Published an event between {start} and {end}."
+
+#: hall_of_fame/services.py:91
+#, python-brace-format
+msgid "Hat zwischen dem {start} und dem {end} eine Petition erstellt."
+msgstr "Started a petition between {start} and {end}."
+
+#: hall_of_fame/services.py:96
+msgid "Sei in der nächsten Woche einer der Top-5 Klimapunkte-Sammler"
+msgstr "Be one of the top 5 climate point collectors next week"
+
+#: hall_of_fame/services.py:97
+msgid "Fahre nächste Woche mindestens 50 Kilometer mit dem Fahrrad"
+msgstr "Cycle at least 50 kilometers next week"
+
+#: hall_of_fame/services.py:98
+msgid "Ernähre dich nächste Woche vegetarisch"
+msgstr "Eat vegetarian next week"
+
+#: hall_of_fame/services.py:99
+msgid "Ernähre dich nächste Woche vegan"
+msgstr "Eat vegan next week"
+
+#: hall_of_fame/services.py:100
+msgid "Erstelle nächste Woche mindestens einen Artikel"
+msgstr "Write at least one article next week"
+
+#: hall_of_fame/services.py:101
+msgid "Erstelle nächste Woche mindestens ein Event"
+msgstr "Create at least one event next week"
+
+#: hall_of_fame/services.py:102
+msgid "Erstelle nächste Woche mindestens eine Petition"
+msgstr "Start at least one petition next week"
+
+#: hall_of_fame/services.py:103
+msgid "Sammle nächste Woche mindestens 50 Klimapunkte"
+msgstr "Collect at least 50 climate points next week"
+
+#: hall_of_fame/services.py:105
+msgid "Du wurdest in die Hall of Fame aufgenommen"
+msgstr "You have been inducted into the Hall of Fame"
+
+#: hall_of_fame/services.py:106
+#, python-brace-format
+msgid ""
+"Es ist eine neue Challenge verfügbar, um nächste Woche in die Hall of Fame "
+"zu kommen: {challenge}"
+msgstr ""
+"A new challenge is available to get into the Hall of Fame next week: "
+"{challenge}"
 
 #: hall_of_fame/templates/hall_of_fame_detail.html:4
 msgid "Sie dir die besten User von ClimateQuest an!"
@@ -27,13 +117,17 @@ msgstr "Legends & GOATS"
 
 #: hall_of_fame/templates/hall_of_fame_detail.html:197
 msgid ""
-"Die Hall of Fame enthält die besten User von ClimateQuest. Regelmäßig werden von uns Quests\n"
+"Die Hall of Fame enthält die besten User von ClimateQuest. Regelmäßig werden "
+"von uns Quests\n"
 "            veröffentlicht,\n"
 "            zum\n"
-"            Beispiel <i>Sammle diese Woche mindestens 50 Klimapunkte</i> oder <i>Gehöre diese Woche zu den Top 5\n"
-"                Klimapunkt-Sammlern</i>. Jeder User, der das schafft, erhält einen Eintrag in der Hall of Fame. User,\n"
+"            Beispiel <i>Sammle diese Woche mindestens 50 Klimapunkte</i> "
+"oder <i>Gehöre diese Woche zu den Top 5\n"
+"                Klimapunkt-Sammlern</i>. Jeder User, der das schafft, erhält "
+"einen Eintrag in der Hall of Fame. User,\n"
 "            die es\n"
-"            sogar mehrfach in die Hall of Fame schaffen, werden höher gelistet."
+"            sogar mehrfach in die Hall of Fame schaffen, werden höher "
+"gelistet."
 msgstr ""
 "The Hall of Fame contains the best users of ClimateQuest. We regularly "
 "publish quests, for example <i>Collect at least 150 climate points this "
@@ -44,13 +138,19 @@ msgstr ""
 #: hall_of_fame/templates/hall_of_fame_detail.html:204
 msgid ""
 "Um in die Hall of Fame zu kommen, musst du nächste Woche folgendes machen: "
-msgstr ""
-"To get into the Hall of Fame, you have to do the following next week: "
+msgstr "To get into the Hall of Fame, you have to do the following next week: "
 
-#: hall_of_fame/templates/hall_of_fame_detail.html:235
+#: hall_of_fame/templates/hall_of_fame_detail.html:223
+#, python-format
+msgid "%(counter)s Eintrag"
+msgid_plural "%(counter)s Einträge"
+msgstr[0] "%(counter)s entry"
+msgstr[1] "%(counter)s entries"
+
+#: hall_of_fame/templates/hall_of_fame_detail.html:233
 msgid "Noch keine Einträge vorhanden."
 msgstr "No entries yet."
 
-#: hall_of_fame/templates/hall_of_fame_detail.html:244
+#: hall_of_fame/templates/hall_of_fame_detail.html:242
 msgid "Zu mir"
 msgstr "To me"

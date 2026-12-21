@@ -25,10 +25,11 @@ def test_catalog_is_complete_and_consistent(path):
         assert "fuzzy" not in entry.flags, f"fuzzy entry: {entry.msgid[:60]!r}"
         translations = entry.msgstr_plural.values() if entry.msgid_plural else [entry.msgstr]
         assert all(t.strip() for t in translations), f"empty translation: {entry.msgid[:60]!r}"
-        assert sorted(PLACEHOLDER.findall(entry.msgid)) == sorted(PLACEHOLDER.findall(entry.msgstr)), (
-            f"placeholders differ: {entry.msgid[:60]!r}"
-        )
-        assert not re.search("[´`]", entry.msgstr), f"use a plain apostrophe: {entry.msgid[:60]!r}"
+        for translation in translations:
+            assert sorted(PLACEHOLDER.findall(entry.msgid)) == sorted(PLACEHOLDER.findall(translation)), (
+                f"placeholders differ: {entry.msgid[:60]!r}"
+            )
+            assert not re.search("[´`]", translation), f"use a plain apostrophe: {entry.msgid[:60]!r}"
 
 
 @pytest.mark.parametrize("path", PO_FILES, ids=lambda p: str(p.relative_to(ROOT)))

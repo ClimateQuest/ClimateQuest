@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 17:49+0100\n"
+"POT-Creation-Date: 2026-12-21 14:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -130,7 +130,7 @@ msgstr "Community login credentials invalid"
 msgid "Community ID wurde nicht übergeben"
 msgstr "Community ID was not provided"
 
-#: core/all_messages.py:43 core/all_messages.py:221
+#: core/all_messages.py:43 core/all_messages.py:226
 msgid "Community wurde nicht gefunden"
 msgstr "Community was not found"
 
@@ -138,7 +138,7 @@ msgstr "Community was not found"
 msgid "Family ID wurde nicht übergeben"
 msgstr "Family ID was not provided"
 
-#: core/all_messages.py:45 core/all_messages.py:71 core/all_messages.py:220
+#: core/all_messages.py:45 core/all_messages.py:71 core/all_messages.py:225
 msgid "Family wurde nicht gefunden"
 msgstr "Family was not found"
 
@@ -319,22 +319,42 @@ msgid "E-Mail Benachrichtigungen deaktiviert"
 msgstr "Email notifications disabled"
 
 #: core/all_messages.py:110
+msgid "Newsletter aktiviert"
+msgstr "Newsletter enabled"
+
+#: core/all_messages.py:111
+msgid "Newsletter deaktiviert"
+msgstr "Newsletter disabled"
+
+#: core/all_messages.py:112
 msgid "Persönliche Daten Ansicht aktiviert"
 msgstr "Personal data view enabled"
 
-#: core/all_messages.py:111
+#: core/all_messages.py:113
 msgid "Persönliche Daten Ansicht blockiert"
 msgstr "Personal data view blocked"
 
-#: core/all_messages.py:112
+#: core/all_messages.py:114
 msgid "Account erfolgreich gelöscht"
 msgstr "Account successfully deleted"
 
-#: core/all_messages.py:113
+#: core/all_messages.py:115
+msgid "Sprache erfolgreich geändert"
+msgstr "Language successfully changed"
+
+#: core/all_messages.py:116
+msgid "Zeitzone erfolgreich geändert"
+msgstr "Time zone successfully changed"
+
+#: core/all_messages.py:117
+msgid "Unbekannte Zeitzone"
+msgstr "Unknown time zone"
+
+#: core/all_messages.py:118
 msgid "E-Mail-Adresse nicht vorhanden"
 msgstr "Email address does not exist"
 
-#: core/all_messages.py:115
+#: core/all_messages.py:120
 msgid ""
 "Wir haben dir eine Nachricht mit deinem Usernamen und einem neuen, zufällig "
 "generiertem Passwort geschickt. Melde dich damit an und ändere aus "
@@ -344,11 +364,11 @@ msgstr ""
 "password. Log in with it and change your password as soon as possible for "
 "security reasons under \"Edit Profile\""
 
-#: core/all_messages.py:117
+#: core/all_messages.py:122
 msgid "Ein Fehler ist beim Zurücksetzen des Passwortes aufgetreten"
 msgstr "An error occurred while resetting the password"
 
-#: core/all_messages.py:119
+#: core/all_messages.py:124
 msgid ""
 "E-Mail-Adresse erfolgreich geändert. Ein Aktivierungslink wurde an diese "
 "Adresse gesendet"
@@ -356,7 +376,7 @@ msgstr ""
 "Email address successfully changed. An activation link has been sent to this "
 "address"
 
-#: core/all_messages.py:122
+#: core/all_messages.py:127
 msgid ""
 "E-Mail-Adresse erfolgreich geändert. Du hast jetzt keine E-Mail Adresse mehr "
 "hinterlegt und musst daher nichts verifizieren"
@@ -364,46 +384,46 @@ msgstr ""
 "Email address successfully changed. You no longer have an email address on "
 "file and therefore do not need to verify anything"
 
-#: core/all_messages.py:124
+#: core/all_messages.py:129
 msgid ""
 "Du hast keine E-Mail-Adresse angegeben und musst daher nichts verifizieren"
 msgstr ""
 "You have not provided an email address and therefore do not need to verify "
 "anything"
 
-#: core/all_messages.py:125
+#: core/all_messages.py:130
 msgid "Du hast erfolgreich dein Statement geupdated"
 msgstr "You have successfully updated your statement"
 
-#: core/all_messages.py:126
+#: core/all_messages.py:131
 msgid "Du bist bereits verifiziert. Logge dich direkt ein"
 msgstr "You are already verified. Log in directly"
 
-#: core/all_messages.py:127
+#: core/all_messages.py:132
 msgid "E-Mail-Adresse erfolgreich verifiziert"
 msgstr "Email address successfully verified"
 
-#: core/all_messages.py:128
+#: core/all_messages.py:133
 msgid "Verifizierungs-E-Mail erfolgreich erneut gesendet"
 msgstr "Verification email successfully resent"
 
-#: core/all_messages.py:129
+#: core/all_messages.py:134
 msgid "Wöchentliches Ziel erfolgreich geändert"
 msgstr "Weekly goal successfully changed"
 
-#: core/all_messages.py:130
+#: core/all_messages.py:135
 msgid "Das wöchentliche Ziel ist zu klein"
 msgstr "The weekly goal is too small"
 
-#: core/all_messages.py:131
+#: core/all_messages.py:136
 msgid "Die Tour-Banner werden jetzt angezeigt"
 msgstr "The tour-banners will be shown now"
 
-#: core/all_messages.py:132
+#: core/all_messages.py:137
 msgid "Die Tour-Banner werden nicht mehr angezeigt"
 msgstr "The tour-banners won't be shown now"
 
-#: core/all_messages.py:134
+#: core/all_messages.py:139
 msgid ""
 "Du hast dich über einen Drittanbieter registriert und hast daher gar kein "
 "ClimateQuest Passwort"
@@ -411,55 +431,55 @@ msgstr ""
 "You registered via a third-party auth service and have no ClimateQuest "
 "password because of that"
 
-#: core/all_messages.py:136
+#: core/all_messages.py:141
 msgid "Beim Pflanzen deines Baumes ist ein Fehler aufgetreten"
 msgstr "An error occurred while planting your tree"
 
-#: core/all_messages.py:140
+#: core/all_messages.py:145
 msgid "Wähle einen Aktionstyp aus"
 msgstr "Select an action type"
 
-#: core/all_messages.py:141
+#: core/all_messages.py:146
 msgid "Gib eine Menge an"
 msgstr "Enter a quantity"
 
-#: core/all_messages.py:142 core/all_messages.py:151
+#: core/all_messages.py:147 core/all_messages.py:156
 msgid "Ungültige Menge"
 msgstr "Invalid quantity"
 
-#: core/all_messages.py:143
+#: core/all_messages.py:148
 msgid "Die Menge muss positiv sein"
 msgstr "The quantity must be positive"
 
-#: core/all_messages.py:144
+#: core/all_messages.py:149
 msgid "Ungültiger Aktionstyp"
 msgstr "Invalid action type"
 
-#: core/all_messages.py:145
+#: core/all_messages.py:150
 msgid "Aktion erfolgreich hinzugefügt"
 msgstr "Action successfully added"
 
-#: core/all_messages.py:146
+#: core/all_messages.py:151
 msgid "Name der Aktion wurde nicht übergeben"
 msgstr "Action name was not provided"
 
-#: core/all_messages.py:147
+#: core/all_messages.py:152
 msgid "ID der Aktion wurde nicht übergeben"
 msgstr "Action ID was not provided"
 
-#: core/all_messages.py:148
+#: core/all_messages.py:153
 msgid "Aktion existiert nicht"
 msgstr "Action does not exist"
 
-#: core/all_messages.py:149
+#: core/all_messages.py:154
 msgid "Aktion erfolgreich bearbeitet"
 msgstr "Action successfully edited"
 
-#: core/all_messages.py:150
+#: core/all_messages.py:155
 msgid "Aktion erfolgreich gelöscht"
 msgstr "Action successfully deleted"
 
-#: core/all_messages.py:154
+#: core/all_messages.py:159
 msgid ""
 "Die angegebene Menge ist zu hoch, um realistisch zu sein. Weitere "
 "Informationen findest du in <a href='https://climate-quest.de/artikel/"
@@ -469,7 +489,7 @@ msgstr ""
 "see <a href='https://climate-quest.de/artikel/artikel_detail/9'>this "
 "article</a>"
 
-#: core/all_messages.py:159
+#: core/all_messages.py:164
 msgid ""
 "Das angegebene Datum liegt zu weit in der Vergangenheit. Weitere "
 "Informationen findest du in <a href='https://climate-quest.de/artikel/"
@@ -478,184 +498,184 @@ msgstr ""
 "The specified date is too far in the past. For more information, see <a "
 "href='https://climate-quest.de/artikel/artikel_detail/18'>this article</a>"
 
-#: core/all_messages.py:163
+#: core/all_messages.py:168
 msgid ""
 "Diese oder eine verwandte Aktion wurde im gleichen Zeitraum schon einmal "
 "eingetragen"
 msgstr "This or a related action has already been entered in the same period"
 
-#: core/all_messages.py:165
+#: core/all_messages.py:170
 msgid "Aktion wird jetzt getrackt"
 msgstr "Action is now being tracked"
 
-#: core/all_messages.py:167
+#: core/all_messages.py:172
 msgid ""
 "Aktion kann nicht getrackt werden, da eine verwandte Aktion bereits getrackt "
 "wird."
 msgstr "Action can't be tracked because a related action is already tracked."
 
-#: core/all_messages.py:169
+#: core/all_messages.py:174
 msgid "Aktion wird nicht mehr getrackt"
 msgstr "Action is no longer being tracked"
 
-#: core/all_messages.py:173
+#: core/all_messages.py:178
 msgid "Das Datum muss mindestens einen Tag in der Zukunft liegen"
 msgstr "The date must be at least one day in the future"
 
-#: core/all_messages.py:174
+#: core/all_messages.py:179
 msgid "Event erfolgreich erstellt"
 msgstr "Event successfully created"
 
-#: core/all_messages.py:175
+#: core/all_messages.py:180
 msgid "Event erfolgreich bearbeitet"
 msgstr "Event successfully edited"
 
-#: core/all_messages.py:176
+#: core/all_messages.py:181
 msgid "Event erfolgreich gelöscht"
 msgstr "Event successfully deleted"
 
-#: core/all_messages.py:177
+#: core/all_messages.py:182
 msgid "Event existiert nicht"
 msgstr "Event does not exist"
 
-#: core/all_messages.py:178
+#: core/all_messages.py:183
 msgid "Erfolgreich aus Event ausgetreten"
 msgstr "Successfully left the event"
 
-#: core/all_messages.py:179
+#: core/all_messages.py:184
 msgid "Dem Event erfolgreich beigetreten"
 msgstr "Successfully joined the event"
 
-#: core/all_messages.py:180
+#: core/all_messages.py:185
 msgid ""
 "Du bist der Creator dieses Events und kannst daher nicht noch Teilnehmer "
 "werden"
 msgstr ""
 "You are the creator of this event and therefore cannot become a participant"
 
-#: core/all_messages.py:181
+#: core/all_messages.py:186
 msgid "Du hast keine Berechtigungen, dieses Event zu bearbeiten"
 msgstr "You do not have permissions to edit this event"
 
-#: core/all_messages.py:182
+#: core/all_messages.py:187
 msgid "Frage erfolgreich gestellt"
 msgstr "Question successfully asked"
 
-#: core/all_messages.py:183
+#: core/all_messages.py:188
 msgid "Frage erfolgreich beantwortet"
 msgstr "Question successfully answered"
 
-#: core/all_messages.py:185
+#: core/all_messages.py:190
 msgid ""
 "Wenn du nach der Teilnehmeranzahl filterst, muss das Suchwort eine Zahl sein"
 msgstr ""
 "If you filter by number of participants, the search term must be a number"
 
-#: core/all_messages.py:190
+#: core/all_messages.py:195
 msgid "Artikel erfolgreich erstellt"
 msgstr "Article successfully created"
 
-#: core/all_messages.py:191
+#: core/all_messages.py:196
 msgid "Artikel erfolgreich bearbeitet"
 msgstr "Article successfully edited"
 
-#: core/all_messages.py:192
+#: core/all_messages.py:197
 msgid "Artikel erfolgreich gelöscht"
 msgstr "Article successfully deleted"
 
-#: core/all_messages.py:193
+#: core/all_messages.py:198
 msgid "Artikel existiert nicht"
 msgstr "Article does not exist"
 
-#: core/all_messages.py:194
+#: core/all_messages.py:199
 msgid "Du hast keine Berechtigungen, diesen Artikel zu bearbeiten"
 msgstr "You do not have permissions to edit this article"
 
-#: core/all_messages.py:195
+#: core/all_messages.py:200
 msgid "Kommentar erfolgreich gestellt"
 msgstr "Comment successfully posted"
 
-#: core/all_messages.py:196
+#: core/all_messages.py:201
 msgid "Kommentar erfolgreich beantwortet"
 msgstr "Comment successfully answered"
 
-#: core/all_messages.py:197
+#: core/all_messages.py:202
 msgid "Du hast den Artikel erfolgreich gelikt"
 msgstr "You have successfully liked the article"
 
-#: core/all_messages.py:198
+#: core/all_messages.py:203
 msgid "Du hast den Like zum Artikel erfolgreich entfernt"
 msgstr "You have successfully removed the like from the article"
 
-#: core/all_messages.py:199
+#: core/all_messages.py:204
 msgid "Wenn du nach Likes filterst, muss das Suchwort eine Zahl sein"
 msgstr "If you filter by likes, the search term must be a number"
 
-#: core/all_messages.py:200
+#: core/all_messages.py:205
 msgid "Artikel erfolgreich verifiziert"
 msgstr "Article successfully verified"
 
-#: core/all_messages.py:201
+#: core/all_messages.py:206
 msgid "Verifizierung erfolgreich gelöscht"
 msgstr "Verification successfully deleted"
 
-#: core/all_messages.py:202
+#: core/all_messages.py:207
 msgid "Erfolgreich Artikel gesperrt"
 msgstr "Article successfully blocked"
 
-#: core/all_messages.py:203
+#: core/all_messages.py:208
 msgid "Sperrung erfolgreich gelöscht"
 msgstr "Block successfully deleted"
 
-#: core/all_messages.py:204
+#: core/all_messages.py:209
 msgid "Du darfst deinen eigenen Artikel nicht liken"
 msgstr "You aren't allowed to like your own article"
 
-#: core/all_messages.py:208
+#: core/all_messages.py:213
 msgid "Post nicht gefunden"
 msgstr "Post not found"
 
-#: core/all_messages.py:212
+#: core/all_messages.py:217
 msgid "User nicht gefunden"
 msgstr "User not found"
 
-#: core/all_messages.py:213
+#: core/all_messages.py:218
 msgid "Nachricht erfolgreich gesendet"
 msgstr "Message successfully sent"
 
-#: core/all_messages.py:214
+#: core/all_messages.py:219
 msgid "Der User wurde erfolgreich gemeldet"
 msgstr "The user was successfully reported"
 
-#: core/all_messages.py:215
+#: core/all_messages.py:220
 msgid "Der User hat die Ansicht seiner Daten geblockt"
 msgstr "The user has blocked the view of their data"
 
-#: core/all_messages.py:219
+#: core/all_messages.py:224
 msgid "User wurde nicht gefunden"
 msgstr "User was not found"
 
-#: core/all_messages.py:222
+#: core/all_messages.py:227
 msgid "Event wurde nicht gefunden"
 msgstr "Event was not found"
 
-#: core/all_messages.py:223
+#: core/all_messages.py:228
 msgid "Ungültiger Empfänger-Typ der Nachricht"
 msgstr "Invalid recipient type of the message"
 
-#: core/all_messages.py:224
+#: core/all_messages.py:229
 msgid "Benachrichtigung erfolgreich an alle Empfänger gesendet"
 msgstr "Notification successfully sent to all recipients"
 
-#: core/all_messages.py:225
+#: core/all_messages.py:230
 msgid "User erfolgreich gelöscht"
 msgstr "User successfully deleted"
 
-#: core/all_messages.py:226
+#: core/all_messages.py:231
 msgid "Die Passwörter der Family worldwide_ranking sind aktuell"
 msgstr "The passwords of the family worldwide_ranking are current"
 
-#: core/all_messages.py:228
+#: core/all_messages.py:233
 msgid ""
 "Die Passwörter der Family worldwide-Ranking waren ungültig und entsprechend "
 "der gespeicherten Passwörter geändert"
@@ -663,76 +683,276 @@ msgstr ""
 "The passwords of the family worldwide-Ranking were invalid and changed "
 "according to the stored passwords"
 
-#: core/all_messages.py:230
+#: core/all_messages.py:235
 msgid ""
 "Jedem User wurde ein UserErweitert hinzugefügt, sofern noch nicht vorhanden"
 msgstr "A UserErweitert was added to each user, if not already present"
 
-#: core/all_messages.py:234
+#: core/all_messages.py:239
 msgid "Petition hinzugefügt"
 msgstr "Petition added"
 
-#: core/all_messages.py:235
+#: core/all_messages.py:240
+msgid "Petition erfolgreich bearbeitet"
+msgstr "Petition successfully edited"
+
+#: core/all_messages.py:241
+msgid "Beitrag erfolgreich bearbeitet"
+msgstr "Post successfully edited"
+
+#: core/all_messages.py:242
+msgid "Update gespeichert"
+msgstr "Update saved"
+
+#: core/all_messages.py:243
 msgid "Petition nicht gefunden"
 msgstr "Petition not found"
 
-#: core/all_messages.py:236
+#: core/all_messages.py:244
 msgid "Petition erfolgreich unterschrieben"
 msgstr "Petition successfully signed"
 
-#: core/all_messages.py:237
+#: core/all_messages.py:245
 msgid "Unterschrift erfolgreich entfernt"
 msgstr "Signature successfully removed"
 
-#: core/all_messages.py:238
+#: core/all_messages.py:246
 msgid "Wenn du nach Unterschriften filterst, muss das Suchwort eine Zahl sein"
 msgstr "If you filter by signatures, the search term must be a number"
 
-#: core/all_messages.py:239
+#: core/all_messages.py:247
 msgid "Das Ziel muss eine Zahl sein"
 msgstr "The goal must be a number"
 
-#: core/all_messages.py:240
+#: core/all_messages.py:248
 msgid "Das Ziel ist zu groß"
 msgstr "The goal is too large"
 
-#: core/all_messages.py:241
+#: core/all_messages.py:249
 msgid "Das Ziel muss mindestens 10 sein"
 msgstr "The goal must be at least 10"
 
-#: core/all_messages.py:242
+#: core/all_messages.py:250
 msgid "Ziel erfolgreich aktualisiert"
 msgstr "Goal successfully updated"
 
-#: core/all_messages.py:243
+#: core/all_messages.py:251
 msgid "Du hast die Petition zum Erfolg erklärt!"
 msgstr "You have declared the petition a success!"
 
-#: core/all_messages.py:244
+#: core/all_messages.py:252
 msgid "Du hast den Erfolg der Petition gelöscht"
 msgstr "You have deleted the success of the petition"
 
-#: core/all_messages.py:248
+#: core/all_messages.py:256
 #, python-brace-format
 msgid "Maximal {max_size_mb} MB erlaubt"
 msgstr "Maximum {max_size_mb} MB allowed"
 
-#: core/all_messages.py:249
+#: core/all_messages.py:257
 msgid "Ungültige Dateiendung"
 msgstr "Invalid file extension"
 
-#: core/all_messages.py:250
+#: core/all_messages.py:258
 msgid "Ungültiges Bild"
 msgstr "Invalid image"
 
-#: core/all_messages.py:251
+#: core/all_messages.py:259
 msgid "Ungültiger Dateityp"
 msgstr "Invalid file type"
 
-#: core/all_messages.py:252
+#: core/all_messages.py:260
 msgid "Ungültiger MIME-Typ"
 msgstr "Invalid MIME type"
 
-#: core/all_messages.py:253
+#: core/all_messages.py:261
 msgid "Ungültiges Seitenverhältnis"
 msgstr "Invalid aspect ratio"
+
+#: core/all_messages.py:265
+msgid "Newsletter erstellt und an alle Abonnent:innen versendet"
+msgstr "Newsletter created and sent to all subscribers"
+
+#: core/content_wizard.py:54
+#, python-format
+msgid "Schritt %(step)s (%(title)s): %(message)s"
+msgstr "Step %(step)s (%(title)s): %(message)s"
+
+#: core/content_wizard.py:89 core/content_wizard.py:235
+msgid "Sprachen"
+msgstr "Languages"
+
+#: core/content_wizard.py:91
+msgid "Wähle mindestens eine Sprache aus."
+msgstr "Select at least one language."
+
+#: core/content_wizard.py:249
+msgid "Details"
+msgstr "Details"
+
+#: core/templates/400.html:7
+msgid "400 – Ungültige Anfrage"
+msgstr "400 – Bad Request"
+
+#: core/templates/400.html:179
+msgid "Ungültige Anfrage"
+msgstr "Bad request"
+
+#: core/templates/400.html:180
+msgid ""
+"Die Anfrage konnte nicht verarbeitet werden. Bitte überprüfe die eingegebene "
+"Adresse oder versuche es erneut."
+msgstr ""
+"Your request could not be processed. Please check the address you entered or "
+"try again."
+
+#: core/templates/400.html:185 core/templates/5xx.html:193
+msgid "Erneut versuchen"
+msgstr "Try again"
+
+#: core/templates/400.html:186 core/templates/403.html:185
+#: core/templates/404.html:177 core/templates/5xx.html:194
+#: core/templates/csrf.html:170
+msgid "Zur Startseite"
+msgstr "Go to the home page"
+
+#: core/templates/400.html:191
+msgid "Fehlercode: 400 – Ungültige oder fehlerhafte Anfrage"
+msgstr "Error code: 400 – Invalid or malformed request"
+
+#: core/templates/400.html:195
+msgid ""
+"Diese Seite wird angezeigt, wenn eine Anfrage nicht korrekt verarbeitet "
+"werden konnte."
+msgstr "This page is shown when a request could not be processed correctly."
+
+#: core/templates/403.html:7
+msgid "403 – Zugriff verweigert"
+msgstr "403 – Access Denied"
+
+#: core/templates/403.html:179
+msgid "Zugriff verweigert"
+msgstr "Access denied"
+
+#: core/templates/403.html:180
+msgid ""
+"Du hast nicht die erforderlichen Berechtigungen, um diese Seite aufzurufen. "
+"Falls du glaubst, dass dies ein Fehler ist, kontaktiere bitte den <a "
+"href=\"mailto:info@climate-quest.de\">Support</a>."
+msgstr ""
+"You don't have permission to view this page. If you think this is a mistake, "
+"please contact <a href=\"mailto:info@climate-quest.de\">support</a>."
+
+#: core/templates/403.html:186 core/templates/404.html:178
+msgid "Zurück"
+msgstr "Back"
+
+#: core/templates/403.html:191
+msgid "Fehlercode: 403 – Zugriff nicht erlaubt"
+msgstr "Error code: 403 – Access not allowed"
+
+#: core/templates/403.html:195
+msgid ""
+"Diese Seite erscheint, wenn der Zugriff auf eine Ressource verweigert wurde."
+msgstr "This page appears when access to a resource has been denied."
+
+#: core/templates/404.html:7
+msgid "404 – Seite nicht gefunden"
+msgstr "404 – Page Not Found"
+
+#: core/templates/404.html:171
+msgid "404 - Seite nicht gefunden"
+msgstr "404 - Page not found"
+
+#: core/templates/404.html:172
+msgid ""
+"Die angeforderte Seite existiert nicht oder wurde verschoben. Vielleicht "
+"hilft dir einer der folgenden Schritte."
+msgstr ""
+"The page you requested doesn't exist or has been moved. One of the following "
+"options may help."
+
+#: core/templates/404.html:183
+msgid "Fehlercode: 404 – Ressource nicht gefunden"
+msgstr "Error code: 404 – Resource not found"
+
+#: core/templates/404.html:187
+msgid "Diese Seite wird angezeigt, wenn eine Adresse nicht existiert."
+msgstr "This page is shown when an address doesn't exist."
+
+#: core/templates/5xx.html:7
+msgid "5xx - Serverfehler"
+msgstr "5xx - Server Error"
+
+#: core/templates/5xx.html:187
+msgid "Serverfehler"
+msgstr "Server error"
+
+#: core/templates/5xx.html:188
+msgid ""
+"Auf unserem Server ist ein unerwarteter Fehler aufgetreten. Wir arbeiten "
+"bereits an der Behebung."
+msgstr ""
+"An unexpected error occurred on our server. We're already working on a fix."
+
+#: core/templates/5xx.html:199
+msgid "Fehlercode: 5xx – Interner Serverfehler"
+msgstr "Error code: 5xx – Internal server error"
+
+#: core/templates/5xx.html:203
+msgid ""
+"Diese Seite wird angezeigt, wenn unser Server vorübergehend nicht korrekt "
+"antwortet."
+msgstr ""
+"This page is shown when our server is temporarily not responding correctly."
+
+#: core/templates/5xx.html:222
+msgid "Verbindung zum Server wird geprüft …"
+msgstr "Checking the connection to the server …"
+
+#: core/templates/5xx.html:226
+msgid "Server wieder erreichbar. Seite wird neu geladen …"
+msgstr "The server is back. Reloading the page …"
+
+#: core/templates/5xx.html:229
+msgid "Server weiterhin nicht erreichbar. Bitte später erneut versuchen."
+msgstr "The server is still unreachable. Please try again later."
+
+#: core/templates/csrf.html:7
+msgid "CSRF-Fehler – Ungültige Anfrage"
+msgstr "CSRF Error – Invalid Request"
+
+#: core/templates/csrf.html:163
+msgid "Sicherheitsprüfung fehlgeschlagen"
+msgstr "Security check failed"
+
+#: core/templates/csrf.html:164
+msgid ""
+"Diese Anfrage wurde aus Sicherheitsgründen blockiert. Das CSRF‑Token war "
+"ungültig oder fehlte."
+msgstr ""
+"This request was blocked for security reasons. The CSRF token was invalid or "
+"missing."
+
+#: core/templates/csrf.html:169
+msgid "Seite neu laden"
+msgstr "Reload page"
+
+#: core/templates/csrf.html:175
+msgid "Fehler: CSRF‑Token ungültig oder abgelaufen"
+msgstr "Error: CSRF token invalid or expired"
+
+#: core/templates/csrf.html:179
+msgid ""
+"Diese Seite erscheint, wenn eine Anfrage nicht authentifiziert werden konnte."
+msgstr "This page appears when a request could not be authenticated."
+
+#: core/views.py:17
+#, python-brace-format
+msgid ""
+"Hey {username}, du hast dein wöchentliches Ziel noch nicht erreicht! Trage "
+"jetzt noch eine Aktion ein, die du durchgeführt hast, und erreiche nicht nur "
+"dein Ziel, sondern verlängere auch deine Streak!"
+msgstr ""
+"Hey {username}, you haven't reached your weekly goal yet! Add an action "
+"you've completed now to reach your goal and extend your streak!"

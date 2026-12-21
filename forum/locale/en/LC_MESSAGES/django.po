@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 10:55+0100\n"
+"POT-Creation-Date: 2026-12-21 14:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,40 +17,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: forum/templates/add_forum_post.html:6
-msgid ""
-"Erstelle einen neuen Post im Forum von ClimateQuest, um deine Fragen zur "
-"Klimakrise oder zur Organisation und Durchführung von Aktionen zum Klima-"
-"Themen von anderen Usern beantworten zu lassen."
-msgstr ""
-"Create a new post in the ClimateQuest forum to have your questions about the"
-" climate crisis or the organization and implementation of climate-themed "
-"actions answered by other users."
-
-#: forum/templates/add_forum_post.html:9
-msgid "Forum-Beitrag hinzufügen"
-msgstr "Add forum post"
-
-#: forum/templates/add_forum_post.html:13
-#: forum/templates/forum_overview.html:22
-msgid "Beitrag hinzufügen"
-msgstr "Add post"
-
-#: forum/templates/add_forum_post.html:23
-#: forum/templates/add_forum_post.html:24
-#: forum/templates/forum_overview.html:35
+#: forum/forms.py:9 forum/views.py:19
 msgid "Titel"
 msgstr "Title"
 
-#: forum/templates/add_forum_post.html:26
+#: forum/forms.py:10
 msgid "Inhalt"
 msgstr "Content"
 
-#: forum/templates/add_forum_post.html:30
+#: forum/forms.py:15
 msgid "Kategorie"
 msgstr "Category"
 
-#: forum/templates/add_forum_post.html:40
+#: forum/forms.py:18
 #, python-format
 msgid ""
 "Ich bestätige, dass dies eine ernst gemeinte Frage ist und dass sie mit den "
@@ -59,9 +38,38 @@ msgstr ""
 "I confirm that this is a serious question and that it complies with the <a "
 "href=\"%(url)s\">Terms of Use</a>."
 
-#: forum/templates/add_forum_post.html:43
+#: forum/templates/add_forum_post.html:6
+msgid ""
+"Erstelle einen neuen Post im Forum von ClimateQuest, um deine Fragen zur "
+"Klimakrise oder zur Organisation und Durchführung von Aktionen zum Klima-"
+"Themen von anderen Usern beantworten zu lassen."
+msgstr ""
+"Create a new post in the ClimateQuest forum to have your questions about the "
+"climate crisis or the organization and implementation of climate-themed "
+"actions answered by other users."
+
+#: forum/templates/add_forum_post.html:9
+msgid "Forum-Beitrag hinzufügen"
+msgstr "Add forum post"
+
+#: forum/templates/add_forum_post.html:12
+#: forum/templates/forum_overview.html:20
+msgid "Beitrag hinzufügen"
+msgstr "Add post"
+
+#: forum/templates/add_forum_post.html:14
+#: forum/templates/edit_forum_post.html:14
 msgid "Speichern"
 msgstr "Save"
+
+#: forum/templates/edit_forum_post.html:8
+msgid "Beitrag bearbeiten"
+msgstr "Edit post"
+
+#: forum/templates/edit_forum_post.html:12
+#, python-format
+msgid "Beitrag <a href=\"%(detail_url)s\">%(title)s</a> bearbeiten"
+msgstr "Edit post <a href=\"%(detail_url)s\">%(title)s</a>"
 
 #: forum/templates/forum_detail.html:6
 msgid ""
@@ -83,30 +91,34 @@ msgid "<a href=\"%(url)s\">Post</a> <i>%(title)s</i>"
 msgstr "<a href=\"%(url)s\">Post</a> <i>%(title)s</i>"
 
 #: forum/templates/forum_detail.html:42
+msgid "Bearbeiten"
+msgstr "Edit"
+
+#: forum/templates/forum_detail.html:49
 #, python-format
 msgid "Erstellt von <a href=\"%(url)s\">%(creator)s</a>"
 msgstr "Created by <a href=\"%(url)s\">%(creator)s</a>"
 
-#: forum/templates/forum_detail.html:43
+#: forum/templates/forum_detail.html:50
 #, python-format
 msgid "Erstellt am: %(date)s"
 msgstr "Created on: %(date)s"
 
-#: forum/templates/forum_detail.html:44
+#: forum/templates/forum_detail.html:51
 #, python-format
 msgid "Kategorie: %(category)s"
 msgstr "Category: %(category)s"
 
-#: forum/templates/forum_detail.html:49
+#: forum/templates/forum_detail.html:56
 #, python-format
 msgid "Antwort von <a href=\"%(url)s\">%(creator)s</a> am %(date)s"
 msgstr "Answer by <a href=\"%(url)s\">%(creator)s</a> on %(date)s"
 
-#: forum/templates/forum_detail.html:54 forum/templates/forum_detail.html:66
+#: forum/templates/forum_detail.html:61 forum/templates/forum_detail.html:73
 msgid "Antworten"
 msgstr "Answers"
 
-#: forum/templates/forum_detail.html:63
+#: forum/templates/forum_detail.html:70
 #, python-format
 msgid ""
 "Ich bestätige, dass dies meines Wissens die Wahrheit und dass es mit den <a "
@@ -130,100 +142,93 @@ msgstr ""
 msgid "Forum-Übersicht"
 msgstr "Forum overview"
 
-#: forum/templates/forum_overview.html:28
+#: forum/templates/forum_overview.html:26
 msgid "Suchwort:"
 msgstr "Search term:"
 
-#: forum/templates/forum_overview.html:29
+#: forum/templates/forum_overview.html:27
 msgid "Leer lassen, um alle Artikel anzuzeigen"
 msgstr "Leave blank to display all articles"
 
-#: forum/templates/forum_overview.html:30
+#: forum/templates/forum_overview.html:28
 msgid "Suchwort"
 msgstr "Search term"
 
-#: forum/templates/forum_overview.html:33
+#: forum/templates/forum_overview.html:31
 msgid "Sortieren nach:"
 msgstr "Sort by:"
 
-#: forum/templates/forum_overview.html:36
-msgid "Ersteller"
-msgstr "Creator"
-
-#: forum/templates/forum_overview.html:37
-msgid "Erstellt am"
-msgstr "Created on"
-
-#: forum/templates/forum_overview.html:39
-#: forum/templates/forum_overview.html:54
-msgid "von mir erstellte Posts"
-msgstr "posts created by me"
-
-#: forum/templates/forum_overview.html:40
-#: forum/templates/forum_overview.html:55
-msgid "von mir beantwortete Posts"
-msgstr "posts answered by me"
-
-#: forum/templates/forum_overview.html:44
+#: forum/templates/forum_overview.html:38
 msgid "Kategorie:"
 msgstr "Category:"
 
-#: forum/templates/forum_overview.html:46
+#: forum/templates/forum_overview.html:40
+#: forum/templates/forum_overview.html:67
 msgid "Alle"
 msgstr "All"
 
-#: forum/templates/forum_overview.html:52
+#: forum/templates/forum_overview.html:46
 msgid "Anwenden"
 msgstr "Apply"
 
-#: forum/templates/forum_overview.html:69
+#: forum/templates/forum_overview.html:48 forum/views.py:24
+msgid "von mir erstellte Posts"
+msgstr "posts created by me"
+
+#: forum/templates/forum_overview.html:49 forum/views.py:25
+msgid "von mir beantwortete Posts"
+msgstr "posts answered by me"
+
+#: forum/templates/forum_overview.html:63
 #, python-format
 msgid "Sortiert nach: %(ordered)s"
 msgstr "Sorted by: %(ordered)s"
 
-#: forum/templates/forum_overview.html:71
+#: forum/templates/forum_overview.html:65
 #, python-format
 msgid "Suchwort: %(keyword)s"
 msgstr "Search term: %(keyword)s"
 
-#: forum/templates/forum_overview.html:73
-#: forum/templates/forum_overview.html:92
+#: forum/templates/forum_overview.html:67
+#: forum/templates/forum_overview.html:86
 #, python-format
 msgid "Kategorie: %(cat)s"
 msgstr "Category: %(cat)s"
 
-#: forum/templates/forum_overview.html:74
+#: forum/templates/forum_overview.html:68
 #, python-format
-msgid "%(count)s Suchergebnisse"
-msgstr "%(count)s search results"
+msgid "%(count)s Suchergebnis"
+msgid_plural "%(count)s Suchergebnisse"
+msgstr[0] "%(count)s search result"
+msgstr[1] "%(count)s search results"
 
-#: forum/templates/forum_overview.html:78
+#: forum/templates/forum_overview.html:72
 msgid "Farbcode"
 msgstr "Color code"
 
-#: forum/templates/forum_overview.html:79
+#: forum/templates/forum_overview.html:73
 msgid "Ein ganz normaler Forums-Beitrag"
 msgstr "A regular forum post"
 
-#: forum/templates/forum_overview.html:80
+#: forum/templates/forum_overview.html:74
 msgid "Du hast diesen Beitrag erstellt"
 msgstr "You created this post"
 
-#: forum/templates/forum_overview.html:81
+#: forum/templates/forum_overview.html:75
 msgid "Du hast diesen Beitrag beantwortet"
 msgstr "You answered this post"
 
-#: forum/templates/forum_overview.html:94
-#: forum/templates/forum_overview.html:112
+#: forum/templates/forum_overview.html:88
+#: forum/templates/forum_overview.html:106
 msgid "Erstellt am:"
 msgstr "Created on:"
 
-#: forum/templates/forum_overview.html:99
-#: forum/templates/forum_overview.html:117
+#: forum/templates/forum_overview.html:93
+#: forum/templates/forum_overview.html:111
 msgid "Ersteller:"
 msgstr "Creator:"
 
-#: forum/templates/forum_overview.html:101
+#: forum/templates/forum_overview.html:95
 #, python-format
 msgid ""
 "\n"
@@ -232,16 +237,16 @@ msgstr ""
 "\n"
 "                                        <a href=\"%(url)s\">%(username)s</a>"
 
-#: forum/templates/forum_overview.html:103
-#: forum/templates/forum_overview.html:121
+#: forum/templates/forum_overview.html:97
+#: forum/templates/forum_overview.html:115
 msgid "(Du)"
 msgstr "(You)"
 
-#: forum/templates/forum_overview.html:108
+#: forum/templates/forum_overview.html:102
 msgid "mehr"
 msgstr "more"
 
-#: forum/templates/forum_overview.html:119
+#: forum/templates/forum_overview.html:113
 #, python-format
 msgid ""
 "\n"
@@ -250,10 +255,22 @@ msgstr ""
 "\n"
 "                                        <a href=\"%(url)s\">%(username)s</a>"
 
-#: forum/templates/forum_overview.html:126
+#: forum/templates/forum_overview.html:120
 msgid "Details ansehen"
 msgstr "View details"
 
-#: forum/templates/forum_overview.html:130
+#: forum/templates/forum_overview.html:124
 msgid "Es gibt derzeit keine Posts mit diesem Filter."
 msgstr "There are currently no posts with this filter."
+
+#: forum/views.py:20
+msgid "Ersteller"
+msgstr "Creator"
+
+#: forum/views.py:21
+msgid "Erstellt am"
+msgstr "Created on"
+
+#: forum/views.py:129
+msgid "Deine Forumsfrage wurde beantwortet"
+msgstr "Your forum question has been answered"
