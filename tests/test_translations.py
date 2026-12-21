@@ -7,7 +7,9 @@ import polib
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-PO_FILES = sorted(p for p in ROOT.glob("**/locale/*/LC_MESSAGES/django.po") if ".git" not in p.parts)
+PO_FILES = sorted(
+    p for p in ROOT.glob("**/locale/*/LC_MESSAGES/*.po") if not {".git", "venv", "node_modules"} & set(p.parts)
+)
 PLACEHOLDER = re.compile(r"%\([^)]+\)[sd]|%[sd]|\{[^}]*\}")
 
 

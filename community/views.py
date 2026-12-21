@@ -5,6 +5,8 @@ from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.text import format_lazy
+from django.utils.translation import gettext_lazy as _
 
 from core.all_messages import all_messages
 from family.models import Family
@@ -30,13 +32,12 @@ def community_detail_url(community):
     return url
 
 
-def notify_community(request, community, text_de, text_en):
+def notify_community(request, community, message):
     """Notify all members of the community except the requester."""
     notify(
         request,
         community.user_members().exclude(id=request.user.id),
-        text_de,
-        text_en,
+        message,
         url=community_detail_url(community),
     )
 
@@ -54,8 +55,11 @@ def announce_family_joined(request, family, community):
     notify(
         request,
         family.members.exclude(id=request.user.id),
-        f"Die Family {escaped(family.name)}, in der auch du Mitglied bist, ist der Community {escaped(community.name)} beigetreten",
-        f"The family {escaped(family.name)}, of which you are also a member, has joined the community {escaped(community.name)}",
+        format_lazy(
+            _("Die Family {family}, in der auch du Mitglied bist, ist der Community {community} beigetreten"),
+            family=escaped(family.name),
+            community=escaped(community.name),
+        ),
         url=reverse("community_detail", kwargs={"community_id": community.id, "family_id": family.id}),
     )
 
@@ -171,8 +175,12 @@ def _change_name(request, community, family):
     notify_community(
         request,
         community,
-        f"Der Communityname der Community {escaped(old_name)} wurde von {escaped(request.user)} zu {escaped(name)} geändert",
-        f"The community name of the community {escaped(old_name)} has been changed by {escaped(request.user)} to {escaped(name)}",
+        format_lazy(
+            _("Der Communityname der Community {old_name} wurde von {actor} zu {name} geändert"),
+            old_name=escaped(old_name),
+            actor=escaped(request.user),
+            name=escaped(name),
+        ),
     )
     return None
 
@@ -190,8 +198,11 @@ def _change_password(request, community, family):
     notify_community(
         request,
         community,
-        f"Das Passwort der Community {escaped(community.name)} wurde von {escaped(request.user)} geändert.",
-        f"The password of the community {escaped(community.name)} has been changed by {escaped(request.user)}.",
+        format_lazy(
+            _("Das Passwort der Community {community} wurde von {actor} geändert."),
+            community=escaped(community.name),
+            actor=escaped(request.user),
+        ),
     )
     messages.success(request, all_messages["community_password_changed"])
     return None
@@ -210,8 +221,11 @@ def _change_admin_password(request, community, family):
     notify_community(
         request,
         community,
-        f"Das Admin-Passwort der Community {escaped(community.name)} wurde von {escaped(request.user)} geändert",
-        f"The admin password of the community {escaped(community.name)} has been changed by {escaped(request.user)}.",
+        format_lazy(
+            _("Das Admin-Passwort der Community {community} wurde von {actor} geändert"),
+            community=escaped(community.name),
+            actor=escaped(request.user),
+        ),
     )
     messages.success(request, all_messages["community_admin_password_changed"])
     return None
@@ -221,8 +235,12 @@ def _announce_family_removed(request, community, removed_family):
     notify_community(
         request,
         community,
-        f"Die Family {escaped(removed_family.name)} wurde von {escaped(request.user)} aus der Community {escaped(community.name)} entfernt",
-        f"The family {escaped(removed_family.name)} has been removed from the community {escaped(community.name)} by {escaped(request.user)}.",
+        format_lazy(
+            _("Die Family {removed_family} wurde von {actor} aus der Community {community} entfernt"),
+            removed_family=escaped(removed_family.name),
+            actor=escaped(request.user),
+            community=escaped(community.name),
+        ),
     )
 
 
@@ -269,8 +287,11 @@ def _delete_community(request, community, family):
     notify_community(
         request,
         community,
-        f"Die Community {escaped(community.name)} wurde von {escaped(request.user)} gelöscht",
-        f"The community {escaped(community.name)} has been deleted by {escaped(request.user)}.",
+        format_lazy(
+            _("Die Community {community} wurde von {actor} gelöscht"),
+            community=escaped(community.name),
+            actor=escaped(request.user),
+        ),
     )
     community.delete()
     messages.success(request, all_messages["community_deleted"])
@@ -321,8 +342,13 @@ def chat_community(request, community_id, family_id):
             notify_community(
                 request,
                 community,
-                f"Neue Nachricht in Community {escaped(community.name)} von Family {escaped(family.name)} / User {escaped(request.user)}: {escaped(text)}",
-                f"New message in community {escaped(community.name)} from family {escaped(family.name)} / User {escaped(request.user)}: {escaped(text)}",
+                format_lazy(
+                    _("Neue Nachricht in Community {community} von Family {family} / User {actor}: {text}"),
+                    community=escaped(community.name),
+                    family=escaped(family.name),
+                    actor=escaped(request.user),
+                    text=escaped(text),
+                ),
             )
         return redirect("chat_community", community_id=community.id, family_id=family.id)
 
@@ -343,7 +369,7 @@ def community_detail(request, community_id, family_id):
     period = default_period()
     if request.method == "POST":
         try:
-            period = parse_period(request.POST, request.LANGUAGE_CODE, timezone.localdate())
+            period = parse_period(request.POST, timezone.localdate())
         except InvalidPeriod as error:
             messages.error(request, error.message)
             return redirect("community_detail", community_id, family_id)

@@ -1,0 +1,68 @@
+{% load i18n static %}
+{# Reusable multi-language wizard (see core/content_wizard.py). Context: wizard, submit_name, submit_label. #}
+<form method="post" class="fill-editor content-wizard" data-content-wizard
+      data-initial-step="{{ wizard.first_error_step }}">
+    {% csrf_token %}
+
+    {% if wizard.errors %}
+        <div class="error-message" role="alert" tabindex="-1" data-wizard-error-summary>
+            <p>{% trans "Bitte korrigiere die folgenden Angaben:" %}</p>
+            <ul>
+                {% for error in wizard.errors %}
+                    <li><a href="#wizard-step-{{ error.step_key }}" data-wizard-goto>{{ error }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <p class="wizard-progress" aria-live="polite" data-wizard-progress></p>
+
+    {% for step in wizard.steps %}
+        <fieldset class="wizard-step" id="wizard-step-{{ step.key }}"
+                  data-wizard-step data-kind="{{ step.kind }}"
+                  {% if step.language %}data-language="{{ step.language.code }}" lang="{{ step.language.code }}"
+                  dir="{% if step.language.bidi %}rtl{% else %}ltr{% endif %}"{% endif %}>
+            <legend>
+                {% trans "Schritt" %} <span data-wizard-step-number>{{ step.number|default:"" }}</span>:
+                {{ step.title }}
+            </legend>
+
+            {% if step.kind == "languages" %}
+                <p>{% trans "In welchen Sprachen möchtest du schreiben? Für jede Sprache folgt ein eigener Schritt." %}</p>
+                <label class="custom-checkbox wizard-select-all">
+                    <input type="checkbox" data-wizard-select-all>
+                    <span class="checkmark"></span>
+                    <span class="label-text">{% trans "Alle auswählen" %}</span>
+                </label>
+                {% for checkbox in step.form.languages %}
+                    <label class="custom-checkbox" for="{{ checkbox.id_for_label }}">
+                        {{ checkbox.tag }}
+                        <span class="checkmark"></span>
+                        <span class="label-text" lang="{{ checkbox.data.value }}">{{ checkbox.choice_label }}</span>
+                    </label>
+                {% endfor %}
+                {% for error in step.form.languages.errors %}<p class="error-message">{{ error }}</p>{% endfor %}
+            {% else %}
+                {% for field in step.form %}
+                    {% include "content_wizard/field.html" with field=field %}
+                {% endfor %}
+                {% for error in step.form.non_field_errors %}<p class="error-message">{{ error }}</p>{% endfor %}
+            {% endif %}
+
+            <div class="wizard-navigation">
+                {% if not forloop.first %}
+                    <button type="button" class="wizard-back" data-wizard-back>{% trans "Zurück" %}</button>
+                {% endif %}
+                {% if forloop.last %}
+                    <button type="submit" name="{{ submit_name }}">{{ submit_label }}</button>
+                {% else %}
+                    <button type="button" class="wizard-next" data-wizard-next>{% trans "Weiter" %}</button>
+                {% endif %}
+            </div>
+        </fieldset>
+    {% endfor %}
+</form>
+<script src="{% static 'js/content-wizard.js' %}" defer></script>
+<script nonce="{{ request.csp_script_nonce }}">
+    document.addEventListener('DOMContentLoaded', initializeQuill);
+</script>

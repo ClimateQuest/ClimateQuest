@@ -42,6 +42,8 @@ EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "")
 
 INSTALLED_APPS = [
+    # Must precede django.contrib.admin so translation.py registrations exist when admin.py modules are loaded.
+    "modeltranslation",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -52,7 +54,6 @@ INSTALLED_APPS = [
     "django_crontab",
     "webpush",
     "core",
-    "modeltranslation",
     "utils",
     "production_conf",
     "home",
@@ -86,6 +87,7 @@ MIDDLEWARE = [
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "core.middleware.language_middleware.LanguageFallbackMiddleware",
+    "core.middleware.time_zone_middleware.UserTimeZoneMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
@@ -110,6 +112,7 @@ TEMPLATES = [
             "builtins": [
                 "core.templatetags.safe_html",
                 "core.templatetags.klimapunkte_format",
+                "core.templatetags.content_language",
             ],
             "context_processors": [
                 "django.template.context_processors.request",
@@ -117,6 +120,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "core.context_processors.vapid_key",
                 "core.context_processors.notification_count",
+                "core.context_processors.i18n",
             ],
         },
     },
@@ -147,10 +151,21 @@ WEBPUSH_SETTINGS = {
 
 LANGUAGE_CODE = "de"
 
+# The only list of languages in the project. Adding a language: add it here, run
+# `python manage.py makemigrations && python manage.py migrate` (new content columns) and /translate-django-i18n.
 LANGUAGES = [
     ("en", "English"),
     ("de", "Deutsch"),
 ]
+
+# Content that is missing in the active language is shown in this language, then in any other configured one.
+FALLBACK_LANGUAGE_CODE = "en"
+# Language in which cooperations with companies and schools are offered (other languages see a notice).
+COOPERATIONS_LANGUAGE_CODE = "de"
+
+MODELTRANSLATION_FALLBACK_LANGUAGES = {
+    "default": tuple(dict.fromkeys([FALLBACK_LANGUAGE_CODE, *(code for code, _name in LANGUAGES)])),
+}
 
 USE_THOUSAND_SEPARATOR = False
 

@@ -92,8 +92,8 @@
     <br>
     <p>{% blocktrans with rank=worldwide_ranking_rank %}Du bist auf Platz <strong>#{{ rank }}</strong> im worldwide
         ranking{% endblocktrans %}</p>
-    <p>{% blocktrans with entries=hall_of_fame_entries %}Du hast <strong>{{ entries }}</strong> Einträge in der Hall of
-        Fame{% endblocktrans %}</p>
+    <p>{% blocktranslate trimmed count entries=hall_of_fame_entries %}Du hast <strong>{{ entries }}</strong> Eintrag in der Hall
+        of Fame{% plural %}Du hast <strong>{{ entries }}</strong> Einträge in der Hall of Fame{% endblocktranslate %}</p>
     <hr>
 
 
@@ -144,7 +144,7 @@
         .pw-track::before {
             content: "";
             position: absolute;
-            left: 10px;
+            inset-inline-start: 10px;
             top: 4px;
             bottom: 4px;
             width: 2px;
@@ -158,7 +158,7 @@
             grid-template-columns: 24px 1fr auto;
             align-items: center;
             gap: 0.75rem;
-            padding-left: 0.5rem;
+            padding-inline-start: 0.5rem;
         }
 
         .pw-dot {
@@ -258,21 +258,12 @@
                     <span class="pw-dot"></span>
                     <span class="pw-label">{% trans "Wöchentliches Ziel" %}</span>
                 </div>
-                {% if request.LANGUAGE_CODE == "de" %}
-                    {% for name, done in perfect_week_progress_de.items %}
-                        <div class="pw-step {% if done %}is-done{% endif %}">
-                            <span class="pw-dot"></span>
-                            <span class="pw-label">{{ name }}</span>
-                        </div>
-                    {% endfor %}
-                {% else %}
-                    {% for name, done in perfect_week_progress_en.items %}
-                        <div class="pw-step {% if done %}is-done{% endif %}">
-                            <span class="pw-dot"></span>
-                            <span class="pw-label">{{ name }}</span>
-                        </div>
-                    {% endfor %}
-                {% endif %}
+                {% for category, done in perfect_week_progress.items %}
+                    <div class="pw-step {% if done %}is-done{% endif %}">
+                        <span class="pw-dot"></span>
+                        <span class="pw-label">{{ category.name }}</span>
+                    </div>
+                {% endfor %}
                 {% if perfect_week %}
                     <div class="pw-step is-party">
                         <span class="pw-dot"></span>
@@ -394,7 +385,7 @@
 
         /* Pill rechts */
         .streak-card-container .streak-pill {
-            margin-left: auto;
+            margin-inline-start: auto;
             padding: 4px 10px;
             border-radius: 999px;
             background: var(--color-primary-light);
@@ -454,8 +445,7 @@
     <h2>{% trans "Level" %}</h2>
     <p data-tg-order="0"
        data-tg-tour="{% trans 'Je nachdem, wie viele Klimapunkte du bereits insgesamt gesammelt hast, besitzt du ein anderes <b>Level</b>.' %}">{% trans "Du bist im Level" %}
-        {% if request.LANGUAGE_CODE == "de" %}{{ level.description }}{% else %}
-            {{ level.description_en }}{% endif %}.</p>
+        {{ level.description }}.</p>
     <a href="{% url 'level_me' %}" class="redirect-link ">
         <span>{% trans "Zu den Levels" %}</span>
         <span class="redirect-link-icon">→</span>

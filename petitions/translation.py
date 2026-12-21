@@ -1,6 +1,11 @@
 from modeltranslation.translator import TranslationOptions, register
 
-from .models import Petition, Update
+from .models import Category, Petition, Update
+
+
+@register(Category)
+class CategoryTranslationOptions(TranslationOptions):
+    fields = ("title",)
 
 
 @register(Petition)

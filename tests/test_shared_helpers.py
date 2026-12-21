@@ -13,6 +13,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.http import HttpRequest
 from django.test import RequestFactory
 from django.urls import reverse
+from django.utils import translation
 
 from aktionen.models import Aktion, AktionenListe
 from core.all_messages import all_messages
@@ -53,7 +54,7 @@ def custom(start: str, end: str) -> dict[str, str]:
 
 
 def test_period_without_selection_is_the_total_period() -> None:
-    assert parse_period({}, "de", TODAY) == Period(text="Gesamt") == default_period()
+    assert parse_period({}, TODAY) == Period(text="Gesamt") == default_period()
 
 
 @pytest.mark.parametrize(
@@ -61,12 +62,12 @@ def test_period_without_selection_is_the_total_period() -> None:
     [("Heute", 0), ("Sieben Tage", 7), ("Dreißig Tage", 30), ("Dreihundertfünfundsechzig Tage", 365)],
 )
 def test_relative_periods_end_today(zeitraum: str, days: int) -> None:
-    period = parse_period({"zeitraum": zeitraum}, "de", TODAY)
+    period = parse_period({"zeitraum": zeitraum}, TODAY)
     assert (period.start, period.end, period.is_total) == (TODAY - datetime.timedelta(days=days), TODAY, False)
 
 
 def test_custom_period_may_be_a_single_day_ending_today() -> None:
-    period = parse_period(custom(TODAY.isoformat(), TODAY.isoformat()), "de", TODAY)
+    period = parse_period(custom(TODAY.isoformat(), TODAY.isoformat()), TODAY)
     assert (period.start, period.end, period.is_total) == (TODAY, TODAY, False)
     assert period.text == "18.03.2026 bis 18.03.2026"
 
@@ -85,13 +86,14 @@ def test_custom_period_may_be_a_single_day_ending_today() -> None:
 )
 def test_invalid_periods_explain_the_problem(post: dict[str, str], key: str) -> None:
     with pytest.raises(InvalidPeriod) as error:
-        parse_period(post, "de", TODAY)
+        parse_period(post, TODAY)
     assert error.value.message == all_messages[key]
 
 
 @pytest.mark.parametrize("language, expected", [("de", "05.04.2026"), ("en", "04/05/2026")])
 def test_format_date_follows_the_language(language: str, expected: str) -> None:
-    assert format_date(datetime.date(2026, 4, 5), language) == expected
+    with translation.override(language):
+        assert format_date(datetime.date(2026, 4, 5)) == expected
 
 
 @pytest.mark.parametrize("zeitraum, days", [("Dreißig Tage", 30), ("Dreihundertfünfundsechzig Tage", 365)])
@@ -141,11 +143,11 @@ def test_require_admin_password(password: str | None, required: tuple, key: str 
 def test_notify_sends_one_notification_per_user(url: str | Callable | None) -> None:
     request = make_request()
     with mock.patch("utils.groups.create_notification") as create:
-        notify(request, ["anna", "ben"], "de", "en", url=url)
+        notify(request, ["anna", "ben"], "message", url=url)
     expected = [url(user) if callable(url) else url for user in ("anna", "ben")]
     assert [call.args for call in create.call_args_list] == [
-        (request, "de", "en", "anna"),
-        (request, "de", "en", "ben"),
+        (request, "message", "anna"),
+        (request, "message", "ben"),
     ]
     assert [call.kwargs["url"] for call in create.call_args_list] == expected
 
@@ -199,8 +201,14 @@ def test_only_relevant_changes_are_announced(
 
 def test_announcements_are_flashed_in_the_language_of_the_request(announced: mock.MagicMock) -> None:
     request = make_request(language="en")
-    report_action_change(request, "created", ACTION_TYPE, snapshot(1, 0), snapshot(2, 0))
-    german, english = announced.call_args.args[1:3]
+    old, new = snapshot(1, 0), snapshot(2, 0)
+    with translation.override("en"):
+        report_action_change(request, "created", ACTION_TYPE, old, new)
+    message = announced.call_args.args[1]  # lazy: stored once per language
+    with translation.override("de"):
+        german = str(message)
+    with translation.override("en"):
+        english = str(message)
     assert "Baum" in german and "Tree" in english and "Bike" in english
     assert flashed(request) == [english, "request-review"]
     assert announced.call_args.kwargs["url"] == reverse("level_me")
@@ -288,7 +296,7 @@ def test_a_broken_ios_device_does_not_stop_the_other_devices(user: User, no_push
     for token in ("broken", "working"):
         IOSDevice.objects.create(user=user, apns_token=token)
     with mock.patch("utils.functions.send_ios_push", side_effect=[RuntimeError("gone"), None]) as send:
-        fn.create_notification(make_request(user), "de <span>x</span>", "en", user=user)
+        fn.create_notification(make_request(user), {"de": "de <span>x</span>", "en": "en"}, user=user)
     assert sorted(call.kwargs["device_token"] for call in send.call_args_list) == ["broken", "working"]
     assert send.call_args.kwargs["body"] == "de "
     focused = reverse("benachrichtigungen_view_focused", args=[Benachrichtigung.objects.get().id])

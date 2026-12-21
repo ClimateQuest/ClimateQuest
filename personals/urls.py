@@ -7,6 +7,7 @@ from .views import (
     credit_view,
     get_block_data_settings,
     get_email_settings,
+    get_newsletter_settings,
     login_view,
     logout_view,
     register_ios_device,
@@ -14,7 +15,7 @@ from .views import (
     resend_verification_email,
     reset_password,
     settings_view,
-    statistics_view, get_newsletter_settings,
+    statistics_view,
 )
 
 urlpatterns = [

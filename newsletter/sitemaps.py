@@ -7,7 +7,7 @@ class NewsletterSitemap(Sitemap):
     priority = 0.8
 
     def items(self):
-        return ["newletter_overview"]
+        return ["newsletter_overview"]
 
     def location(self, item):
         return reverse(item)

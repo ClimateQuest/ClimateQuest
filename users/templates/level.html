@@ -24,7 +24,7 @@
         .level-table th,
         .level-table td {
             padding: 1rem 1.2rem;
-            text-align: left;
+            text-align: start;
         }
 
         .level-table th {
@@ -65,11 +65,9 @@
         <p id="info">{{ level_data.info|safe_html }}</p>
     {% else %}
         <p>{% trans "Du bist im Level:" %}
-            {% if request.LANGUAGE_CODE == "de" %}{{ level_data.current_level.description }}{% else %}
-                {{ level_data.current_level.description_en }}{% endif %}</p>
+            {{ level_data.current_level.description }}</p>
         <p>{% trans "Nächstes Level:" %}
-            {% if request.LANGUAGE_CODE == "de" %}{{ level_data.next_level.description }}{% else %}
-                {{ level_data.next_level.description_en }}{% endif %}</p>
+            {{ level_data.next_level.description }}</p>
         <div class="progress-container">
             <div class="progress-bar" id="progress-bar"></div>
         </div>
@@ -95,8 +93,7 @@
         <tbody>
         {% for level in level_data.levels %}
             <tr>
-                <td>{% if request.LANGUAGE_CODE == "de" %}{{ level.description }}{% else %}
-                    {{ level.description_en }}{% endif %}</td>
+                <td>{{ level.description }}</td>
                 <td>{{ level.klimapunkte }}</td>
             </tr>
         {% endfor %}

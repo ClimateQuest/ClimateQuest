@@ -4,6 +4,8 @@ from django.contrib.auth.models import User
 from django.shortcuts import render
 from django.test import RequestFactory
 from django.urls import reverse
+from django.utils.text import format_lazy
+from django.utils.translation import gettext_lazy as _
 
 from utils.functions import create_internal_error, create_notification, get_weekly_goal_from_user
 from utils.groups import escaped
@@ -11,6 +13,10 @@ from utils.groups import escaped
 logger = logging.getLogger(__name__)
 
 WEEKLY_GOAL_REACHED_PERCENT = 100
+WEEKLY_GOAL_REMINDER = _(
+    "Hey {username}, du hast dein wöchentliches Ziel noch nicht erreicht! Trage jetzt noch eine Aktion ein, die du "
+    "durchgeführt hast, und erreiche nicht nur dein Ziel, sondern verlängere auch deine Streak!"
+)
 
 
 def custom_400(request, exception=""):
@@ -52,8 +58,7 @@ def create_reminder():
                 continue
             create_notification(
                 request,
-                notification_de=f"Hey {escaped(user.username)}, du hast dein wöchentliches Ziel noch nicht erreicht! Trage jetzt noch eine Aktion ein, die du durchgeführt hast, und erreiche nicht nur dein Ziel, sondern verlängere auch deine Streak!",
-                notification_en=f"Hey {escaped(user.username)}, you haven't reached your weekly goal yet! Add an action you have done now and not only reach your goal but also extend your streak!",
+                format_lazy(WEEKLY_GOAL_REMINDER, username=escaped(user.username)),
                 user=user,
                 url=reverse("dashboard"),
             )

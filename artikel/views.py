@@ -2,53 +2,68 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count
 from django.shortcuts import redirect, render
+from django.utils.translation import gettext_lazy as _
 
+from core import translated_queries
 from core.all_messages import all_messages
-from utils.functions import clean_html, parse_id
+from core.content_wizard import ContentWizard
+from core.overviews import order_label, order_options, selected_category
+from utils.functions import parse_id
 
+from .forms import ARTIKEL_FIELDS, ArtikelDetailsForm
 from .models import Answer, Artikel, Category, Comment
 
-MAX_NAME_LENGTH = 100
-DEFAULT_BLOCK_MESSAGE = "Dieser Artikel enthält Fake News"
-ALL_CATEGORIES = "Alle"
+ORDER_BY_NAME = "Name"
+PUBLIC_ORDER_OPTIONS = {
+    ORDER_BY_NAME: _("Name"),
+    "Ersteller": _("Ersteller"),
+    "Zuletzt bearbeitet": _("Zuletzt bearbeitet"),
+    "Likes": _("Likes"),
+}
+PERSONAL_ORDER_OPTIONS = {
+    "von mir erstellte Artikel": _("von mir erstellte Artikel"),
+    "von mir gelikte Artikel": _("von mir gelikte Artikel"),
+}
+
+
+def _overview_context(request, artikel, ordered_by=ORDER_BY_NAME, search_keyword=None, category=None):
+    return {
+        "artikel": artikel,
+        "ordered_by": ordered_by,
+        "ordered_by_label": order_label(ordered_by, PUBLIC_ORDER_OPTIONS, PERSONAL_ORDER_OPTIONS),
+        "order_options": order_options(request.user, PUBLIC_ORDER_OPTIONS, PERSONAL_ORDER_OPTIONS),
+        "search_keyword": search_keyword,
+        "category": category,
+        "all_categories": Category.objects.order_by("pk"),
+    }
 
 
 def artikel_overview(request):
-    all_categories = Category.objects.values_list("title", flat=True)
     all_artikel = (
         Artikel.objects.select_related("creator", "category")
         .prefetch_related("like")
         .annotate(num_likes=Count("like", distinct=True))
     )
-    order_by_name = "name_de" if request.LANGUAGE_CODE == "de" else "name_en"
-    search_keyword = None
-
     if request.method != "POST":
         return render(
             request,
             "artikel_overview.html",
-            {
-                "artikel": all_artikel.order_by("name_de", "pk"),
-                "ordered_by": "Name",
-                "search_keyword": None,
-                "category": ALL_CATEGORIES,
-                "all_categories": all_categories,
-            },
+            _overview_context(request, translated_queries.order_by(all_artikel, "name", "pk")),
         )
 
-    category = request.POST.get("category")
-    if category != ALL_CATEGORIES:
-        all_artikel = all_artikel.filter(category__title=category)
+    category = selected_category(Category, request.POST)
+    if category is not None:
+        all_artikel = all_artikel.filter(category=category)
     ordered_by = request.POST.get("order_by")
     search_keyword = request.POST.get("search_keyword")
     user = request.user if request.user.is_authenticated else None
 
     if ordered_by == "von mir erstellte Artikel":
         artikel = all_artikel.filter(creator=user) if user else all_artikel.none()
-        artikel = artikel.order_by(order_by_name, "pk")
+        artikel = translated_queries.order_by(artikel, "name", "pk")
     elif ordered_by == "von mir gelikte Artikel":
         artikel = all_artikel.filter(like=user) if user else all_artikel.none()
-        artikel = artikel.order_by(order_by_name, "pk")
+        artikel = translated_queries.order_by(artikel, "name", "pk")
     elif ordered_by == "Zuletzt bearbeitet":
         if search_keyword:
             all_artikel = all_artikel.filter(updated_at__icontains=search_keyword)
@@ -63,56 +78,37 @@ def artikel_overview(request):
             all_artikel = all_artikel.filter(num_likes__icontains=search_keyword)
         artikel = all_artikel.order_by("-num_likes", "pk")
     else:
-        order_by = "creator__username" if ordered_by == "Ersteller" else order_by_name
+        order_by = "creator__username" if ordered_by == "Ersteller" else "name"
         if search_keyword:
-            all_artikel = all_artikel.filter(**{f"{order_by}__icontains": search_keyword})
-        artikel = all_artikel.order_by(order_by, "pk")
+            all_artikel = translated_queries.contains(all_artikel, order_by, search_keyword)
+        artikel = translated_queries.order_by(all_artikel, order_by, "pk")
 
     return render(
-        request,
-        "artikel_overview.html",
-        {
-            "artikel": artikel,
-            "ordered_by": ordered_by,
-            "search_keyword": search_keyword,
-            "category": category,
-            "all_categories": all_categories,
-        },
+        request, "artikel_overview.html", _overview_context(request, artikel, ordered_by, search_keyword, category)
     )
 
 
-def read_artikel_form(request):
-    """Validated form values of the add/edit article form as a dict, or None after flashing the problem."""
-    post = request.POST
-    if post.get("is_truth") != "on":
-        messages.error(request, all_messages["not_is_truth"])
-        return None
-    values = {field: post.get(field) or "" for field in ("name_de", "name_en", "content_de", "content_en")}
-    if not all(values.values()):
-        messages.error(request, all_messages["missing_required_inputs"])
-        return None
-    if len(values["name_de"]) > MAX_NAME_LENGTH or len(values["name_en"]) > MAX_NAME_LENGTH:
-        messages.error(request, all_messages["too_long_input"])
-        return None
-    category = Category.objects.filter(title=post.get("category")).first()
-    if category is None:
-        messages.error(request, all_messages["internal_error"])
-        return None
-    values["content_de"] = clean_html(values["content_de"])
-    values["content_en"] = clean_html(values["content_en"])
-    return {**values, "category": category}
+def _artikel_wizard(request, artikel=None) -> ContentWizard:
+    data = request.POST if request.method == "POST" else None
+    initial = {"category": artikel.category_id} if artikel else None
+    return ContentWizard.for_content(ARTIKEL_FIELDS, ArtikelDetailsForm(data, initial=initial), artikel, data)
+
+
+def _save_artikel(wizard: ContentWizard, artikel: Artikel) -> Artikel:
+    wizard.save_translations(artikel)
+    artikel.category = wizard.details_form.cleaned_data["category"]
+    artikel.save()
+    return artikel
 
 
 @login_required
 def add_artikel(request):
-    if request.method == "POST":
-        values = read_artikel_form(request)
-        if values is None:
-            return redirect("add_artikel")
-        artikel = Artikel.objects.create(creator=request.user, **values)
+    wizard = _artikel_wizard(request)
+    if request.method == "POST" and wizard.is_valid():
+        artikel = _save_artikel(wizard, Artikel(creator=request.user))
         messages.success(request, all_messages["successfully_created_artikel"])
         return redirect("artikel_detail", artikel.id)
-    return render(request, "add_artikel.html", {"categories": Category.objects.values_list("title", flat=True)})
+    return render(request, "add_artikel.html", {"wizard": wizard})
 
 
 @login_required
@@ -125,25 +121,16 @@ def edit_artikel(request, artikel_id):
         messages.error(request, all_messages["not_authorized_to_visit"])
         return redirect("artikel_detail", artikel.id)
 
-    if request.method == "POST":
-        if "edit_artikel" in request.POST:
-            values = read_artikel_form(request)
-            if values is None:
-                return redirect("edit_artikel", artikel_id=artikel_id)
-            for field, value in values.items():
-                setattr(artikel, field, value)
-            artikel.save()
-            messages.success(request, all_messages["successfully_edited_artikel"])
-            return redirect("artikel_detail", artikel_id=artikel.id)
-        if "delete_artikel" in request.POST:
-            artikel.delete()
-            messages.success(request, all_messages["successfully_deleted_artikel"])
-            return redirect("artikel_overview")
-    return render(
-        request,
-        "edit_artikel.html",
-        {"artikel": artikel, "categories": Category.objects.values_list("title", flat=True)},
-    )
+    if request.method == "POST" and "delete_artikel" in request.POST:
+        artikel.delete()
+        messages.success(request, all_messages["successfully_deleted_artikel"])
+        return redirect("artikel_overview")
+    wizard = _artikel_wizard(request, artikel)
+    if request.method == "POST" and wizard.is_valid():
+        _save_artikel(wizard, artikel)
+        messages.success(request, all_messages["successfully_edited_artikel"])
+        return redirect("artikel_detail", artikel_id=artikel.id)
+    return render(request, "edit_artikel.html", {"artikel": artikel, "wizard": wizard})
 
 
 def _comment_on_artikel(request, artikel):
@@ -184,8 +171,8 @@ def _toggle_blocked(request, artikel):
         artikel.blocked = False
         messages.success(request, all_messages["successfully_unblocked_article"])
     else:
-        block_message = request.POST.get("block_msg") or DEFAULT_BLOCK_MESSAGE
-        if len(block_message) > Artikel._meta.get_field("msg_if_wrong").max_length:
+        block_message = (request.POST.get("block_msg") or "").strip() or None  # None: the generic message is shown
+        if block_message and len(block_message) > Artikel._meta.get_field("msg_if_wrong").max_length:
             messages.error(request, all_messages["too_long_input"])
             return
         artikel.verified = False

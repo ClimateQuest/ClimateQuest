@@ -2,7 +2,7 @@
 {% load static %}
 {% load development %}
 {% load i18n %}
-<html lang="{{ request.LANGUAGE_CODE }}">
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ TEXT_DIRECTION }}">
 
 <head>
     {% block meta %}{% endblock %}
@@ -42,6 +42,9 @@
     <link rel="stylesheet" href="{% static 'css/normalize.css' %}">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="icon" href="{% static 'icons/favicon.ico' %}" type="image/x-icon">
+    <meta name="cq-time-zone" content="{{ CURRENT_TIME_ZONE }}">
+    <script src="/{{ LANGUAGE_CODE }}{% url 'javascript_catalog' %}"></script>
+    <script src="{% static 'js/locale.js' %}"></script>
     <script src="{% static 'js/cookie-consent.js' %}" defer></script>
     <script src="{% static 'js/christmas.js' %}" defer></script>
 
@@ -116,7 +119,7 @@
         .count {
             position: absolute;
             top: -8px;
-            right: -8px;
+            inset-inline-end: -8px;
             background-color: var(--color-notification);
             color: var(--color-white);
             font-size: 12px;
@@ -129,8 +132,8 @@
 
         .tabbar {
             position: fixed;
-            left: 0;
-            right: 0;
+            inset-inline-start: 0;
+            inset-inline-end: 0;
             bottom: 0;
             display: flex;
             justify-content: space-around;
@@ -184,8 +187,8 @@
         .mobile-menu-overlay {
             position: fixed;
             top: 0;
-            left: 0;
-            right: 0;
+            inset-inline-start: 0;
+            inset-inline-end: 0;
             bottom: 0;
             background-color: rgba(0, 0, 0, 0.4);
             backdrop-filter: blur(5px);
@@ -224,7 +227,7 @@
         .mobile-menu-close {
             position: absolute;
             top: 1rem;
-            right: 1rem;
+            inset-inline-end: 1rem;
             background: #8f8f8f;
             border: none;
             font-size: 1.5rem;
@@ -241,7 +244,7 @@
             margin: 0 0 1.5rem 0;
             font-size: 1.4rem;
             color: var(--color-text);
-            padding-right: 2rem;
+            padding-inline-end: 2rem;
         }
 
         .mobile-menu-nav {
@@ -797,8 +800,7 @@
                     <a  href="{% url 'benachrichtigungen_view' %}">
                         <div class="benachrichtigung-wrapper">
                             <span class="emoji">&#x1F514;</span>
-                            {% if benachrichtigungen_count %}<span id="benachrichtigungen-count" class="count">
-            {{ benachrichtigungen_count }}</span>{% endif %}
+                            {% if benachrichtigungen_count %}<span id="benachrichtigungen-count" class="count">{{ benachrichtigungen_count }}</span>{% endif %}
                         </div>
                     </a>
                     {% else %}
@@ -1275,7 +1277,7 @@
                             display: none;
                             position: fixed;
                             top: 0;
-                            left: 0;
+                            inset-inline-start: 0;
                             width: 100%;
                             height: 100%;
                             background: rgba(0, 0, 0, 0.2);

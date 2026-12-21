@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="de">
+{% load i18n %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ TEXT_DIRECTION }}">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>403 – Zugriff verweigert</title>
+    <title>{% translate "403 – Zugriff verweigert" %}</title>
     <meta name="color-scheme" content="light dark"/>
     <link rel="icon" href="https://climate-quest.de/static/icons/favicon.ico"/>
     <style nonce="{{ request.csp_style_nonce }}">
@@ -175,24 +176,23 @@
 <main class="card" role="main" aria-labelledby="forbidden-title">
     <div class="header">
         <div>
-            <h1 id="forbidden-title">Zugriff verweigert</h1>
-            <p>Du hast nicht die erforderlichen Berechtigungen, um diese Seite aufzurufen. Falls du glaubst, dass dies
-                ein Fehler ist, kontaktiere bitte den <a href="mailto:info@climate-quest.de">Support</a>.</p>
+            <h1 id="forbidden-title">{% translate "Zugriff verweigert" %}</h1>
+            <p>{% blocktranslate trimmed %}Du hast nicht die erforderlichen Berechtigungen, um diese Seite aufzurufen. Falls du glaubst, dass dies ein Fehler ist, kontaktiere bitte den <a href="mailto:info@climate-quest.de">Support</a>.{% endblocktranslate %}</p>
         </div>
     </div>
 
     <div class="actions">
-        <button id="home" class="btn btn-primary" type="button">Zur Startseite</button>
-        <button id="back" class="btn btn-secondary" type="button">Zurück</button>
+        <button id="home" class="btn btn-primary" type="button">{% translate "Zur Startseite" %}</button>
+        <button id="back" class="btn btn-secondary" type="button">{% translate "Zurück" %}</button>
     </div>
 
     <div class="status" aria-live="polite">
         <span class="dot"></span>
-        <span id="status-text">Fehlercode: 403 – Zugriff nicht erlaubt</span>
+        <span id="status-text">{% translate "Fehlercode: 403 – Zugriff nicht erlaubt" %}</span>
     </div>
 
     <footer>
-        <span>Diese Seite erscheint, wenn der Zugriff auf eine Ressource verweigert wurde.</span>
+        <span>{% translate "Diese Seite erscheint, wenn der Zugriff auf eine Ressource verweigert wurde." %}</span>
     </footer>
 </main>
 

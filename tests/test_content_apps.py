@@ -1,6 +1,7 @@
 """Articles, events, forum and petitions share the same patterns (overview, detail, comments, edit)."""
 
 import datetime
+from zoneinfo import ZoneInfo
 
 import pytest
 from django.utils import timezone
@@ -20,6 +21,7 @@ from petitions.models import Category as PetitionCategory
 from petitions.models import Comment as PetitionComment
 from petitions.models import Petition, Update
 from tests.conftest import flash
+from tests.wizard_helpers import wizard_data, wizard_messages
 
 pytestmark = pytest.mark.usefixtures("no_push")
 
@@ -48,17 +50,11 @@ def artikel(user, artikel_category):
     )
 
 
-def artikel_form(**overrides):
-    data = {
-        "is_truth": "on",
-        "name_de": "N",
-        "name_en": "N en",
-        "content_de": "<p>d</p>",
-        "content_en": "<p>e</p>",
-        "category": "Klima",
+def artikel_form(languages=("de", "en"), name="N", content="<p>d</p>", **details):
+    texts = {
+        code: {"name": f"{name} {code}" if name and code != "de" else name, "content": content} for code in languages
     }
-    data.update(overrides)
-    return data
+    return wizard_data(texts, **{"is_truth": "on", "category": ArtikelCategory.objects.get().pk, **details})
 
 
 def test_artikel_overview_get(client, artikel, django_assert_max_num_queries):
@@ -95,9 +91,7 @@ def test_artikel_overview_post(client, user, other, artikel, artikel_category, o
         name_de="Beta", name_en="Beta", content_de="c", content_en="c", creator=other, category=artikel_category
     )
     beta.like.add(user)
-    response = client.post(
-        "/artikel/artikel_overview/", {"category": "Alle", "order_by": order, "search_keyword": keyword}
-    )
+    response = client.post("/artikel/artikel_overview/", {"category": "", "order_by": order, "search_keyword": keyword})
     assert [a.name_de for a in response.context["artikel"]] == expected
 
 
@@ -106,73 +100,105 @@ def test_artikel_overview_mine_and_liked(logged_in, user, other, artikel, artike
         name_de="Zed", name_en="Zed", content_de="c", content_en="c", creator=other, category=artikel_category
     )
     other_artikel.like.add(user)
-    mine = logged_in.post("/artikel/artikel_overview/", {"category": "Alle", "order_by": "von mir erstellte Artikel"})
+    mine = logged_in.post("/artikel/artikel_overview/", {"category": "", "order_by": "von mir erstellte Artikel"})
     assert [a.name_de for a in mine.context["artikel"]] == ["Alpha"]
-    liked = logged_in.post("/artikel/artikel_overview/", {"category": "Alle", "order_by": "von mir gelikte Artikel"})
+    liked = logged_in.post("/artikel/artikel_overview/", {"category": "", "order_by": "von mir gelikte Artikel"})
     assert [a.name_de for a in liked.context["artikel"]] == ["Zed"]
+    other_category = ArtikelCategory.objects.create(title="Other")
     wrong_category = logged_in.post(
-        "/artikel/artikel_overview/", {"category": "Other", "order_by": "von mir gelikte Artikel"}
+        "/artikel/artikel_overview/", {"category": other_category.pk, "order_by": "von mir gelikte Artikel"}
     )
     assert list(wrong_category.context["artikel"]) == []
+    assert wrong_category.context["category"] == other_category
 
 
 @pytest.mark.parametrize("order", ["von mir erstellte Artikel", "von mir gelikte Artikel"])
 def test_artikel_overview_personal_filters_for_anonymous_users(client, artikel, order):
-    response = client.post("/artikel/artikel_overview/", {"category": "Alle", "order_by": order})
+    response = client.post("/artikel/artikel_overview/", {"category": "", "order_by": order})
     assert response.status_code == 200
     assert list(response.context["artikel"]) == []
 
 
 def test_artikel_overview_english_and_invalid_like_search(en_client, artikel):
     response = en_client.post(
-        "/artikel/artikel_overview/", {"category": "Klima", "order_by": "Name", "search_keyword": "en"}
+        "/artikel/artikel_overview/", {"category": artikel.category_id, "order_by": "Name", "search_keyword": "en"}
     )
     assert [a.name_en for a in response.context["artikel"]] == ["Alpha en"]
     response = en_client.post(
-        "/artikel/artikel_overview/", {"category": "Alle", "order_by": "Likes", "search_keyword": "abc"}
+        "/artikel/artikel_overview/", {"category": "", "order_by": "Likes", "search_keyword": "abc"}
     )
     assert flash(response) == [msg("likes_search_keyword_not_a_number")]
 
 
 def test_add_artikel(logged_in, user, artikel_category):
-    assert logged_in.get("/artikel/add_artikel/").status_code == 200
-    response = logged_in.post("/artikel/add_artikel/", artikel_form(content_de="<p>hi</p><script>x</script>"))
+    page = logged_in.get("/artikel/add_artikel/")
+    assert page.status_code == 200
+    assert page.context["wizard"].selected_languages == ["de"]  # the visitor's language is preselected
+    response = logged_in.post("/artikel/add_artikel/", artikel_form(content="<p>hi</p><script>x</script>"))
     created = Artikel.objects.get()
     assert response.url == f"/artikel/artikel_detail/{created.id}"
-    assert created.creator == user and "<script" not in created.content_de
+    assert created.creator == user and "<script" not in created.content_de and "<script" not in created.content_en
+    assert (created.name_de, created.name_en, created.category) == ("N", "N en", artikel_category)
+
+
+def test_add_artikel_in_one_language_only(logged_in, artikel_category):
+    logged_in.post("/artikel/add_artikel/", artikel_form(languages=("en",), name="Only"))
+    created = Artikel.objects.get()
+    assert (created.name_en, created.name_de, created.content_de) == ("Only en", None, None)
 
 
 @pytest.mark.parametrize(
-    "overrides, key",
+    "form, expected",
     [
-        ({"is_truth": ""}, "not_is_truth"),
-        ({"name_de": ""}, "missing_required_inputs"),
-        ({"name_de": "x" * 101}, "too_long_input"),
-        ({"category": "Nope"}, "internal_error"),
+        (lambda: artikel_form(is_truth=None), [msg("not_is_truth")]),
+        (lambda: artikel_form(name=""), ["Dieses Feld ist zwingend erforderlich."] * 2),
+        (lambda: artikel_form(languages=("de",), name="x" * 101), ["Bitte sicherstellen, dass der Wert"]),
+        (lambda: artikel_form(category="999"), ["Bitte eine gültige Auswahl treffen."]),
+        (lambda: artikel_form(content="<p><br></p>"), ["Dieses Feld ist zwingend erforderlich."] * 2),
+        (lambda: artikel_form(languages=()), ["Wähle mindestens eine Sprache aus."]),
     ],
 )
-def test_add_artikel_errors(logged_in, artikel_category, overrides, key):
-    response = logged_in.post("/artikel/add_artikel/", artikel_form(**overrides))
-    assert flash(response) == [msg(key)]
+def test_add_artikel_errors(logged_in, artikel_category, form, expected):
+    response = logged_in.post("/artikel/add_artikel/", form())
+    assert response.status_code == 200
+    messages = wizard_messages(response)
+    assert len(messages) == len(expected)
+    assert all(text.startswith(start) for text, start in zip(messages, expected, strict=True))
     assert not Artikel.objects.exists()
 
 
+def test_add_artikel_errors_name_their_step_and_language(logged_in, artikel_category):
+    response = logged_in.post("/artikel/add_artikel/", artikel_form(languages=("de", "en"), name=""))
+    wizard = response.context["wizard"]
+    steps = {step.key: step.number for step in wizard.steps}
+    assert [(error.step, error.step_title) for error in wizard.errors] == [
+        (steps["en"], "English"),
+        (steps["de"], "Deutsch"),
+    ]
+    assert wizard.first_error_step == "en"
+    assert str(wizard.errors[0]).startswith(f"Schritt {steps['en']} (English): Name:")
+    assert wizard.translation_forms["de"]["content"].value() == "<p>d</p>"  # nothing typed is lost
+
+
 def test_add_artikel_missing_fields_does_not_crash(logged_in, artikel_category):
-    response = logged_in.post("/artikel/add_artikel/", {"is_truth": "on", "category": "Klima"})
-    assert flash(response) == [msg("missing_required_inputs")]
+    response = logged_in.post("/artikel/add_artikel/", {"is_truth": "on", "category": artikel_category.pk})
+    assert wizard_messages(response) == ["Wähle mindestens eine Sprache aus."]
 
 
 def test_edit_artikel(logged_in, artikel, other):
-    assert logged_in.get(f"/artikel/edit_artikel/{artikel.id}").status_code == 200
+    page = logged_in.get(f"/artikel/edit_artikel/{artikel.id}")
+    assert page.status_code == 200
+    wizard = page.context["wizard"]
+    assert sorted(wizard.selected_languages) == ["de", "en"]  # all stored languages are preselected and prefilled
+    assert wizard.translation_forms["en"].initial == {"name": "Alpha en", "content": "<p>en</p>"}
     response = logged_in.post(
-        f"/artikel/edit_artikel/{artikel.id}", {"edit_artikel": "1", **artikel_form(name_de="Changed")}
+        f"/artikel/edit_artikel/{artikel.id}", {"edit_artikel": "1", **artikel_form(languages=("de",), name="Changed")}
     )
     artikel.refresh_from_db()
-    assert artikel.name_de == "Changed"
+    assert (artikel.name_de, artikel.name_en) == ("Changed", None)  # a language that is no longer chosen is removed
     assert flash(response)[-1] == msg("successfully_edited_artikel")
-    bad = logged_in.post(f"/artikel/edit_artikel/{artikel.id}", {"edit_artikel": "1", **artikel_form(name_de="")})
-    assert flash(bad)[-1] == msg("missing_required_inputs")
-    assert logged_in.post(f"/artikel/edit_artikel/{artikel.id}", {"unknown": "1"}).status_code == 200
+    bad = logged_in.post(f"/artikel/edit_artikel/{artikel.id}", {"edit_artikel": "1", **artikel_form(name="")})
+    assert bad.status_code == 200 and wizard_messages(bad)
     deleted = logged_in.post(f"/artikel/edit_artikel/{artikel.id}", {"delete_artikel": "1"})
     assert deleted.url == "/artikel/artikel_overview/"
     assert not Artikel.objects.exists()
@@ -255,7 +281,8 @@ def test_artikel_moderation(client, staff, artikel):
     assert flash(client.post(url, {"verify": "1"}))[-1] == msg("successfully_unverified_article")
     assert flash(client.post(url, {"block": "1"}))[-1] == msg("successfully_blocked_article")
     artikel.refresh_from_db()
-    assert artikel.blocked and artikel.msg_if_wrong == "Dieser Artikel enthält Fake News"
+    assert artikel.blocked and artikel.msg_if_wrong is None  # the generic, translated message is shown
+    assert "Dieser Artikel enthält Fake News" in client.get(url).content.decode()
     assert flash(client.post(url, {"block": "1"}))[-1] == msg("successfully_unblocked_article")
     client.post(url, {"block": "1", "block_msg": "wrong!"})
     artikel.refresh_from_db()
@@ -302,17 +329,10 @@ def future(days=3):
     return (timezone.now() + datetime.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M")
 
 
-def event_form(**overrides):
-    data = {
-        "is_truth": "on",
-        "name": "Cleanup",
-        "content": "<p>d</p>",
-        "date_time": future(),
-        "duration": "2,5",
-        "adress": "Park",
-    }
-    data.update(overrides)
-    return data
+def event_form(languages=("de",), name="Cleanup", description="<p>d</p>", **details):
+    texts = {code: {"name": name, "description": description} for code in languages}
+    defaults = {"is_truth": "on", "date_time": future(), "duration": "2.5", "adress": "Park"}
+    return wizard_data(texts, **{**defaults, **details})
 
 
 @pytest.fixture
@@ -448,7 +468,7 @@ def test_event_answer_must_belong_to_event(logged_in, event, other):
 
 def test_add_event(logged_in, user):
     assert logged_in.get("/events/add/").status_code == 200
-    response = logged_in.post("/events/add/", event_form(content="<p>x</p><script>y</script>"))
+    response = logged_in.post("/events/add/", event_form(description="<p>x</p><script>y</script>"))
     event = Event.objects.get()
     assert response.url == f"/events/detail/{event.id}/"
     assert (event.creator, event.duration) == (user, 2.5)
@@ -456,39 +476,58 @@ def test_add_event(logged_in, user):
 
 
 @pytest.mark.parametrize(
-    "overrides, key",
+    "overrides, expected",
     [
-        ({"is_truth": ""}, "not_is_truth"),
-        ({"name": ""}, "missing_required_inputs"),
-        ({"name": "x" * 101}, "too_long_input"),
-        ({"date_time": "garbage"}, "invalid_date"),
-        ({"date_time": "2000-01-01T10:00"}, "date_must_be_tomorrow"),
-        ({"duration": "abc"}, "invalid_duration"),
-        ({"duration": "-1"}, "invalid_duration"),
-        ({"duration": "nan"}, "invalid_duration"),
+        ({"is_truth": None}, msg("not_is_truth")),
+        ({"name": ""}, "Dieses Feld ist zwingend erforderlich."),
+        ({"name": "x" * 101}, "Bitte sicherstellen, dass der Wert aus höchstens 100 Zeichen besteht."),
+        ({"date_time": "garbage"}, msg("invalid_date")),
+        ({"date_time": "2000-01-01T10:00"}, msg("date_must_be_tomorrow")),
+        ({"duration": "abc"}, msg("invalid_duration")),
+        ({"duration": "-1"}, msg("invalid_duration")),
+        ({"duration": "nan"}, msg("invalid_duration")),
     ],
 )
-def test_add_event_errors(logged_in, overrides, key):
+def test_add_event_errors(logged_in, overrides, expected):
     response = logged_in.post("/events/add/", event_form(**overrides))
-    assert flash(response) == [msg(key)]
+    assert wizard_messages(response)[0].startswith(expected.rstrip("."))
     assert not Event.objects.exists()
+
+
+def test_event_date_is_entered_in_the_users_time_zone(logged_in, user):
+    user.usererweitert.time_zone = "America/New_York"
+    user.usererweitert.save()
+    start = (timezone.now() + datetime.timedelta(days=3)).astimezone(ZoneInfo("America/New_York"))
+    logged_in.post("/events/add/", event_form(date_time=start.strftime("%Y-%m-%dT%H:%M")))
+    assert Event.objects.get().date_time == start.replace(second=0, microsecond=0)
 
 
 def test_edit_event(logged_in, other, event):
     event.participants.add(other)
-    assert logged_in.get(f"/events/edit/{event.id}/").status_code == 200
+    page = logged_in.get(f"/events/edit/{event.id}/")
+    assert page.status_code == 200
+    assert page.context["wizard"].details_form["adress"].value() == "Park"
     response = logged_in.post(f"/events/edit/{event.id}/", {"edit": "1", **event_form(name="Renamed")})
     assert flash(response)[-1] == msg("successfully_edited_event")
     event.refresh_from_db()
     assert event.name == "Renamed"
     assert "Renamed" in Benachrichtigung.objects.get(user=other).benachrichtigung_de
     bad = logged_in.post(f"/events/edit/{event.id}/", {"edit": "1", **event_form(name="")})
-    assert response.url == f"/events/detail/{event.id}/" and flash(bad)[-1] == msg("missing_required_inputs")
-    assert flash(logged_in.post(f"/events/edit/{event.id}/", {"foo": "1"}))[-1] == msg("internal_error")
+    assert response.url == f"/events/detail/{event.id}/" and wizard_messages(bad)
     deleted = logged_in.post(f"/events/edit/{event.id}/", {"delete": "1"})
     assert deleted.url == "/events/overview/"
     assert not Event.objects.exists()
     assert Benachrichtigung.objects.filter(user=other).count() == 2
+
+
+def test_edit_event_keeps_an_unchanged_date_that_is_now_close(logged_in, event):
+    event.date_time = timezone.now() + datetime.timedelta(hours=2)
+    event.save()
+    unchanged = timezone.localtime(event.date_time).strftime("%Y-%m-%dT%H:%M")
+    response = logged_in.post(f"/events/edit/{event.id}/", event_form(name="Renamed", date_time=unchanged))
+    assert response.status_code == 302
+    event.refresh_from_db()
+    assert event.name == "Renamed"
 
 
 def test_edit_event_permissions(logged_in, other, event):
@@ -563,7 +602,9 @@ def test_forum_overview_post(client, user, other, post, forum_category, order, k
 def test_forum_overview_personal_filters(logged_in, user, other, post, forum_category):
     foreign = ForumPost.objects.create(title="Fremd", content="c", creator=other, category=forum_category)
     ForumAnswer.objects.create(content="a", creator=user, forum_post=foreign)
-    mine = logged_in.post("/forum/forum_overview/", {"category": "Allgemein", "order_by": "von mir erstellte Posts"})
+    mine = logged_in.post(
+        "/forum/forum_overview/", {"category": forum_category.pk, "order_by": "von mir erstellte Posts"}
+    )
     assert [p.title for p in mine.context["forum_posts"]] == ["Frage"]
     answered = logged_in.post("/forum/forum_overview/", {"category": "Alle", "order_by": "von mir beantwortete Posts"})
     assert [p.title for p in answered.context["forum_posts"]] == ["Fremd"]
@@ -575,15 +616,17 @@ def test_forum_overview_personal_filters_anonymous(client, post, order):
     assert response.status_code == 200 and list(response.context["forum_posts"]) == []
 
 
+def forum_form(languages=("de",), title="T", content="<p>c</p>", **details):
+    texts = {code: {"title": title, "content": content} for code in languages}
+    return wizard_data(texts, **{"is_truth": "on", "category": ForumCategory.objects.get().pk, **details})
+
+
 def test_add_forum_post_sanitizes_content(logged_in, user, forum_category):
     assert logged_in.get("/forum/add_forum_post/").status_code == 200
-    data = {
-        "is_truth": "on",
-        "title": "T",
-        "content": "<p>ok</p><script>alert(1)</script><img src=x onerror=alert(1)>",
-        "category": "Allgemein",
-    }
-    response = logged_in.post("/forum/add_forum_post/", data)
+    response = logged_in.post(
+        "/forum/add_forum_post/",
+        forum_form(content="<p>ok</p><script>alert(1)</script><img src=x onerror=alert(1)>"),
+    )
     created = ForumPost.objects.get()
     assert response.url == f"/forum/post_detail/{created.id}/"
     assert "<script" not in created.content and "onerror" not in created.content
@@ -591,21 +634,32 @@ def test_add_forum_post_sanitizes_content(logged_in, user, forum_category):
 
 
 @pytest.mark.parametrize(
-    "overrides, expected_url, key",
+    "overrides, expected",
     [
-        ({"is_truth": ""}, "/forum/add_forum_post/", "not_is_truth"),
-        ({"category": "Nope"}, "/forum/add_forum_post/", "internal_error"),
-        ({"title": ""}, "/forum/add_forum_post/", "missing_required_inputs"),
-        ({"content": ""}, "/forum/add_forum_post/", "missing_required_inputs"),
-        ({"title": "x" * 101}, "/forum/add_forum_post/", "too_long_input"),
+        ({"is_truth": None}, msg("not_is_truth")),
+        ({"category": "999"}, "Bitte eine gültige Auswahl treffen."),
+        ({"title": ""}, "Dieses Feld ist zwingend erforderlich."),
+        ({"content": ""}, "Dieses Feld ist zwingend erforderlich."),
+        ({"title": "x" * 101}, "Bitte sicherstellen, dass der Wert aus höchstens 100 Zeichen besteht."),
     ],
 )
-def test_add_forum_post_errors(logged_in, forum_category, overrides, expected_url, key):
-    data = {"is_truth": "on", "title": "T", "content": "<p>c</p>", "category": "Allgemein", **overrides}
-    response = logged_in.post("/forum/add_forum_post/", data)
-    assert response.url == expected_url
-    assert flash(response) == [msg(key)]
+def test_add_forum_post_errors(logged_in, forum_category, overrides, expected):
+    response = logged_in.post("/forum/add_forum_post/", forum_form(**overrides))
+    assert response.status_code == 200
+    assert wizard_messages(response)[0].startswith(expected.split(" Dies ist")[0].rstrip("."))
     assert not ForumPost.objects.exists()
+
+
+def test_edit_forum_post_adds_a_language(logged_in, post, other):
+    url = f"/forum/edit_forum_post/{post.id}/"
+    assert logged_in.get(url).context["wizard"].selected_languages == ["de"]
+    response = logged_in.post(url, forum_form(languages=("de", "en"), title="Question"))
+    assert flash(response)[-1] == msg("successfully_edited_post")
+    post.refresh_from_db()
+    assert (post.title_de, post.title_en) == ("Question", "Question")
+    assert logged_in.post(url, forum_form(title="")).status_code == 200
+    logged_in.force_login(other)
+    assert flash(logged_in.get(url))[-1] == msg("post_not_found")
 
 
 def test_post_detail_and_answer(logged_in, user, other, post):
@@ -618,7 +672,7 @@ def test_post_detail_and_answer(logged_in, user, other, post):
     assert response.url == f"/forum/post_detail/{post.id}/"
     answer = ForumAnswer.objects.get()
     assert "<script" not in answer.content
-    assert "Your forum question" in Benachrichtigung.objects.get(user=user).benachrichtigung_en
+    assert Benachrichtigung.objects.get(user=user).benachrichtigung_de == "Deine Forumsfrage wurde beantwortet"
     assert flash(client.post(f"/forum/post_detail/{post.id}/", {"content": "x"}))[-1] == msg("not_is_truth")
     assert flash(client.post(f"/forum/post_detail/{post.id}/", {"is_truth": "on", "content": ""}))[-1] == msg(
         "missing_required_inputs"
@@ -657,23 +711,15 @@ def petition(user, petition_category):
     )
 
 
-def petition_form(**overrides):
-    data = {
-        "is_truth": "on",
-        "title_de": "T",
-        "title_en": "T",
-        "content_de": "<p>c</p>",
-        "content_en": "<p>c</p>",
-        "goal": "25",
-        "category": "Umwelt",
-    }
-    data.update(overrides)
-    return data
+def petition_form(languages=("de", "en"), title="T", content="<p>c</p>", **details):
+    texts = {code: {"title": title, "content": content} for code in languages}
+    defaults = {"is_truth": "on", "goal": "25", "category": PetitionCategory.objects.get().pk}
+    return wizard_data(texts, **{**defaults, **details})
 
 
 def test_add_petition(logged_in, user, petition_category):
     assert logged_in.get("/petitions/add_petition/").status_code == 200
-    response = logged_in.post("/petitions/add_petition/", petition_form(content_de="<p>x</p><script>y</script>"))
+    response = logged_in.post("/petitions/add_petition/", petition_form(content="<p>x</p><script>y</script>"))
     created = Petition.objects.get()
     assert response.url == f"/petitions/petition_detail/{created.id}/"
     assert created.goal == 25 and "<script" not in created.content_de
@@ -682,17 +728,21 @@ def test_add_petition(logged_in, user, petition_category):
 @pytest.mark.parametrize(
     "overrides, key",
     [
-        ({"is_truth": ""}, "not_is_truth"),
-        ({"title_de": ""}, "missing_required_inputs"),
+        ({"is_truth": None}, "not_is_truth"),
         ({"goal": "abc"}, "goal_not_a_number"),
         ({"goal": "9"}, "goal_too_small"),
         ({"goal": "99999999999"}, "goal_too_big"),
-        ({"category": "Nope"}, "internal_error"),
     ],
 )
 def test_add_petition_errors(logged_in, petition_category, overrides, key):
     response = logged_in.post("/petitions/add_petition/", petition_form(**overrides))
-    assert flash(response) == [msg(key)]
+    assert wizard_messages(response) == [msg(key)]
+    assert not Petition.objects.exists()
+
+
+def test_add_petition_requires_texts_and_a_category(logged_in, petition_category):
+    response = logged_in.post("/petitions/add_petition/", petition_form(title="", category="999"))
+    assert [error.step_key for error in response.context["wizard"].errors] == ["en", "de", "details"]
     assert not Petition.objects.exists()
 
 
@@ -724,31 +774,52 @@ def test_petition_detail_anonymous_and_missing(client, petition):
     assert flash(client.get("/petitions/petition_detail/999/"))[-1] == msg("petition_not_found")
 
 
-def test_edit_petition_update_and_goal(logged_in, other, petition):
-    petition.signs.add(other)
+def test_edit_petition(logged_in, petition):
     url = f"/petitions/edit_petition/{petition.id}/"
+    page = logged_in.get(url)
+    assert page.context["wizard"].details_form["goal"].value() == 10
+    response = logged_in.post(url, petition_form(languages=("en",), title="Only English", goal="30"))
+    assert flash(response)[-1] == msg("successfully_edited_petition")
+    petition.refresh_from_db()
+    assert (petition.title_en, petition.title_de, petition.goal) == ("Only English", None, 30)
+    assert logged_in.post(url, petition_form(title="")).status_code == 200
+
+
+def update_form(languages=("de", "en"), title="U", **details):
+    texts = {code: {"title": title, "content": "<p>x</p>"} for code in languages}
+    return wizard_data(texts, **{"is_truth": "on", **details})
+
+
+def test_petition_updates(logged_in, other, petition):
+    petition.signs.add(other)
+    url = f"/petitions/edit_petition/{petition.id}/update/"
     assert logged_in.get(url).status_code == 200
-    data = {
-        "update": "1",
-        "is_truth": "on",
-        "title_de": "U",
-        "title_en": "U",
-        "content_de": "<p>x</p>",
-        "content_en": "<p>x</p>",
-    }
-    response = logged_in.post(url, data)
+    response = logged_in.post(url, update_form())
     assert response.url == f"/petitions/petition_detail/{petition.id}/"
-    assert petition.updates.count() == 1 and Update.objects.count() == 1
-    assert "update" in Benachrichtigung.objects.get(user=other).benachrichtigung_en
-    assert logged_in.post(url, {**data, "is_truth": ""}).url == url
-    assert flash(logged_in.post(url, {**data, "title_de": ""}))[-1] == msg("missing_required_inputs")
+    assert flash(response)[-1] == msg("successfully_saved_update")
+    update = petition.updates.get()
+    assert "Update" in Benachrichtigung.objects.get(user=other).benachrichtigung_de
+    assert logged_in.post(url, update_form(is_truth=None)).status_code == 200
+    assert logged_in.post(url, update_form(title="")).status_code == 200
+    assert Update.objects.count() == 1
+
+    edit_url = f"/petitions/edit_petition/{petition.id}/update/{update.id}/"
+    assert logged_in.get(edit_url).context["wizard"].translation_forms["de"].initial["title"] == "U"
+    logged_in.post(edit_url, update_form(languages=("de",), title="Neu"))
+    update.refresh_from_db()
+    assert (update.title_de, update.title_en) == ("Neu", None)
+    assert Benachrichtigung.objects.filter(user=other).count() == 1  # editing does not notify again
+    assert logged_in.get(f"/petitions/edit_petition/{petition.id}/update/999/").status_code == 404
+
+
+def test_edit_petition_goal(logged_in, petition):
+    url = f"/petitions/edit_petition/{petition.id}/"
     assert flash(logged_in.post(url, {"change_goal": "1", "goal": "50"}))[-1] == msg("successfully_updated_goal")
     petition.refresh_from_db()
     assert petition.goal == 50
-    assert flash(logged_in.post(url, {"change_goal": "1", "goal": ""}))[-1] == msg("missing_required_inputs")
+    assert flash(logged_in.post(url, {"change_goal": "1", "goal": ""}))[-1] == "Dieses Feld ist zwingend erforderlich."
     response = logged_in.post(url, {"change_goal": "1", "goal": "3"})
-    assert response.url == "/petitions/add_petition/" and flash(response)[-1] == msg("goal_too_small")
-    assert logged_in.post(url, {"foo": "1"}).status_code == 200
+    assert response.url == url and flash(response)[-1] == msg("goal_too_small")
 
 
 def test_edit_petition_success_toggle(logged_in, other, petition):
@@ -765,7 +836,8 @@ def test_edit_petition_permissions(logged_in, other, petition):
     petition.creator = other
     petition.save()
     response = logged_in.get(f"/petitions/edit_petition/{petition.id}/")
-    assert response.url == "/petitions/add_petition/"
+    assert response.url == "/petitions/petitions_overview/" and flash(response)[-1] == msg("not_authorized_to_visit")
+    assert flash(logged_in.get(f"/petitions/edit_petition/{petition.id}/update/"))[-1] == msg("not_authorized_to_visit")
     assert flash(logged_in.get("/petitions/edit_petition/999/"))[-1] == msg("petition_not_found")
 
 

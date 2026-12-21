@@ -2,9 +2,11 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
-from django.utils import timezone
+from django.utils import timezone, translation
+from django.utils.translation import gettext_lazy as _
 
 from core.all_messages import all_messages
+from core.i18n import user_language
 from utils.action_feedback import report_action_change
 from utils.functions import get_level, get_streak_from_user, parse_id
 
@@ -12,11 +14,15 @@ from .models import Aktion, AktionenListe, Category, TrackedActions
 from .services import ActionInputError, action_date_invalid, validate_action_input
 
 METERS_PER_KILOMETER = 1000
-TRACKING_DESCRIPTION_DE = "Diese Aktion wurde vom ClimateQuest Tracking Service automatisch getrackt."
-TRACKING_DESCRIPTION_EN = "This action was automatically tracked by the ClimateQuest Tracking Service."
-WEEKLY_TRACKING_DESCRIPTION_DE = "Eingetragen vom ClimateQuest Tracking Service"
-WEEKLY_TRACKING_DESCRIPTION_EN = "This action was added by the ClimateQuest Tracking Service."
+TRACKING_DESCRIPTION = _("Diese Aktion wurde vom ClimateQuest Tracking Service automatisch getrackt.")
+WEEKLY_TRACKING_DESCRIPTION = _("Eingetragen vom ClimateQuest Tracking Service")
 WEEKLY_TRACKING_INTERVAL_DAYS = 6
+
+
+def in_language_of(user, text):
+    """``text`` rendered in the user's language (action descriptions are stored like text the user wrote)."""
+    with translation.override(user_language(user)):
+        return str(text)
 
 
 @login_required
@@ -82,7 +88,7 @@ def _track_kilometers(request):
         user=request.user,
         quantity=kilometers,
         date=timezone.localdate(),
-        description=TRACKING_DESCRIPTION_DE if request.user.usererweitert.lang == "de" else TRACKING_DESCRIPTION_EN,
+        description=in_language_of(request.user, TRACKING_DESCRIPTION),
     )
     return JsonResponse({"success": True, "action_id": aktion.id, "user_id": request.user.id})
 
@@ -123,11 +129,10 @@ def add_weekly_tracking_action():
             continue
         if action_date_invalid(tracked.action, today, 1, tracked.user):
             continue
-        is_german = tracked.user.usererweitert.lang == "de"
         Aktion.objects.create(
             user=tracked.user,
             aktion=tracked.action,
             quantity=1,
             date=today,
-            description=WEEKLY_TRACKING_DESCRIPTION_DE if is_german else WEEKLY_TRACKING_DESCRIPTION_EN,
+            description=in_language_of(tracked.user, WEEKLY_TRACKING_DESCRIPTION),
         )

@@ -28,22 +28,16 @@
         </div>
         <label for="order_by">{% trans 'Sortieren nach:' %}</label>
         <select name="order_by" id="order_by" required>
-            <option value="Name" selected>{% trans 'Name' %}</option>
-            <option value="Ersteller">{% trans 'Ersteller' %}</option>
-            <option value="Zuletzt bearbeitet">{% trans 'Zuletzt bearbeitet' %}</option>
-            <option value="Likes">{% trans 'Likes' %}</option>
-            {% if user.is_authenticated %}
-                <option value="von mir erstellte Artikel">{% trans 'von mir erstellte Artikel' %}</option>
-                <option value="von mir gelikte Artikel">{% trans 'von mir gelikte Artikel' %}</option>
-            {% endif %}
+            {% for value, label in order_options.items %}
+                <option value="{{ value }}"{% if value == ordered_by %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
         </select>
 
         <label for="category">{% trans 'Kategorie:' %}</label>
-        <select name="category" id="category" required>
-            <option value="Alle" selected>{% trans 'Alle' %}</option>
-            {% for category in all_categories %}
-                <option value="{{ category.title }}">
-                    {% blocktrans with cat=category.title %}{{ cat }}{% endblocktrans %}</option>
+        <select name="category" id="category">
+            <option value="">{% trans 'Alle' %}</option>
+            {% for option in all_categories %}
+                <option value="{{ option.pk }}"{% if option == category %} selected{% endif %}>{{ option.title }}</option>
             {% endfor %}
         </select>
 
@@ -62,12 +56,12 @@
             }
         });
     </script>
-    <p>{% blocktrans with ordered=ordered_by %}Sortiert nach: {{ ordered }}{% endblocktrans %}</p>
+    <p>{% blocktrans with ordered=ordered_by_label %}Sortiert nach: {{ ordered }}{% endblocktrans %}</p>
     {% if search_keyword %}
         <p>{% blocktrans with keyword=search_keyword %}Suchwort: {{ keyword }}{% endblocktrans %}</p>
     {% endif %}
-    <p>{% blocktrans with cat=category %}Kategorie: {{ cat }}{% endblocktrans %}</p>
-    <p>{% blocktrans with count=artikel.count %}{{ count }} Suchergebnisse{% endblocktrans %}</p>
+    <p>{% if category %}{% blocktrans with cat=category.title %}Kategorie: {{ cat }}{% endblocktrans %}{% else %}{% blocktrans with cat=_("Alle") %}Kategorie: {{ cat }}{% endblocktrans %}{% endif %}</p>
+    <p>{% blocktranslate count count=artikel.count %}{{ count }} Suchergebnis{% plural %}{{ count }} Suchergebnisse{% endblocktranslate %}</p>
 
     {% if request.user.is_authenticated %}
         <details>
@@ -84,11 +78,10 @@
             <section
                     class="event-card{% if request.user == single_artikel.creator %} event-card-creator{% elif request.user in single_artikel.like.all %} event-card-participant{% endif %}">
                 <div class="event-main">
-                    <h2 class="event-title">{% if request.LANGUAGE_CODE == "de" %}{{ single_artikel.name_de }}{% else %}
-                        {{ single_artikel.name_en }}{% endif %}</h2>
+                    <h2 class="event-title" lang="{{ single_artikel|shown_language:'name' }}">{{ single_artikel.name }}</h2>
                     {% blocktrans with cat=single_artikel.category.title %}Kategorie: {{ cat }}{% endblocktrans %}
                     {% if single_artikel.blocked %}<p>
-                        <p><span class="emoji">&#x274C;</span> {{ single_artikel.msg_if_wrong }}</p>
+                        <p><span class="emoji">&#x274C;</span> {{ single_artikel.msg_if_wrong|default:_("Dieser Artikel enthält Fake News") }}</p>
                     {% elif single_artikel.verified %}
                         <p><span class="emoji">&#x2714;</span> {% trans 'Geprüfte und verifizierte Informationen' %}</p>
                     {% endif %}

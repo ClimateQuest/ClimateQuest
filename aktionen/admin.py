@@ -1,4 +1,5 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationAdmin
 
 from .models import Aktion, AktionenListe, Category, TrackedActions
 
@@ -7,7 +8,7 @@ admin.site.register(TrackedActions)
 
 
 @admin.register(AktionenListe)
-class AktionenListeAdmin(admin.ModelAdmin):
+class AktionenListeAdmin(TranslationAdmin):
     list_display = ("name", "klimapunkte", "mengeBeschreibung", "category")
     search_fields = ("name", "mengeBeschreibung", "anmerkung")
     list_filter = ("klimapunkte",)
@@ -16,6 +17,6 @@ class AktionenListeAdmin(admin.ModelAdmin):
 
 
 @admin.register(Category)
-class CategoryAdmin(admin.ModelAdmin):
+class CategoryAdmin(TranslationAdmin):
     list_display = ("name",)
     search_fields = ("name",)

@@ -2,12 +2,11 @@
 {% load i18n %}
 {% block meta %}
     <meta name="description"
-          content="{% if request.LANGUAGE_CODE == "de" %}Lies den Artikel '{{ artikel.name_de }}' bei ClimateQuest. Hinterlasse Kommentare oder Antworten, um konstruktive Kritik, Fragen oder Anmerkungen hinzuzufügen.{% else %}Read the article '{{ artikel.name_en }} bei ClimateQuest. Leave comments to add constructive criticism and questions.'{% endif %}">
+          content="{% blocktranslate with name=artikel.name %}Lies den Artikel '{{ name }}' bei ClimateQuest. Hinterlasse Kommentare oder Antworten, um konstruktive Kritik, Fragen oder Anmerkungen hinzuzufügen.{% endblocktranslate %}">
 {% endblock %}
 
 {% block title %}
-    {% trans 'Artikel' %} {% if request.LANGUAGE_CODE == "de" %}{{ artikel.name_de }}{% else %}
-        {{ artikel.name_en }}{% endif %}
+    {% trans 'Artikel' %} {{ artikel.name }}
 {% endblock %}
 
 {% block content %}
@@ -58,9 +57,9 @@
     </style>
 
     {% url 'artikel_overview' as overview_url %}
-    <h1>{% if request.LANGUAGE_CODE == "de" %}<a href="{% url 'artikel_overview' %}">Artikel</a>
-        <i>{{ artikel.name_de }}</i>{% else %}<a href="{% url 'artikel_overview' %}">Article</a>
-        <i>{{ artikel.name_en }}</i>{% endif %}</h1>
+    <h1><a href="{{ overview_url }}">{% trans 'Artikel' %}</a>
+        <i lang="{{ artikel|shown_language:'name' }}">{{ artikel.name }}</i></h1>
+    {% fallback_notice artikel "content" %}
 
     {% if messages %}
         {% for message in messages %}
@@ -147,13 +146,12 @@
             <div class="fn-popup">
                 <button class="fn-close">&#x2717;</button>
                 <h2 id="fn-title">{% trans 'Gesperrt' %}</h2>
-                <p>{{ artikel.msg_if_wrong }}</p>
+                <p>{{ artikel.msg_if_wrong|default:_("Dieser Artikel enthält Fake News") }}</p>
             </div>
         </div>
     {% endif %}
 
-    <div class="artikel-content"><p>{% if request.LANGUAGE_CODE == "de" %}{{ artikel.content_de|safe }}{% else %}
-        {{ artikel.content_en|safe }}{% endif %}</p></div>
+    <div class="artikel-content" lang="{{ artikel|shown_language:'content' }}">{{ artikel.content|safe_html }}</div>
     <br>
     {% url 'user_detail' artikel.creator.id as user_url %}
     <p>{% blocktrans with url=user_url creator=artikel.creator %}Erstellt von
@@ -163,7 +161,7 @@
         <p><span class="emoji">&#x1F4A1;</span> {% trans 'Ein offizieller Artikel von ClimateQuest' %}</p>
     {% endif %}
     {% if artikel.blocked %}
-        <p><span class="emoji">&#x274C;</span> {{ artikel.msg_if_wrong }}</p>
+        <p><span class="emoji">&#x274C;</span> {{ artikel.msg_if_wrong|default:_("Dieser Artikel enthält Fake News") }}</p>
     {% elif artikel.verified %}
         <p><span class="emoji">&#x2714;</span> {% trans 'Geprüfte und verifizierte Informationen' %}</p>
     {% endif %}

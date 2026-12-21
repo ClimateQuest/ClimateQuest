@@ -81,8 +81,7 @@
                 {% for action in trackable_actions_kilometerly %}
                     <form>
                         <button type="button" class="btn-start-distance-tracking"
-                                id="{{ action.id }}">{% if request.LANGUAGE_CODE == "de" %}{{ action.name }}{% else %}
-                            {{ action.name_en }}{% endif %}</button>
+                                id="{{ action.id }}">{{ action.name }}</button>
                     </form>
                 {% endfor %}
             </div>
@@ -225,10 +224,9 @@
                 {% for key, action in trackable_actions_weekly.items %}
                     {% if action.done %}
                         <form method="post" class="form-confirm"
-                              data-confirm="
-                                      {% if request.LANGUAGE_CODE == "de" %}Bist du sicher, dass du das Tracken der Aktion {{ action.action.name }} beenden willst?{% else %}Are you sure you want to stop tracking {{ action.name_en }}{% endif %}">
+                              data-confirm="{% blocktranslate with name=action.action.name %}Bist du sicher, dass du das Tracken der Aktion {{ name }} beenden willst?{% endblocktranslate %}">
                             {% csrf_token %}
-                            <i>{{ action.action.name }}</i> {% trans 'wird getrackt seit' %} {{ action.since }}.
+                            <i>{{ action.action.name }}</i> {% trans 'wird getrackt seit' %} {{ action.since|date:"SHORT_DATE_FORMAT" }}.
                             <button type="submit" class="color-red" name="weekly_track" value="{{ action.action.id }}">
                                 {% trans 'Stoppen' %}
                             </button>
@@ -237,8 +235,7 @@
                         <form method="post">
                             {% csrf_token %}
                             <button type="submit" name="weekly_track" value="{{ action.action.id }}">
-                                {% if request.LANGUAGE_CODE == "de" %}{{ action.action.name }}{% else %}
-                                    {{ action.action.name_en }}{% endif %}</button>
+                                {{ action.action.name }}</button>
                         </form>
 
                     {% endif %}

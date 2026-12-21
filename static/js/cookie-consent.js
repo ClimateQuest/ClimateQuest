@@ -1,70 +1,39 @@
-const translations = {
-    de: {
-        cookieTitle: "Wir verwenden Cookies,",
-        cookieBody: "um die Funktionalität unserer Webseite zu gewährleisten und sie vor Spam und Missbrauch zu schützen.",
-        learnMore: "Mehr erfahren",
-        ageConfirm: "Durch das Akzeptieren der Cookies bestätigst du, dass du volljährig bist oder dass eine erziehungsberechtigte Person diese Einwilligung erteilt hat.",
-        acceptAll: "Alle akzeptieren",
-        rejectAll: "Alle ablehnen",
-        settings: "Genauere Einstellungen",
-        cookieSelection: "Cookie-Auswahl:",
-        saveSettings: "Einstellungen speichern",
-        showExplanation: "Erklärung anzeigen",
-        blockedText: (type) => `Dieses Element ist blockiert. Bitte '${type}'-Cookies erlauben, um es zu sehen. Evtl. musst du die Seite anschließend neu laden.`,
-        dialogLabel: "Cookie-Einstellungen",
-        resetLabel: "Cookie-Einstellungen anzeigen",
-        categories: {
-            essential: {
-                label: "Essenzielle Cookies",
-                explanation: "Unverzichtbar für den Betrieb der Website. Dazu gehört die Verwendung des localStorage."
-            },
-            recaptcha: {
-                label: "reCAPTCHA",
-                explanation: "Wird zur Registrierung benötigt."
-            }
-        }
-    },
-    en: {
-        cookieTitle: "We use cookies",
-        cookieBody: "to ensure the websites functionality and to protect it from spam and abuse.",
-        learnMore: "Learn more",
-        ageConfirm: "By accepting cookies you confirm that you are of legal age, or that a parent or guardian has given their consent.",
-        acceptAll: "Accept all",
-        rejectAll: "Reject all",
-        settings: "More settings",
-        cookieSelection: "Cookie selection:",
-        saveSettings: "Save settings",
-        showExplanation: "Show explanation",
-        blockedText: (type) => `This element is blocked. Please allow '${type}' cookies to view it. You may need to reload the page afterwards.`,
-        dialogLabel: "Cookie settings",
-        resetLabel: "Show cookie settings",
-        categories: {
-            essential: {
-                label: "Essential cookies",
-                explanation: "Required for the website to function, including the use of localStorage."
-            },
-            recaptcha: {
-                label: "reCAPTCHA",
-                explanation: "Required for registration."
-            }
-        }
-    }
+// Texts come from Django's JavaScript catalog (djangojs), so every configured language works.
+const cookieTexts = {
+    cookieTitle: () => gettext('Wir verwenden Cookies,'),
+    cookieBody: () => gettext('um die Funktionalität unserer Webseite zu gewährleisten und sie vor Spam und Missbrauch zu schützen.'),
+    learnMore: () => gettext('Mehr erfahren'),
+    ageConfirm: () => gettext('Durch das Akzeptieren der Cookies bestätigst du, dass du volljährig bist oder dass eine erziehungsberechtigte Person diese Einwilligung erteilt hat.'),
+    acceptAll: () => gettext('Alle akzeptieren'),
+    rejectAll: () => gettext('Alle ablehnen'),
+    settings: () => gettext('Genauere Einstellungen'),
+    cookieSelection: () => gettext('Cookie-Auswahl:'),
+    saveSettings: () => gettext('Einstellungen speichern'),
+    showExplanation: () => gettext('Erklärung anzeigen'),
+    blockedText: () => (type) => interpolate(
+        gettext("Dieses Element ist blockiert. Bitte '%(type)s'-Cookies erlauben, um es zu sehen. Evtl. musst du die Seite anschließend neu laden."),
+        {type}, true),
+    dialogLabel: () => gettext('Cookie-Einstellungen'),
+    resetLabel: () => gettext('Cookie-Einstellungen anzeigen'),
 };
 
-function getLang() {
-    return document.documentElement.lang?.slice(0, 2) || 'en';
-}
+const cookieCategoryTexts = {
+    essential: {
+        label: () => gettext('Essenzielle Cookies'),
+        explanation: () => gettext('Unverzichtbar für den Betrieb der Website. Dazu gehört die Verwendung des localStorage.'),
+    },
+    recaptcha: {
+        label: () => gettext('reCAPTCHA'),
+        explanation: () => gettext('Wird zur Registrierung benötigt.'),
+    },
+};
 
 function t(key) {
-    const lang = getLang();
-    return translations[lang]?.[key] ?? translations['en'][key] ?? key;
+    return cookieTexts[key]();
 }
 
 function tCategory(categoryKey, field) {
-    const lang = getLang();
-    return translations[lang]?.categories?.[categoryKey]?.[field]
-        ?? translations['en']?.categories?.[categoryKey]?.[field]
-        ?? categoryKey;
+    return cookieCategoryTexts[categoryKey][field]();
 }
 
 const cookieCategories = {

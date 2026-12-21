@@ -49,6 +49,7 @@ def day_type(category):
         source="",
         source_en="",
         category=category,
+        period_days=1,
     )
 
 
@@ -68,6 +69,7 @@ def week_type(category):
         source_en="",
         category=category,
         track_weekly=True,
+        period_days=7,
     )
 
 
@@ -76,16 +78,11 @@ def week_type(category):
 
 def test_period_start_units():
     end = datetime.date(2025, 3, 31)
-    assert services.get_period_start(end, 2, "Tag") == datetime.date(2025, 3, 29)
-    assert services.get_period_start(end, 1, "Woche") == datetime.date(2025, 3, 24)
-    assert services.get_period_start(end, 1, "Monat") == datetime.date(2025, 3, 1)
-    assert services.get_period_start(end, 1, "Kilometer") is None
-    assert services.get_period_start(end, 1e18, "Tag") == datetime.date.min
-
-
-def test_is_timely_unit():
-    assert services.is_timely_unit("Woche") and services.is_timely_unit("tag")
-    assert not services.is_timely_unit("Kilometer")
+    assert services.get_period_start(end, 2, 1) == datetime.date(2025, 3, 29)
+    assert services.get_period_start(end, 1, 7) == datetime.date(2025, 3, 24)
+    assert services.get_period_start(end, 1, 30) == datetime.date(2025, 3, 1)
+    assert services.get_period_start(end, 1, None) is None  # not a timely unit (e.g. kilometres)
+    assert services.get_period_start(end, 1e18, 1) == datetime.date.min
 
 
 @pytest.mark.parametrize(

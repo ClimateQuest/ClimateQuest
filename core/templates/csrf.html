@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="de">
+{% load i18n %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ TEXT_DIRECTION }}">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>CSRF-Fehler – Ungültige Anfrage</title>
+    <title>{% translate "CSRF-Fehler – Ungültige Anfrage" %}</title>
     <meta name="color-scheme" content="light dark"/>
     <link rel="icon" href="https://climate-quest.de/static/icons/favicon.ico"/>
     <style nonce="{{ request.csp_style_nonce }}">
@@ -159,23 +160,23 @@
 <main class="card" role="main" aria-labelledby="csrf-title">
     <div class="header">
         <div>
-            <h1 id="csrf-title">Sicherheitsprüfung fehlgeschlagen</h1>
-            <p>Diese Anfrage wurde aus Sicherheitsgründen blockiert. Das CSRF‑Token war ungültig oder fehlte.</p>
+            <h1 id="csrf-title">{% translate "Sicherheitsprüfung fehlgeschlagen" %}</h1>
+            <p>{% translate "Diese Anfrage wurde aus Sicherheitsgründen blockiert. Das CSRF‑Token war ungültig oder fehlte." %}</p>
         </div>
     </div>
 
     <div class="actions">
-        <button id="reload" class="btn btn-primary" type="button">Seite neu laden</button>
-        <button id="home" class="btn btn-secondary" type="button">Zur Startseite</button>
+        <button id="reload" class="btn btn-primary" type="button">{% translate "Seite neu laden" %}</button>
+        <button id="home" class="btn btn-secondary" type="button">{% translate "Zur Startseite" %}</button>
     </div>
 
     <div class="status" aria-live="polite">
         <span class="dot"></span>
-        <span id="status-text">Fehler: CSRF‑Token ungültig oder abgelaufen</span>
+        <span id="status-text">{% translate "Fehler: CSRF‑Token ungültig oder abgelaufen" %}</span>
     </div>
 
     <footer>
-        <span>Diese Seite erscheint, wenn eine Anfrage nicht authentifiziert werden konnte.</span>
+        <span>{% translate "Diese Seite erscheint, wenn eine Anfrage nicht authentifiziert werden konnte." %}</span>
     </footer>
 </main>
 

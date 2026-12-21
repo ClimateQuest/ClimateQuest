@@ -112,6 +112,9 @@ all_messages = {
     "allows_data_view_enabled": _("Persönliche Daten Ansicht aktiviert"),
     "allows_data_view_disabled": _("Persönliche Daten Ansicht blockiert"),
     "account_deleted": _("Account erfolgreich gelöscht"),
+    "language_changed": _("Sprache erfolgreich geändert"),
+    "time_zone_changed": _("Zeitzone erfolgreich geändert"),
+    "invalid_time_zone": _("Unbekannte Zeitzone"),
     "email_not_found": _("E-Mail-Adresse nicht vorhanden"),
     "password_reset_mail_sent": _(
         'Wir haben dir eine Nachricht mit deinem Usernamen und einem neuen, zufällig generiertem Passwort geschickt. Melde dich damit an und ändere aus Sicherheitsgründen möglichst bald dein Passwort unter "Profil bearbeiten"'
@@ -234,6 +237,9 @@ all_messages = {
     # Petition
     # --------
     "petition_added": _("Petition hinzugefügt"),
+    "successfully_edited_petition": _("Petition erfolgreich bearbeitet"),
+    "successfully_edited_post": _("Beitrag erfolgreich bearbeitet"),
+    "successfully_saved_update": _("Update gespeichert"),
     "petition_not_found": _("Petition nicht gefunden"),
     "petition_signed": _("Petition erfolgreich unterschrieben"),
     "petition_unsigned": _("Unterschrift erfolgreich entfernt"),

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block meta %}
+    <meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
+{% block title %}{% if update %}{% trans "Update bearbeiten" %}{% else %}{% trans "Update hinzufügen" %}{% endif %}{% endblock %}
+
+{% block content %}
+    {% url 'edit_petition' petition.id as edit_url %}
+    <h1>{% if update %}{% trans "Update bearbeiten" %}{% else %}{% trans "Update hinzufügen" %}{% endif %}</h1>
+    <p>{% blocktrans with url=edit_url petition=petition.title %}Petition <a href="{{ url }}">{{ petition }}</a>{% endblocktrans %}</p>
+    {% include "content_wizard/messages.html" %}
+    {% trans "Speichern" as submit_label %}
+    {% include "content_wizard/wizard.html" with submit_name="save_update" submit_label=submit_label %}
+{% endblock %}

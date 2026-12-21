@@ -124,8 +124,7 @@
                         <li>
                             <button class="category-btn"
                                     data-categoryid="{{ category.id }}">
-                                {% if request.LANGUAGE_CODE == "de" %}{{ category.name }}{% else %}
-                                    {{ category.name_en }}{% endif %}</button>
+                                {{ category.name }}</button>
                         </li>
                     {% endfor %}
                 </ul>
@@ -307,18 +306,18 @@
         const data = {
             {% for category in categories %}
                 "{{ category.id }}": {
-                    name: "{% if request.LANGUAGE_CODE == 'de' %}{{ category.name|escapejs }}{% else %}{{ category.name_en|escapejs }}{% endif %}",
+                    name: "{{ category.name|escapejs }}",
                     actions: [
                         {% for action in category.actions.all %}
                             {
                                 id: "{{ action.id }}",
-                                name: `{% if request.LANGUAGE_CODE == 'de' %}{{ action.name }}{% else %}{{ action.name_en }}{% endif %}`,
+                                name: `{{ action.name }}`,
                                 klimapunkte: `{{ action.klimapunkte|kp }}`,
-                                anmerkung: `{% if request.LANGUAGE_CODE == 'de' %}{{ action.anmerkung|safe }}{% else %}{{ action.anmerkung_en|safe }}{% endif %}`,
-                                mengebeschreibung: `{% if request.LANGUAGE_CODE == 'de' %}{{ action.mengeBeschreibung }}{% else %}{{ action.mengeBeschreibung_en }}{% endif %}`,
-                                mengebeschreibungsingular: `{% if request.LANGUAGE_CODE == 'de' %}{{ action.mengeBeschreibungSingular }}{% else %}{{ action.mengeBeschreibungSingular_en }}{% endif %}`,
-                                source: `{% if request.LANGUAGE_CODE == 'de' %}{{ action.source|safe }}{% else %}{{ action.source_en|safe }}{% endif %}`,
-                                category_name: `{% if request.LANGUAGE_CODE == 'de' %}{{ action.category.name }}{% else %}{{ action.category.name_en }}{% endif %}`
+                                anmerkung: `{{ action.anmerkung|safe }}`,
+                                mengebeschreibung: `{{ action.mengeBeschreibung }}`,
+                                mengebeschreibungsingular: `{{ action.mengeBeschreibungSingular }}`,
+                                source: `{{ action.source|safe }}`,
+                                category_name: `{{ action.category.name }}`
                             },
                         {% endfor %}
                     ]
@@ -416,25 +415,8 @@
         });
 
         function validateNumber(input) {
-            const lang = getLang();
-            input = input.toString();
-            if (input === "") {
-                return false;
-            }
-            if (lang === 'de') {
-                if (input.includes('.')) {
-                    return false;
-                }
-                input = input.replace(',', '.');
-            } else {
-                if (input.includes(',')) {
-                    return false;
-                }
-            }
-            try {
-                input = parseFloat(input);
-            } catch (e) {
-                console.warn(e);
+            input = cqLocale.parseNumber(input);
+            if (isNaN(input)) {
                 return false;
             }
             if (input <= 0) {
@@ -467,7 +449,7 @@
             categoryLabel.textContent = "{% trans 'Kategorie:' %} " + categories;
 
             action_quantity_label.textContent = mengeBeschreibung + ":";
-            klimapunkte_anzeige.textContent = "{% trans 'Klimapunkte pro' %} " + mengeBeschreibungSingular + ": " + klimapunkte;
+            klimapunkte_anzeige.textContent = interpolate('{{ _("Klimapunkte pro %(unit)s: %(points)s")|escapejs }}', {unit: mengeBeschreibungSingular, points: cqLocale.formatNumber(Number(klimapunkte), {maximumFractionDigits: 4})}, true);
             calculateImpact();
 
             if (anmerkung !== '-') {
@@ -503,16 +485,7 @@
             if (isNaN(impact)) {
                 impact_anzeige.textContent = '';
             } else {
-                const lang = getLang();
-                if (lang === 'de') {
-                    impact = Intl.NumberFormat('de-DE', {
-                        maximumFractionDigits: 4
-                    }).format(impact);
-                } else {
-                    impact = Intl.NumberFormat('en-US', {
-                        maximumFractionDigits: 4
-                    }).format(impact);
-                }
+                impact = cqLocale.formatNumber(impact, {maximumFractionDigits: 4});
                 impact_anzeige.textContent = "{% trans 'Insgesamt durch diese Aktion gewonnene Klimapunkte:' %} " + impact;
             }
         }

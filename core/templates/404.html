@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="de">
+{% load i18n %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ TEXT_DIRECTION }}">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>404 – Seite nicht gefunden</title>
+    <title>{% translate "404 – Seite nicht gefunden" %}</title>
     <meta name="color-scheme" content="light dark"/>
     <link rel="icon" href="https://climate-quest.de/static/icons/favicon.ico"/>
     <style nonce="{{ request.csp_style_nonce }}">
@@ -167,23 +168,23 @@
 <main class="card" role="main" aria-labelledby="error-title">
     <div class="header">
         <div>
-            <h1 id="error-title">404 - Seite nicht gefunden</h1>
-            <p>Die angeforderte Seite existiert nicht oder wurde verschoben. Vielleicht hilft dir einer der folgenden Schritte.</p>
+            <h1 id="error-title">{% translate "404 - Seite nicht gefunden" %}</h1>
+            <p>{% translate "Die angeforderte Seite existiert nicht oder wurde verschoben. Vielleicht hilft dir einer der folgenden Schritte." %}</p>
         </div>
     </div>
 
     <div class="actions">
-        <button id="home" class="btn btn-primary" type="button">Zur Startseite</button>
-        <button id="back" class="btn btn-secondary" type="button">Zurück</button>
+        <button id="home" class="btn btn-primary" type="button">{% translate "Zur Startseite" %}</button>
+        <button id="back" class="btn btn-secondary" type="button">{% translate "Zurück" %}</button>
     </div>
 
     <div class="status" aria-live="polite">
         <span class="dot"></span>
-        <span id="status-text">Fehlercode: 404 – Ressource nicht gefunden</span>
+        <span id="status-text">{% translate "Fehlercode: 404 – Ressource nicht gefunden" %}</span>
     </div>
 
     <footer>
-        <span>Diese Seite wird angezeigt, wenn eine Adresse nicht existiert.</span>
+        <span>{% translate "Diese Seite wird angezeigt, wenn eine Adresse nicht existiert." %}</span>
     </footer>
 </main>
 

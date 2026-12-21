@@ -16,7 +16,7 @@
 
         .event-date-relative::before {
             content: "📅 ";
-            margin-right: 4px;
+            margin-inline-end: 4px;
         }
     </style>
     <h1>{% trans "Events - Übersicht" %}</h1>
@@ -25,8 +25,6 @@
             <p class="{{ message.level_tag }}-message">{{ message|safe_html }}</p>
         {% endfor %}
     {% endif %}
-    {% if request.LANGUAGE_CODE == "en" %}
-        <p>Events are currently only available in German. Thanks for your understanding!</p>{% endif %}
     <a href="{% url 'add_event' %}" class="redirect-link">
         <span>{% trans "Event hinzufügen" %}</span>
         <span class="redirect-link-icon">→</span>
@@ -41,16 +39,9 @@
 
         <label for="order_by">{% trans "Sortieren nach:" %}</label>
         <select name="order_by" id="order_by" required>
-            <option value="Name" selected>{% trans "Name" %}</option>
-            <option value="Datum">{% trans "Datum" %}</option>
-            <option value="Dauer">{% trans "Dauer" %}</option>
-            <option value="Adresse">{% trans "Adresse" %}</option>
-            <option value="Ersteller">{% trans "Ersteller" %}</option>
-            <option value="Teilnehmeranzahl">{% trans "Teilnehmeranzahl" %}</option>
-            {% if user.is_authenticated %}
-                <option value="von mir erstellte Events">{% trans "von mir erstellte Events" %}</option>
-                <option value="Events, bei denen ich Teilnehmer bin">{% trans "Events, bei denen ich Teilnehmer bin" %}</option>
-            {% endif %}
+            {% for value, label in order_options.items %}
+                <option value="{{ value }}"{% if value == ordered_by %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
         </select>
 
         <label class="custom-checkbox">
@@ -76,7 +67,7 @@
         });
     </script>
 
-    <p>{% trans "Sortiert nach:" %} {{ ordered_by }}</p>
+    <p>{% trans "Sortiert nach:" %} {{ ordered_by_label }}</p>
     {% if search_keyword %}
         <p>{% trans "Suchwort:" %} {{ search_keyword }}</p>
     {% endif %}
@@ -85,7 +76,7 @@
     {% else %}
         <p>{% trans "Vergange Events nicht eingeblendet" %}</p>
     {% endif %}
-    <p>{% blocktrans with count=events.count %}{{ count }} Suchergebnisse{% endblocktrans %}</p>
+    <p>{% blocktranslate count count=events.count %}{{ count }} Suchergebnis{% plural %}{{ count }} Suchergebnisse{% endblocktranslate %}</p>
 
     {% if request.user.is_authenticated %}
         <details>
@@ -102,7 +93,7 @@
             <section
                     class="event-card{% if request.user in event.participants.all %} event-card-participant{% elif request.user == event.creator %} event-card-creator{% endif %}">
                 <div class="event-main">
-                    <h2 class="event-title">{{ event.name }}</h2>
+                    <h2 class="event-title" lang="{{ event|shown_language:'name' }}">{{ event.name }}</h2>
                     <span class="event-date-relative"></span>
                     {% if ordered_by == 'Datum' %}
                         <p><strong>{% trans "Datum und Uhrzeit (Beginn):" %}</strong> <span class="event-date"
@@ -130,7 +121,7 @@
                     <summary>{% trans "mehr" %}</summary>
                     <div class="event-extra">
                         <p class="description"><strong>{% trans "Beschreibung:" %}</strong></p>
-                        <div class="event-description">{{ event.description|safe }}</div>
+                        <div class="event-description" lang="{{ event|shown_language:'description' }}">{{ event.description|safe_html }}</div>
                         </p>
                         {% if ordered_by != 'Datum' %}
                             <p><strong>{% trans "Datum und Uhrzeit (Beginn):" %}</strong> <span class="event-date"

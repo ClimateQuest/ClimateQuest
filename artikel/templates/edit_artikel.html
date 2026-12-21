@@ -4,64 +4,14 @@
     <meta name="robots" content="noindex, nofollow">
 {% endblock %}
 
-{% block title %}
-    {% if request.LANGUAGE_CODE == "de" %}Artikel {{ artikel.name_de }} bearbeiten{% else %}
-        Edit article {{ artikel.name_en }}{% endif %}
-{% endblock %}
+{% block title %}{% blocktranslate with name=artikel.name %}Artikel {{ name }} bearbeiten{% endblocktranslate %}{% endblock %}
 
 {% block content %}
-
-    <h2>{% if request.LANGUAGE_CODE == "de" %}Artikel
-        <a href="{% url 'artikel_detail' artikel.id %}">{{ artikel.name_de }}</a> bearbeiten{% else %}
-        Edit article <a href="{% url 'artikel_detail' artikel.id %}">{{ artikel.name_en }}</a>{% endif %}</h2>
-
-    {% if messages %}
-        {% for message in messages %}
-            <p class="{{ message.level_tag }}-message">{{ message|safe_html }}</p>
-        {% endfor %}
-    {% endif %}
-
-    <div class="artikel-content"><p>{% if request.LANGUAGE_CODE == "de" %}{{ artikel.content_de|safe }}{% else %}
-        {{ artikel.content_en|safe }}{% endif %}</p></div>
-
-    <form method="post" class="fill-editor">
-        {% csrf_token %}
-        <label for="name_en">{% trans 'Name (Englisch)' %}</label>
-        <input type="text" name="name_en" id="name_en" value="{{ artikel.name_en }}" maxlength="100" required>
-        <label for="name_de">{% trans 'Name (Deutsch)' %}</label>
-        <input type="text" name="name_de" id="name_de" value="{{ artikel.name_de }}" maxlength="100" required>
-
-        <label for="content_editor">{% trans 'Inhalt (Englisch)' %}</label>
-        <div class="quill-editor content_editor">{{ artikel.content_en|safe }}</div>
-        <input type="hidden" name="content_en">
-
-        <label for="content_editor">{% trans 'Inhalt (Deutsch)' %}</label>
-        <div class="quill-editor content_editor">{{ artikel.content_de|safe }}</div>
-        <input type="hidden" name="content_de">
-
-        <label for="category">{% trans 'Kategorie' %}</label>
-        <select id="category" name="category">
-            {% for category in categories %}
-                <option value="{{ category }}" {% if category == artikel.category.title %}selected{% endif %}>
-                    {% blocktrans with cat=category %}{{ cat }}{% endblocktrans %}</option>
-            {% endfor %}
-        </select>
-
-        <label class="custom-checkbox">
-            <input type="checkbox" name="is_truth">
-            <span class="checkmark"></span>
-            {% url 'nutzungsbedingungen' as nutzungs_url %}
-            <span class="label-text">{% blocktrans with url=nutzungs_url %}Ich bestätige, dass alle Angaben der Wahrheit
-                entsprechen, mit mindestens zwei Quellen, welche im Text vorkommen, übereinstimmen und dass der Artikel
-                mit den <a href="{{ url }}">Nutzungsbedingungen</a> übereinstimmt.{% endblocktrans %}</span>
-        </label>
-
-        <button type="submit" name="edit_artikel">{% trans 'Speichern' %}</button>
-    </form>
-
-    <script nonce="{{ request.csp_script_nonce }}">
-        document.addEventListener('DOMContentLoaded', initializeQuill);
-    </script>
+    {% url 'artikel_detail' artikel.id as detail_url %}
+    <h1>{% blocktranslate with name=artikel.name %}Artikel <a href="{{ detail_url }}">{{ name }}</a> bearbeiten{% endblocktranslate %}</h1>
+    {% include "content_wizard/messages.html" %}
+    {% trans 'Speichern' as submit_label %}
+    {% include "content_wizard/wizard.html" with submit_name="edit_artikel" submit_label=submit_label %}
     <hr>
     <form method="post" class="form-confirm" data-confirm="{% trans 'Willst du diesen Artikel wirklich löschen?' %}">
         {% csrf_token %}

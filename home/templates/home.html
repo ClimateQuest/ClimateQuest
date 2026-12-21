@@ -66,8 +66,8 @@
             position: fixed;
             z-index: 1;
             top: 0;
-            left: 0;
-            right: 0;
+            inset-inline-start: 0;
+            inset-inline-end: 0;
             bottom: var(--hq-tabbar);
             overflow-y: auto;
             overflow-x: hidden;
@@ -93,8 +93,8 @@
         .hq-inner {
             width: min(1100px, 100%);
             margin-inline: auto;
-            padding-left: var(--hq-gutter-l);
-            padding-right: var(--hq-gutter-r);
+            padding-inline-start: var(--hq-gutter-l);
+            padding-inline-end: var(--hq-gutter-r);
             position: relative;
         }
 
@@ -593,7 +593,7 @@
         .hq-sticky {
             position: fixed;
             z-index: 900;
-            right: var(--hq-gutter-r);
+            inset-inline-end: var(--hq-gutter-r);
             bottom: calc(var(--hq-tabbar) + 16px);
         }
 
@@ -607,7 +607,7 @@
             position: fixed;
             z-index: 900;
             top: calc(12px + env(safe-area-inset-top, 0px));
-            left: var(--hq-gutter-l);
+            inset-inline-start: var(--hq-gutter-l);
             display: inline-flex;
             align-items: center;
             gap: .6rem;
@@ -638,7 +638,7 @@
             position: fixed;
             z-index: 950;
             top: 0;
-            left: 0;
+            inset-inline-start: 0;
             height: 4px;
             width: 100%;
             transform-origin: left;
@@ -649,7 +649,7 @@
         .hq-dots {
             position: fixed;
             z-index: 900;
-            right: var(--hq-gutter-r);
+            inset-inline-end: var(--hq-gutter-r);
             top: calc(50% - var(--hq-tabbar) / 2);
             transform: translateY(-50%);
             display: flex;
@@ -712,8 +712,8 @@
             }
 
             body:has(.hq-stage) {
-                padding-left: 0;
-                padding-right: 0;
+                padding-inline-start: 0;
+                padding-inline-end: 0;
             }
 
             .hq-stage, .hq-panel {
@@ -729,11 +729,11 @@
             }
 
             .hq-inner {
-                padding-right: calc(var(--hq-gutter-r) + 40px);
+                padding-inline-end: calc(var(--hq-gutter-r) + 40px);
             }
 
             .hq-sticky {
-                right: calc(var(--hq-gutter-r) + 44px);
+                inset-inline-end: calc(var(--hq-gutter-r) + 44px);
             }
         }
 
@@ -747,7 +747,7 @@
             }
 
             .hq-sticky {
-                left: var(--hq-gutter-l);
+                inset-inline-start: var(--hq-gutter-l);
             }
 
             .hq-sticky .hq-btn {
@@ -1107,7 +1107,7 @@
             const dotsNav = document.getElementById('hq-dots');
             const progress = document.getElementById('hq-progress');
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const locale = document.documentElement.lang || 'de';
+            const locale = cqLocale.language;
             const COUNT_MS = 1000; // count-up never takes longer than 1 second
             const fmt = (n, d) => n.toLocaleString(locale, {minimumFractionDigits: d, maximumFractionDigits: d});
             const smooth = reduced ? 'auto' : 'smooth';

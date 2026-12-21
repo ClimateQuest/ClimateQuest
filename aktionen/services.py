@@ -6,7 +6,6 @@ from datetime import date, datetime, timedelta
 
 from dateutil.relativedelta import relativedelta
 from django.db.models import Sum
-from django.db.models.functions import Lower
 from django.utils import timezone
 
 from core.all_messages import all_messages
@@ -17,8 +16,6 @@ from .models import Aktion, AktionenListe
 MAX_DESCRIPTION_LENGTH = 200
 MAX_PAST_MONTHS = 1
 FORM_DATE_FORMAT = "%Y-%m-%d"
-# Actions whose unit is a time span block that time span (e.g. "1 Woche" vegetarian diet): unit -> days.
-DAYS_PER_TIMELY_UNIT = {"tag": 1, "woche": 7, "monat": 30}
 
 
 class ActionInputError(Exception):
@@ -37,13 +34,11 @@ class ValidatedAction:
     date: date
 
 
-def is_timely_unit(unit):
-    return unit.lower() in DAYS_PER_TIMELY_UNIT
+def get_period_start(end, quantity, days_per_unit):
+    """First day (exclusive) of the period ``quantity`` units of ``days_per_unit`` days ending on ``end`` cover.
 
-
-def get_period_start(end, quantity, unit):
-    """First day (exclusive) of the period an action of ``quantity`` ``unit`` ending on ``end`` covers."""
-    days_per_unit = DAYS_PER_TIMELY_UNIT.get(unit.lower())
+    None for actions whose unit is no time span (``days_per_unit`` is None).
+    """
     if days_per_unit is None:
         return None
     try:
@@ -67,7 +62,7 @@ def _conflicting_actions(action_type, user, exclude_id):
 
 
 def action_exists_in_period(action_type, end_date, quantity, user, exclude_id=None):
-    start = get_period_start(end_date, quantity, action_type.mengeBeschreibungSingular)
+    start = get_period_start(end_date, quantity, action_type.period_days)
     if start is None:
         return False
     return (
@@ -82,10 +77,10 @@ def action_is_in_different_action_period(action_type, end_date, user, exclude_id
     later_actions = (
         _conflicting_actions(action_type, user, exclude_id)
         .filter(date__gte=end_date)
-        .values("date", "quantity", unit=Lower("aktion__mengeBeschreibungSingular"))
+        .values("date", "quantity", "aktion__period_days")
     )
     for existing in later_actions:
-        start = get_period_start(existing["date"], existing["quantity"], existing["unit"])
+        start = get_period_start(existing["date"], existing["quantity"], existing["aktion__period_days"])
         if start is not None and end_date > start + timedelta(days=1):
             return True
     return False
@@ -127,8 +122,7 @@ def validate_action_input(user, post, action_date=None, exclude_id=None):
     if quantity is None or quantity <= 0:
         raise ActionInputError(all_messages["invalid_quantity"])
 
-    unit = action_type.mengeBeschreibungSingular
-    if not is_timely_unit(unit):
+    if action_type.period_days is None:
         already_done = (
             Aktion.objects.filter(user=user, aktion=action_type, date=action_date)
             .exclude(id=exclude_id)
@@ -142,7 +136,7 @@ def validate_action_input(user, post, action_date=None, exclude_id=None):
     if action_date > today:
         raise ActionInputError(all_messages["date_in_future"])
     earliest_allowed = today - relativedelta(months=MAX_PAST_MONTHS)
-    covered_since = get_period_start(action_date, quantity, unit) or action_date
+    covered_since = get_period_start(action_date, quantity, action_type.period_days) or action_date
     if covered_since < earliest_allowed:
         raise ActionInputError(all_messages["action_too_past"])
 

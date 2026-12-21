@@ -51,7 +51,7 @@ def klimapunkte_view(request, user_id):
     period = default_period()
     if request.method == "POST":
         try:
-            period = parse_period(request.POST, request.LANGUAGE_CODE, timezone.localdate())
+            period = parse_period(request.POST, timezone.localdate())
         except InvalidPeriod as error:
             messages.error(request, error.message)
             return redirect("klimapunkte_view", user_id)
