@@ -143,12 +143,14 @@ urlpatterns = [
             content_type="application/json",
         ),
     ),
+    # Apple checks /.well-known/ first and falls back to the root address.
+    path(
+        ".well-known/apple-app-site-association",
+        TemplateView.as_view(template_name="aasa.json", content_type="application/json"),
+    ),
     path(
         "apple-app-site-association",
-        TemplateView.as_view(
-            template_name="aasa.json",
-            content_type="application/json"
-        ),
+        TemplateView.as_view(template_name="aasa.json", content_type="application/json"),
     ),
     # Webpush
     path("webpush/", include("webpush.urls")),

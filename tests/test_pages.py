@@ -134,6 +134,7 @@ STATIC_SITEMAP_PAGES = {
     "mobile_apps": "mobile_apps",
     "aknachhaltigkeit": "aknachhaltigkeit",
     "hall_of_fame_detail": "hall_of_fame_detail",
+    "newsletter": "newsletter_overview",
 }
 
 

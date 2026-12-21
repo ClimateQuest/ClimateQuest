@@ -1,8 +1,15 @@
 {
   "applinks": {
+    "apps": [],
     "details": [
       {
-        "appID": "B7BTC4NDP8.de.climate-quest"
+        "appIDs": ["B7BTC4NDP8.de.climate-quest"],
+        "components": [
+          {"/": "/ClimateQuestAdmin/*", "exclude": true},
+          {"/": "*"}
+        ],
+        "appID": "B7BTC4NDP8.de.climate-quest",
+        "paths": ["NOT /ClimateQuestAdmin/*", "*"]
       }
     ]
   }

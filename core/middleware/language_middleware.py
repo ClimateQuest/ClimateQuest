@@ -14,8 +14,19 @@ logger = logging.getLogger(__name__)
 SUPPORTED_LANGUAGE_CODES: tuple[str, ...] = ("de", "en")
 DEFAULT_LANGUAGE_CODE: str = "en"
 LANGUAGE_PREFIX_PATTERN = re.compile(r"^/(de|en)(/.*|$)")
-EXCLUDED_PATH_PREFIXES: tuple[str, ...] = tuple(
-    prefix for prefix in (settings.STATIC_URL, settings.MEDIA_URL) if prefix
+# Files that crawlers, app stores and browsers fetch at a fixed address. They must answer directly:
+# Apple (AASA), Android (assetlinks) and service workers reject redirects, and robots.txt/sitemap.xml
+# are expected at the root.
+FIXED_ADDRESS_PATHS: tuple[str, ...] = (
+    "/robots.txt",
+    "/sitemap.xml",
+    "/sw.js",
+    "/apple-app-site-association",
+    "/.well-known/",
+)
+EXCLUDED_PATH_PREFIXES: tuple[str, ...] = (
+    *(prefix for prefix in (settings.STATIC_URL, settings.MEDIA_URL) if prefix),
+    *FIXED_ADDRESS_PATHS,
 )
 
 
@@ -42,7 +53,7 @@ class LanguageFallbackMiddleware:
 
 
 def is_excluded_path(path_info: str) -> bool:
-    """Statische Dateien und Medien sollen kein Sprach-Prefix erhalten."""
+    """Statische Dateien, Medien und Dateien mit fester Adresse erhalten kein Sprach-Prefix."""
     return any(path_info.startswith(prefix) for prefix in EXCLUDED_PATH_PREFIXES)
 
 
