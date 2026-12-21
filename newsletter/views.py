@@ -17,7 +17,7 @@ def newsletter_detail(request, newsletter_id):
     newsletter: Newsletter = Newsletter.objects.get(id=newsletter_id)
     return render(request, "./newsletter_detail.html", {"newsletter": newsletter})
 
-# ToDo: Add both overview and detail, add overview to dashboard and home
+# ToDo: Add both overview and detail, add overview to dashboard and home; add newsletter setting
 
 def add_newsletter(request):
     if request.method == "POST":
