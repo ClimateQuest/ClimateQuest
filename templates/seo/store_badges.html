@@ -1,0 +1,12 @@
+{% load static i18n %}
+{# Hidden until base.html's script confirms a normal browser: the apps must not link to app stores (App Store rule 2.3.10). #}
+<div class="store-badges" hidden>
+    <a href="{{ app_store_url }}" rel="noopener">
+        <img src="{% static 'icons/apple/badge-black.svg' %}" alt="{% trans 'ClimateQuest im App Store laden' %}"
+             width="120" height="40" loading="lazy">
+    </a>
+    <a href="{{ play_store_url }}" rel="noopener">
+        <img src="{% static 'icons/google/badge.svg' %}" alt="{% trans 'ClimateQuest bei Google Play laden' %}"
+             width="135" height="40" loading="lazy">
+    </a>
+</div>

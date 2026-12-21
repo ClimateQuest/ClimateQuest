@@ -1,13 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% block meta %}
-    <meta name="robots" content="noindex, nofollow">
-{% endblock %}
-
-{% block title %}
-    {% if request.LANGUAGE_CODE == "de" %}Artikel {{ artikel.name_de }} bearbeiten{% else %}
-        Edit article {{ artikel.name_en }}{% endif %}
-{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+{% block title %}{% if request.LANGUAGE_CODE == "de" %}Artikel {{ artikel.name_de }} bearbeiten{% else %}Edit article {{ artikel.name_en }}{% endif %}{% endblock %}
 
 {% block content %}
 

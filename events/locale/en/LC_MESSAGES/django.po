@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 10:55+0100\n"
+"POT-Creation-Date: 2026-12-21 18:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,35 +31,35 @@ msgid "Event hinzufügen"
 msgstr "Add Event"
 
 #: events/templates/add_event.html:18 events/templates/add_event.html:19
-#: events/templates/edit_event.html:25 events/templates/edit_event.html:26
+#: events/templates/edit_event.html:23 events/templates/edit_event.html:24
 #: events/templates/events_overview.html:44
 msgid "Name"
 msgstr "Name"
 
-#: events/templates/add_event.html:21 events/templates/edit_event.html:28
+#: events/templates/add_event.html:21 events/templates/edit_event.html:26
 msgid "Beschreibung"
 msgstr "Description"
 
-#: events/templates/add_event.html:25 events/templates/edit_event.html:32
+#: events/templates/add_event.html:25 events/templates/edit_event.html:30
 msgid "Datum und Uhrzeit (Beginn)"
 msgstr "Date and Time (Start)"
 
-#: events/templates/add_event.html:28 events/templates/edit_event.html:36
+#: events/templates/add_event.html:28 events/templates/edit_event.html:34
 msgid "geschätze Dauer in Minuten"
 msgstr "estimated duration in minutes"
 
-#: events/templates/add_event.html:29 events/templates/edit_event.html:37
+#: events/templates/add_event.html:29 events/templates/edit_event.html:35
 #: events/templates/events_overview.html:46
 msgid "Dauer"
 msgstr "Duration"
 
 #: events/templates/add_event.html:31 events/templates/add_event.html:32
-#: events/templates/edit_event.html:40 events/templates/edit_event.html:41
+#: events/templates/edit_event.html:38 events/templates/edit_event.html:39
 #: events/templates/events_overview.html:47
 msgid "Adresse"
 msgstr "Address"
 
-#: events/templates/add_event.html:38 events/templates/edit_event.html:48
+#: events/templates/add_event.html:38 events/templates/edit_event.html:46
 #, python-format
 msgid ""
 "Ich bestätige, dass alle Angaben der Wahrheit entsprechen und mit den <a "
@@ -74,158 +74,149 @@ msgstr ""
 msgid "Hinzufügen"
 msgstr "Add"
 
-#: events/templates/edit_event.html:6
+#: events/templates/edit_event.html:4
 #, python-format
 msgid "Event %(name)s bearbeiten"
 msgstr "Edit Event %(name)s"
 
-#: events/templates/edit_event.html:9
+#: events/templates/edit_event.html:7
 #, python-format
 msgid "Event <i>%(name)s</i> bearbeiten"
 msgstr "Edit Event <i>%(name)s</i>"
 
-#: events/templates/edit_event.html:18 events/templates/event_detail.html:45
+#: events/templates/edit_event.html:16 events/templates/event_detail.html:64
 #: events/templates/events_overview.html:132
 msgid "Beschreibung:"
 msgstr "Description:"
 
-#: events/templates/edit_event.html:19 events/templates/event_detail.html:47
+#: events/templates/edit_event.html:17 events/templates/event_detail.html:66
 #: events/templates/events_overview.html:108
 #: events/templates/events_overview.html:136
 msgid "Datum und Uhrzeit (Beginn):"
 msgstr "Date and Time (Start):"
 
-#: events/templates/edit_event.html:20 events/templates/event_detail.html:48
+#: events/templates/edit_event.html:18 events/templates/event_detail.html:67
 msgid "geschätzte Dauer in Minuten:"
 msgstr "estimated duration in minutes:"
 
-#: events/templates/edit_event.html:21 events/templates/event_detail.html:49
+#: events/templates/edit_event.html:19 events/templates/event_detail.html:68
 #: events/templates/events_overview.html:116
 #: events/templates/events_overview.html:144
 msgid "Adresse:"
 msgstr "Address:"
 
-#: events/templates/edit_event.html:51
+#: events/templates/edit_event.html:49
 msgid "Speichern"
 msgstr "Save"
 
-#: events/templates/edit_event.html:53
+#: events/templates/edit_event.html:51
 msgid "Möchtest du dieses Event wirklich löschen?"
 msgstr "Do you really want to delete this event?"
 
-#: events/templates/edit_event.html:55
+#: events/templates/edit_event.html:53
 msgid "Event löschen"
 msgstr "Delete Event"
 
-#: events/templates/event_detail.html:5
-#, python-format
-msgid ""
-"Details und Teilnahmeoptionen für das Event %(name)s bei ClimateQuest "
-"ansehen. Stelle Fragen und werde Teil des Events."
-msgstr ""
-"View details and participation options for the event %(name)s on "
-"ClimateQuest. Ask questions and join the event."
-
-#: events/templates/event_detail.html:7
+#: events/templates/event_detail.html:6
 #, python-format
 msgid "Event %(name)s"
 msgstr "Event %(name)s"
 
-#: events/templates/event_detail.html:26
+#: events/templates/event_detail.html:45
 #, python-format
 msgid ""
 "<a href=\"%(url)s\">Event</a>\n"
 "        <i>%(name)s</i>"
 msgstr "<a href=\"%(url)s\">Event</a> <i>%(name)s</i>"
 
-#: events/templates/event_detail.html:32
+#: events/templates/event_detail.html:51
 msgid "Du bist Teilnehmer dieses Events"
 msgstr "You are a participant in this event"
 
-#: events/templates/event_detail.html:34
+#: events/templates/event_detail.html:53
 msgid "Du bist nicht Teilnehmer dieses Events"
 msgstr "You are not a participant in this event"
 
-#: events/templates/event_detail.html:53
+#: events/templates/event_detail.html:72
 #, python-format
 msgid ""
 "<strong>Ersteller:</strong>\n"
 "            <a href=\"%(url)s\">%(username)s</a>"
 msgstr "<strong>Creator:</strong> <a href=\"%(url)s\">%(username)s</a>"
 
-#: events/templates/event_detail.html:55
+#: events/templates/event_detail.html:74
 #: events/templates/events_overview.html:122
 #: events/templates/events_overview.html:150
 msgid "(Du)"
 msgstr "(You)"
 
-#: events/templates/event_detail.html:58
+#: events/templates/event_detail.html:77
 #: events/templates/events_overview.html:125
 #: events/templates/events_overview.html:153
 msgid "Teilnehmeranzahl:"
 msgstr "Number of participants:"
 
-#: events/templates/event_detail.html:67
+#: events/templates/event_detail.html:86
 msgid "aus Event aussteigen"
 msgstr "leave event"
 
-#: events/templates/event_detail.html:70
+#: events/templates/event_detail.html:89
 msgid "Teilnehmer werden"
 msgstr "Become a participant"
 
-#: events/templates/event_detail.html:75
+#: events/templates/event_detail.html:94
 msgid "Bearbeiten"
 msgstr "Edit"
 
-#: events/templates/event_detail.html:80
+#: events/templates/event_detail.html:99
 msgid "Fragen"
 msgstr "Questions"
 
-#: events/templates/event_detail.html:102
+#: events/templates/event_detail.html:121
 msgid "Noch keine Antworten."
 msgstr "No answers yet."
 
-#: events/templates/event_detail.html:105
+#: events/templates/event_detail.html:124
 msgid "Mehr anzeigen"
 msgstr "Show more"
 
-#: events/templates/event_detail.html:107
+#: events/templates/event_detail.html:126
 msgid "selbst antworten"
 msgstr "answer yourself"
 
-#: events/templates/event_detail.html:112
+#: events/templates/event_detail.html:131
 msgid "Antwort:"
 msgstr "Answer:"
 
-#: events/templates/event_detail.html:113
+#: events/templates/event_detail.html:132
 msgid "Antwort"
 msgstr "Answer"
 
-#: events/templates/event_detail.html:114
+#: events/templates/event_detail.html:133
 msgid "Antworten"
 msgstr "Answer"
 
-#: events/templates/event_detail.html:118
+#: events/templates/event_detail.html:137
 #, python-format
 msgid ""
 "<a href=\"%(url)s\">Logge dich ein</a>, um den\n"
 "                                    Kommentar zu beantworten"
 msgstr "<a href=\"%(url)s\">Log in</a> to answer the comment"
 
-#: events/templates/event_detail.html:126
+#: events/templates/event_detail.html:145
 msgid "Noch keine Fragen vorhanden"
 msgstr "No questions yet"
 
-#: events/templates/event_detail.html:167
+#: events/templates/event_detail.html:186
 msgid "Frage stellen:"
 msgstr "Ask a question:"
 
-#: events/templates/event_detail.html:168
-#: events/templates/event_detail.html:169
+#: events/templates/event_detail.html:187
+#: events/templates/event_detail.html:188
 msgid "Frage stellen"
 msgstr "Ask a question"
 
-#: events/templates/event_detail.html:173
+#: events/templates/event_detail.html:192
 #, python-format
 msgid ""
 "<a href=\"%(url)s\">Logge dich ein</a>, um einen Kommentar zu\n"

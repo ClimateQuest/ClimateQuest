@@ -6,6 +6,7 @@
           content="{% trans 'Guck dir deine Klimapunkte bei ClimateQuest an und erfahre, wie viel CO2 du eingespart hast.' %}">
 {% endblock %}
 
+{% block robots %}noindex, follow{% endblock %}
 {% block title %}{% if user == request.user %}{% trans "Meine Klimapunkte" %}{% else %}{% trans "Klimapunkte von" %} {{ user }}
 {% endif %}{% endblock %}
 

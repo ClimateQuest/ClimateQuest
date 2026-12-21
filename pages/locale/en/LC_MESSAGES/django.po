@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 16:35+0100\n"
+"POT-Creation-Date: 2026-12-21 18:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -804,22 +804,24 @@ msgstr ""
 "game."
 
 #: pages/templates/mobile_apps.html:7
-msgid "Lade dir die mobilen App von ClimateQuest herunter"
-msgstr "Download the ClimateQuest mobile app"
+msgid ""
+"Lade dir die kostenlose ClimateQuest-App für iPhone, iPad und Android "
+"herunter."
+msgstr "Download the free ClimateQuest app for iPhone, iPad and Android."
 
-#: pages/templates/mobile_apps.html:10 pages/templates/mobile_apps.html:13
+#: pages/templates/mobile_apps.html:10 pages/templates/mobile_apps.html:14
 msgid "Mobile Apps"
 msgstr "Mobile Apps"
 
-#: pages/templates/mobile_apps.html:32
+#: pages/templates/mobile_apps.html:33
 msgid "iOS"
 msgstr "iOS"
 
-#: pages/templates/mobile_apps.html:33
+#: pages/templates/mobile_apps.html:34
 msgid "Wenn du ein iPhone hast und auf den App Store zugreifen kannst."
 msgstr "If you have an iPhone and can access the App Store."
 
-#: pages/templates/mobile_apps.html:42
+#: pages/templates/mobile_apps.html:43
 msgid ""
 "Wenn du ein iPhone, iPad oder MacBook hast, kannst du dir ClimateQuest im "
 "AppStore herunterladen:"
@@ -827,15 +829,15 @@ msgstr ""
 "If you have an iPhone, iPad or MacBook, you can download ClimateQuest from "
 "the App Store:"
 
-#: pages/templates/mobile_apps.html:57
+#: pages/templates/mobile_apps.html:58
 msgid "Android"
 msgstr "Android"
 
-#: pages/templates/mobile_apps.html:58
+#: pages/templates/mobile_apps.html:59
 msgid "Wenn du ein Android-Handy hast"
 msgstr "If you have an Android phone"
 
-#: pages/templates/mobile_apps.html:67
+#: pages/templates/mobile_apps.html:68
 msgid ""
 "Wenn du ein Android-Gerät besitzt, kannst du dir die App im Google Play "
 "Store herunterladen: "
@@ -843,11 +845,11 @@ msgstr ""
 "If you have an Android-device, you can download ClimateQuest from the Google"
 " Play Store:"
 
-#: pages/templates/mobile_apps.html:80
+#: pages/templates/mobile_apps.html:81
 msgid "Alle anderen Betriebssysteme"
 msgstr "All other operating systems"
 
-#: pages/templates/mobile_apps.html:81
+#: pages/templates/mobile_apps.html:82
 msgid ""
 "Wenn du ein anderes Betriebssystem nutzt oder die App nicht über den App / "
 "Play Store installieren willst / kannst."
@@ -855,7 +857,7 @@ msgstr ""
 "If you use a different operating system or do not want / cannot install the "
 "app via the App / Play Store."
 
-#: pages/templates/mobile_apps.html:91
+#: pages/templates/mobile_apps.html:92
 msgid ""
 "Wenn du weder Zugriff auf den AppStore noch auf den PlayStore hast, kannst "
 "du die App entweder weiterhin als Webseite nutzen oder über einen kleinen "
@@ -865,7 +867,7 @@ msgstr ""
 "either continue to use the app as a website or install it via a small "
 "workaround. Here's how:"
 
-#: pages/templates/mobile_apps.html:93
+#: pages/templates/mobile_apps.html:94
 msgid ""
 "Öffne die Webseite über Safari (iOS) oder Chrome (Android). Der Workaround "
 "funktioniert aber auch mit den meisten anderen Browsern."
@@ -873,7 +875,7 @@ msgstr ""
 "Open the website via Safari (iOS) or Chrome (Android). The workaround also "
 "works with most other browsers."
 
-#: pages/templates/mobile_apps.html:94
+#: pages/templates/mobile_apps.html:95
 msgid ""
 "Klicke auf die drei Punkte und dann Zum Home-Bildschirm hinzufügen (Bei "
 "Safari findest du diese Option erst, wenn du auf Teilen gehst)"
@@ -881,11 +883,11 @@ msgstr ""
 "Click on the three dots and then on Add to Home Screen (In Safari, you will "
 "find this option only after clicking on Share)"
 
-#: pages/templates/mobile_apps.html:95
+#: pages/templates/mobile_apps.html:96
 msgid "Klicke auf Installieren bzw. Hinzufügen"
 msgstr "Click on Install or Add"
 
-#: pages/templates/mobile_apps.html:96
+#: pages/templates/mobile_apps.html:97
 msgid ""
 "Die App erscheint nun auf dem Home-Bildschirm. Wenn du sie öffnest, siehst "
 "du keine Browser-Elemente mehr und kannst sogar, wenn du es erlaubst, Push-"
@@ -895,11 +897,11 @@ msgstr ""
 " see browser elements and can even receive push notifications if you allow "
 "it!"
 
-#: pages/templates/pastel_done.html:7
+#: pages/templates/pastel_done.html:4
 msgid "PastelDone"
 msgstr "PastelDone"
 
-#: pages/templates/pastel_done.html:16
+#: pages/templates/pastel_done.html:13
 msgid ""
 "Alle in der App <i>PastelDone</i> gespeicherten Daten werden ausschließlich auf dem Gerät\n"
 "        gespeichert und können nicht von uns eingesehen werden. Für Fragen oder Support wenden Sie sich an\n"

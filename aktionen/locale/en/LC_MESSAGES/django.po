@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 10:55+0100\n"
+"POT-Creation-Date: 2026-12-21 18:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -25,30 +25,30 @@ msgstr ""
 "Create a new action on ClimateQuest to collect climate points and compare "
 "yourself with other users."
 
-#: aktionen/templates/add.html:12 aktionen/templates/add.html:19
+#: aktionen/templates/add.html:11 aktionen/templates/add.html:17
 msgid "Aktion hinzufügen"
 msgstr "Add Action"
 
-#: aktionen/templates/add.html:29
+#: aktionen/templates/add.html:27
 msgid "Tour starten"
 msgstr "Start tour"
 
-#: aktionen/templates/add.html:35
+#: aktionen/templates/add.html:33
 msgid ""
 "Bitte gib bei Aktionen, die länger als einen Tag gedauert haben, das "
 "Enddatum an."
 msgstr ""
 "Please provide the end date for actions that lasted longer than one day."
 
-#: aktionen/templates/add.html:55
+#: aktionen/templates/add.html:53
 msgid "Ausgewähltes Element:"
 msgstr "Selected Item:"
 
-#: aktionen/templates/add.html:60
+#: aktionen/templates/add.html:58
 msgid "Element auswählen"
 msgstr "Select Item"
 
-#: aktionen/templates/add.html:71
+#: aktionen/templates/add.html:69
 msgid ""
 "Öffne die Einstellungen, um anzugeben, wie oft (z.B. kannst du bei der "
 "Aktion <i>1 Kilometer Fahrrad statt Auto fahren</i> 5 Kilometer angeben, "
@@ -61,31 +61,31 @@ msgstr ""
 " kilometers) and when you performed this action (e.g., yesterday). You can "
 "also add a description (e.g., commute to school)."
 
-#: aktionen/templates/add.html:73
+#: aktionen/templates/add.html:71
 msgid "Erweiterte Einstellungen"
 msgstr "Advanced Settings"
 
-#: aktionen/templates/add.html:84
+#: aktionen/templates/add.html:82
 msgid "Beschreibung:"
 msgstr "Description:"
 
-#: aktionen/templates/add.html:86
+#: aktionen/templates/add.html:84
 msgid "Optional"
 msgstr "Optional"
 
-#: aktionen/templates/add.html:90
+#: aktionen/templates/add.html:88
 msgid "Menge:"
 msgstr "Quantity:"
 
-#: aktionen/templates/add.html:91
+#: aktionen/templates/add.html:89
 msgid "Bitte verwenden Sie keinen 1000-Seperator"
 msgstr "Please do not use a 1000 separator"
 
-#: aktionen/templates/add.html:96
+#: aktionen/templates/add.html:94
 msgid "Datum:"
 msgstr "Date:"
 
-#: aktionen/templates/add.html:106
+#: aktionen/templates/add.html:104
 #, python-format
 msgid ""
 "Ich\n"
@@ -97,35 +97,35 @@ msgstr ""
 "I confirm that all information is true and complies with the <a "
 "href=\"%(nutzungsbedingungen_url)s\">Terms of Use</a>."
 
-#: aktionen/templates/add.html:113
+#: aktionen/templates/add.html:111
 msgid "Hinzufügen"
 msgstr "Add"
 
-#: aktionen/templates/add.html:121
+#: aktionen/templates/add.html:119
 msgid "Kategorien"
 msgstr "Categories"
 
-#: aktionen/templates/add.html:137
+#: aktionen/templates/add.html:135
 msgid "Zurück"
 msgstr "Back"
 
-#: aktionen/templates/add.html:369
+#: aktionen/templates/add.html:367
 msgid "Wähle eine Aktion aus:"
 msgstr "Choose an action:"
 
-#: aktionen/templates/add.html:466
+#: aktionen/templates/add.html:464
 msgid "Quelle:"
 msgstr "Source:"
 
-#: aktionen/templates/add.html:467
+#: aktionen/templates/add.html:465
 msgid "Kategorie:"
 msgstr "Category:"
 
-#: aktionen/templates/add.html:470
+#: aktionen/templates/add.html:468
 msgid "Klimapunkte pro"
 msgstr "Climate points per"
 
-#: aktionen/templates/add.html:516
+#: aktionen/templates/add.html:514
 msgid "Insgesamt durch diese Aktion gewonnene Klimapunkte:"
 msgstr "Total climate points earned through this action:"
 
@@ -133,11 +133,7 @@ msgstr "Total climate points earned through this action:"
 msgid "Tracke deine Aktionen automatisch!"
 msgstr "Track your actions automatically!"
 
-#: aktionen/templates/track.html:8
-msgid "Tracken - ClimateQuest"
-msgstr "Tracking - ClimateQuest"
-
-#: aktionen/templates/track.html:52
+#: aktionen/templates/track.html:8 aktionen/templates/track.html:52
 msgid "Tracken"
 msgstr "Tracking"
 

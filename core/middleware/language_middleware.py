@@ -8,6 +8,7 @@ from django.contrib.auth.models import AbstractBaseUser, AnonymousUser
 from django.core.exceptions import ObjectDoesNotExist
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.utils import translation
+from django.utils.cache import patch_vary_headers
 
 logger = logging.getLogger(__name__)
 
@@ -19,6 +20,7 @@ LANGUAGE_PREFIX_PATTERN = re.compile(r"^/(de|en)(/.*|$)")
 # are expected at the root, and a redirect turns the web-push POST into a GET that the view rejects.
 FIXED_ADDRESS_PATHS: tuple[str, ...] = (
     "/robots.txt",
+    "/llms.txt",
     "/sitemap.xml",
     "/sw.js",
     "/apple-app-site-association",
@@ -73,7 +75,10 @@ def strip_language_prefix(path_info: str, language_code: str) -> str:
 def build_redirect_with_language_prefix(request: HttpRequest, language_code: str) -> HttpResponseRedirect:
     query_string = request.META.get("QUERY_STRING", "")
     query_suffix = f"?{query_string}" if query_string else ""
-    return HttpResponseRedirect(f"/{language_code}{request.path_info}{query_suffix}")
+    response = HttpResponseRedirect(f"/{language_code}{request.path_info}{query_suffix}")
+    # The target depends on the browser language and the logged-in user: caches must not share it.
+    patch_vary_headers(response, ("Accept-Language", "Cookie"))
+    return response
 
 
 def resolve_target_language_code(request: HttpRequest) -> str:

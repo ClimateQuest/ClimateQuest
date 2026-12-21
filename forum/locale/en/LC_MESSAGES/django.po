@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 10:55+0100\n"
+"POT-Creation-Date: 2026-12-21 18:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -63,50 +63,41 @@ msgstr ""
 msgid "Speichern"
 msgstr "Save"
 
-#: forum/templates/forum_detail.html:6
-msgid ""
-"Sieh dir den Post im Forum von ClimateQuest an und lies die Antworten "
-"anderer User zu diesem Thema. Antworte selbst auf den Post, um dein Wissen "
-"zu teilen."
-msgstr ""
-"View the post in the ClimateQuest forum and read the answers from other "
-"users on this topic. Answer the post yourself to share your knowledge."
-
-#: forum/templates/forum_detail.html:9
+#: forum/templates/forum_detail.html:8
 #, python-format
 msgid "Post %(title)s"
 msgstr "Post %(title)s"
 
-#: forum/templates/forum_detail.html:30
+#: forum/templates/forum_detail.html:34
 #, python-format
 msgid "<a href=\"%(url)s\">Post</a> <i>%(title)s</i>"
 msgstr "<a href=\"%(url)s\">Post</a> <i>%(title)s</i>"
 
-#: forum/templates/forum_detail.html:42
+#: forum/templates/forum_detail.html:46
 #, python-format
 msgid "Erstellt von <a href=\"%(url)s\">%(creator)s</a>"
 msgstr "Created by <a href=\"%(url)s\">%(creator)s</a>"
 
-#: forum/templates/forum_detail.html:43
+#: forum/templates/forum_detail.html:47
 #, python-format
 msgid "Erstellt am: %(date)s"
 msgstr "Created on: %(date)s"
 
-#: forum/templates/forum_detail.html:44
+#: forum/templates/forum_detail.html:48
 #, python-format
 msgid "Kategorie: %(category)s"
 msgstr "Category: %(category)s"
 
-#: forum/templates/forum_detail.html:49
+#: forum/templates/forum_detail.html:53
 #, python-format
 msgid "Antwort von <a href=\"%(url)s\">%(creator)s</a> am %(date)s"
 msgstr "Answer by <a href=\"%(url)s\">%(creator)s</a> on %(date)s"
 
-#: forum/templates/forum_detail.html:54 forum/templates/forum_detail.html:66
+#: forum/templates/forum_detail.html:58 forum/templates/forum_detail.html:70
 msgid "Antworten"
 msgstr "Answers"
 
-#: forum/templates/forum_detail.html:63
+#: forum/templates/forum_detail.html:67
 #, python-format
 msgid ""
 "Ich bestätige, dass dies meines Wissens die Wahrheit und dass es mit den <a "

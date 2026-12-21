@@ -5,10 +5,15 @@
 {% load i18n %}
 
 {% block meta %}
-    <meta name="description" content="{% blocktrans with title=petition_title %}Sieh dir die Petition {{ title }} an{% endblocktrans %}">
+    <meta name="description" content="{{ petition.content|striptags|truncatechars:155 }}">
 {% endblock %}
 
 {% block title %}{% blocktrans with petition_title=petition.title %}Petition {{ petition_title }}{% endblocktrans %}{% endblock %}
+{% block social %}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{% blocktrans with petition_title=petition.title %}Petition {{ petition_title }}{% endblocktrans %}">
+    <meta property="og:description" content="{{ petition.content|striptags|truncatechars:155 }}">
+{% endblock %}
 
 {% block content %}
     <style nonce="{{ request.csp_style_nonce }}">

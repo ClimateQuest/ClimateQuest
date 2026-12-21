@@ -1,10 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 
-{% block meta %}
-    <meta name="robots" content="noindex, nofollow">
-{% endblock %}
-
+{% block robots %}noindex, nofollow{% endblock %}
 {% block title %}{% if family %}{% blocktrans with name=family.name %}Family {{ name }} bearbeiten{% endblocktrans %}{% else %}{% trans "Die Family konnte nicht geladen werden." %}{% endif %} {% endblock %}
 
 {% block content %}

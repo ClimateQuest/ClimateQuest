@@ -27,14 +27,3 @@ class EventsOverviewSitemap(Sitemap):
 
     def location(self, item):
         return reverse(item)
-
-
-class AddEventSitemap(Sitemap):
-    changefreq = "yearly"
-    priority = 0.5
-
-    def items(self):
-        return ["add_event"]
-
-    def location(self, item):
-        return reverse(item)

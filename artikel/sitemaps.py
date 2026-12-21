@@ -9,7 +9,8 @@ class ArtikelDetailSitemap(Sitemap):
     priority = 0.9
 
     def items(self):
-        return Artikel.objects.all()
+        # Blocked articles are hidden content and must not be offered to search engines.
+        return Artikel.objects.filter(blocked=False)
 
     def lastmod(self, obj):
         return obj.updated_at
@@ -24,17 +25,6 @@ class ArtikelOverviewSitemap(Sitemap):
 
     def items(self):
         return ["artikel_overview"]
-
-    def location(self, item):
-        return reverse(item)
-
-
-class AddArtikelSitemap(Sitemap):
-    changefreq = "yearly"
-    priority = 0.5
-
-    def items(self):
-        return ["add_artikel"]
 
     def location(self, item):
         return reverse(item)

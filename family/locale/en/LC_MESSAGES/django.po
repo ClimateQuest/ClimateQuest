@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 10:55+0100\n"
+"POT-Creation-Date: 2026-12-21 18:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,40 +17,40 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: family/templates/chat_family.html:10
+#: family/templates/chat_family.html:7
 #, python-format
 msgid "Chat: Family %(name)s"
 msgstr "Chat: Family %(name)s"
 
-#: family/templates/chat_family.html:10 family/templates/edit_family.html:8
-#: family/templates/family_detail.html:9
+#: family/templates/chat_family.html:7 family/templates/edit_family.html:5
+#: family/templates/family_detail.html:6
 msgid "Die Family konnte nicht geladen werden."
 msgstr "The family could not be loaded."
 
-#: family/templates/chat_family.html:115
+#: family/templates/chat_family.html:112
 #, python-format
 msgid "Chat: Family <a href=\"%(url)s\">%(name)s</a>"
 msgstr "Chat: Family <a href=\"%(url)s\">%(name)s</a>"
 
-#: family/templates/chat_family.html:124
+#: family/templates/chat_family.html:121
 msgid "Chat aktualisieren"
 msgstr "Update chat"
 
-#: family/templates/chat_family.html:142
+#: family/templates/chat_family.html:139
 msgid "Refresh"
 msgstr "Refresh"
 
-#: family/templates/chat_family.html:148
+#: family/templates/chat_family.html:145
 msgid ""
 "Ich werde morgen um 15:00 am See Müll sammeln gehen. Wer will mitmachen?"
 msgstr ""
 "I will go litter picking at the lake tomorrow at 15:00. Who wants to join?"
 
-#: family/templates/chat_family.html:149 family/templates/chat_family.html:155
+#: family/templates/chat_family.html:146 family/templates/chat_family.html:152
 msgid "Beispiel"
 msgstr "Example"
 
-#: family/templates/chat_family.html:154
+#: family/templates/chat_family.html:151
 msgid ""
 "Wir machen eine Challenge: Wer schafft es von heute bis nächste Woche "
 "Sonntag am meisten Klimapunkte zu sammeln?"
@@ -58,29 +58,29 @@ msgstr ""
 "We are doing a challenge: Who can collect the most climate points from today"
 " until next Sunday?"
 
-#: family/templates/chat_family.html:162
+#: family/templates/chat_family.html:159
 #, python-format
 msgid "<a href=\"%(url)s\" class=\"chat-family-meta\">%(username)s</a>"
 msgstr "<a href=\"%(url)s\" class=\"chat-family-meta\">%(username)s</a>"
 
-#: family/templates/chat_family.html:163
+#: family/templates/chat_family.html:160
 #, python-format
 msgid "%(date)s"
 msgstr "%(date)s"
 
-#: family/templates/chat_family.html:167
+#: family/templates/chat_family.html:164
 msgid "Noch keine Nachrichten."
 msgstr "No messages yet."
 
-#: family/templates/chat_family.html:172
+#: family/templates/chat_family.html:169
 msgid "Nachricht eingeben"
 msgstr "Enter message"
 
-#: family/templates/chat_family.html:174
+#: family/templates/chat_family.html:171
 msgid "Nachricht eingeben..."
 msgstr "Enter message..."
 
-#: family/templates/chat_family.html:176
+#: family/templates/chat_family.html:173
 msgid "Senden"
 msgstr "Send"
 
@@ -114,18 +114,18 @@ msgstr "Password:"
 msgid "Passwort"
 msgstr "Password"
 
-#: family/templates/create_family.html:25 family/templates/edit_family.html:22
-#: family/templates/edit_family.html:65 family/templates/edit_family.html:120
-#: family/templates/edit_family.html:140 family/templates/edit_family.html:167
+#: family/templates/create_family.html:25 family/templates/edit_family.html:19
+#: family/templates/edit_family.html:62 family/templates/edit_family.html:117
+#: family/templates/edit_family.html:137 family/templates/edit_family.html:164
 msgid "Admin Passwort:"
 msgstr "Admin password:"
 
-#: family/templates/create_family.html:26 family/templates/edit_family.html:23
-#: family/templates/edit_family.html:66 family/templates/edit_family.html:121
+#: family/templates/create_family.html:26 family/templates/edit_family.html:20
+#: family/templates/edit_family.html:63 family/templates/edit_family.html:118
 msgid "Admin Passwort"
 msgstr "Admin password"
 
-#: family/templates/create_family.html:28 family/templates/edit_family.html:84
+#: family/templates/create_family.html:28 family/templates/edit_family.html:81
 msgid ""
 "Wir empfehlen folgende Admin-Passwort-Anforderungen, um die Family vor "
 "unerlaubter Bearbeitung zu schützen:"
@@ -133,23 +133,23 @@ msgstr ""
 "We recommend the following admin password requirements to protect the family"
 " from unauthorized editing:"
 
-#: family/templates/create_family.html:30 family/templates/edit_family.html:86
+#: family/templates/create_family.html:30 family/templates/edit_family.html:83
 msgid "Mindestens acht Zeichen"
 msgstr "At least eight characters"
 
-#: family/templates/create_family.html:31 family/templates/edit_family.html:87
+#: family/templates/create_family.html:31 family/templates/edit_family.html:84
 msgid "Mindestens ein Großbuchstabe"
 msgstr "At least one uppercase letter"
 
-#: family/templates/create_family.html:32 family/templates/edit_family.html:88
+#: family/templates/create_family.html:32 family/templates/edit_family.html:85
 msgid "Mindestens ein Kleinbuchstabe"
 msgstr "At least one lowercase letter"
 
-#: family/templates/create_family.html:33 family/templates/edit_family.html:89
+#: family/templates/create_family.html:33 family/templates/edit_family.html:86
 msgid "Mindestens eine Zahl"
 msgstr "At least one number"
 
-#: family/templates/create_family.html:34 family/templates/edit_family.html:90
+#: family/templates/create_family.html:34 family/templates/edit_family.html:87
 msgid "Mindestens ein Sonderzeichen"
 msgstr "At least one special character"
 
@@ -158,126 +158,126 @@ msgstr "At least one special character"
 msgid "Oder <a href=\"%(url)s\">einer bestehenden Family beitreten</a>."
 msgstr "Or <a href=\"%(url)s\">join an existing family</a>."
 
-#: family/templates/create_family.html:41 family/templates/edit_family.html:30
+#: family/templates/create_family.html:41 family/templates/edit_family.html:27
 msgid "Überprüfe, ob Familyname bereits existiert..."
 msgstr "Check if family name already exists..."
 
-#: family/templates/create_family.html:42 family/templates/edit_family.html:31
+#: family/templates/create_family.html:42 family/templates/edit_family.html:28
 msgid "Familyname bereits vorhanden"
 msgstr "Family name already exists"
 
-#: family/templates/create_family.html:43 family/templates/edit_family.html:32
+#: family/templates/create_family.html:43 family/templates/edit_family.html:29
 msgid "Familyname noch nicht vorhanden"
 msgstr "Family name does not exist yet"
 
-#: family/templates/edit_family.html:8
+#: family/templates/edit_family.html:5
 #, python-format
 msgid "Family %(name)s bearbeiten"
 msgstr "Edit Family %(name)s"
 
-#: family/templates/edit_family.html:12
+#: family/templates/edit_family.html:9
 #, python-format
 msgid "Family <a href=\"%(url)s\">%(name)s</a> bearbeiten"
 msgstr "Edit Family <a href=\"%(url)s\">%(name)s</a>"
 
-#: family/templates/edit_family.html:19
+#: family/templates/edit_family.html:16
 msgid "Benutzernamen ändern"
 msgstr "Change family name"
 
-#: family/templates/edit_family.html:24
+#: family/templates/edit_family.html:21
 msgid "Neuer Familyname:"
 msgstr "New family name:"
 
-#: family/templates/edit_family.html:26
+#: family/templates/edit_family.html:23
 msgid "Neuer Familyname"
 msgstr "New family name"
 
-#: family/templates/edit_family.html:27 family/templates/edit_family.html:148
+#: family/templates/edit_family.html:24 family/templates/edit_family.html:145
 msgid "Speichern"
 msgstr "Save"
 
-#: family/templates/edit_family.html:62
+#: family/templates/edit_family.html:59
 msgid "Passwort ändern"
 msgstr "Change password"
 
-#: family/templates/edit_family.html:67
+#: family/templates/edit_family.html:64
 msgid "Neues Passwort:"
 msgstr "New password:"
 
-#: family/templates/edit_family.html:68
+#: family/templates/edit_family.html:65
 msgid "Neues Passwort"
 msgstr "New password"
 
-#: family/templates/edit_family.html:69 family/templates/edit_family.html:93
-#: family/templates/edit_family.html:124
+#: family/templates/edit_family.html:66 family/templates/edit_family.html:90
+#: family/templates/edit_family.html:121
 msgid "Ändern"
 msgstr "Change"
 
-#: family/templates/edit_family.html:74
+#: family/templates/edit_family.html:71
 msgid "Admin Passwort ändern"
 msgstr "Change admin password"
 
-#: family/templates/edit_family.html:77
+#: family/templates/edit_family.html:74
 msgid "Aktuelles Admin Passwort:"
 msgstr "Current admin password:"
 
-#: family/templates/edit_family.html:79
+#: family/templates/edit_family.html:76
 msgid "aktuelles Admin Passwort"
 msgstr "current admin password"
 
-#: family/templates/edit_family.html:80
+#: family/templates/edit_family.html:77
 msgid "Neues Admin Passwort:"
 msgstr "New admin password:"
 
-#: family/templates/edit_family.html:81
+#: family/templates/edit_family.html:78
 msgid "neues Admin Passwort"
 msgstr "new admin password"
 
-#: family/templates/edit_family.html:117
+#: family/templates/edit_family.html:114
 msgid "Mitglieder entfernen"
 msgstr "Remove members"
 
-#: family/templates/edit_family.html:122
+#: family/templates/edit_family.html:119
 msgid "Username:"
 msgstr "Username:"
 
-#: family/templates/edit_family.html:123
+#: family/templates/edit_family.html:120
 msgid "Username"
 msgstr "Username"
 
-#: family/templates/edit_family.html:129
+#: family/templates/edit_family.html:126
 msgid "Family verlassen"
 msgstr "Leave family"
 
-#: family/templates/edit_family.html:130
+#: family/templates/edit_family.html:127
 msgid "Willst du diese Family wirklich verlassen?"
 msgstr "Do you really want to leave this family?"
 
-#: family/templates/edit_family.html:132
+#: family/templates/edit_family.html:129
 msgid "Diese Family verlassen"
 msgstr "Leave this family"
 
-#: family/templates/edit_family.html:137
+#: family/templates/edit_family.html:134
 msgid "Chat-Einstellungen"
 msgstr "Chat settings"
 
-#: family/templates/edit_family.html:141 family/templates/edit_family.html:168
+#: family/templates/edit_family.html:138 family/templates/edit_family.html:165
 msgid "Admin-Passwort"
 msgstr "Admin password"
 
-#: family/templates/edit_family.html:146
+#: family/templates/edit_family.html:143
 msgid "Chat-Funktion aktivieren / deaktivieren"
 msgstr "Enable / disable chat function"
 
-#: family/templates/edit_family.html:164
+#: family/templates/edit_family.html:161
 msgid "Family löschen"
 msgstr "Delete family"
 
-#: family/templates/edit_family.html:165
+#: family/templates/edit_family.html:162
 msgid "Willst du diese Family wirklich löschen?"
 msgstr "Do you really want to delete this family?"
 
-#: family/templates/edit_family.html:169
+#: family/templates/edit_family.html:166
 msgid "Diese Family löschen"
 msgstr "Delete this family"
 
@@ -317,17 +317,17 @@ msgstr "View details"
 msgid "Du bist keiner Family beigetreten."
 msgstr "You have not joined any family."
 
-#: family/templates/family_detail.html:8
+#: family/templates/family_detail.html:5
 #, python-format
 msgid "Family %(name)s"
 msgstr "Family %(name)s"
 
-#: family/templates/family_detail.html:12
+#: family/templates/family_detail.html:9
 #, python-format
 msgid "Family <i>%(name)s</i>"
 msgstr "Family <i>%(name)s</i>"
 
-#: family/templates/family_detail.html:22
+#: family/templates/family_detail.html:19
 #, python-format
 msgid ""
 "\n"
@@ -336,7 +336,7 @@ msgstr ""
 "\n"
 "            <a href=\"%(url)s\">Edit</a>"
 
-#: family/templates/family_detail.html:25
+#: family/templates/family_detail.html:22
 #, python-format
 msgid ""
 "\n"
@@ -345,11 +345,11 @@ msgstr ""
 "\n"
 "                <a href=\"%(url)s\">Chat</a>"
 
-#: family/templates/family_detail.html:28
+#: family/templates/family_detail.html:25
 msgid "Die Chat-Funktion ist für diese Family deaktiviert."
 msgstr "The chat function is disabled for this family."
 
-#: family/templates/family_detail.html:32
+#: family/templates/family_detail.html:29
 msgid ""
 "Weder die Chat-Funktion noch die Bearbeiten-Funktion sind für die Family "
 "worldwide ranking freigeschaltet"
@@ -357,79 +357,79 @@ msgstr ""
 "Neither the chat function nor the edit function are available for the family"
 " worldwide ranking"
 
-#: family/templates/family_detail.html:38
+#: family/templates/family_detail.html:35
 msgid "Zeitraum"
 msgstr "Time period"
 
-#: family/templates/family_detail.html:40
+#: family/templates/family_detail.html:37
 msgid "Gesamt"
 msgstr "Total"
 
-#: family/templates/family_detail.html:41
+#: family/templates/family_detail.html:38
 msgid "Heute"
 msgstr "Today"
 
-#: family/templates/family_detail.html:42
+#: family/templates/family_detail.html:39
 msgid "7 Tage"
 msgstr "7 days"
 
-#: family/templates/family_detail.html:43
+#: family/templates/family_detail.html:40
 msgid "30 Tage"
 msgstr "30 days"
 
-#: family/templates/family_detail.html:44
+#: family/templates/family_detail.html:41
 msgid "365 Tage"
 msgstr "365 days"
 
-#: family/templates/family_detail.html:45
+#: family/templates/family_detail.html:42
 msgid "Benutzerdefiniert"
 msgstr "Custom"
 
-#: family/templates/family_detail.html:49
+#: family/templates/family_detail.html:46
 msgid "Startdatum:"
 msgstr "Start date:"
 
-#: family/templates/family_detail.html:50
+#: family/templates/family_detail.html:47
 msgid "Startdatum"
 msgstr "Start date"
 
-#: family/templates/family_detail.html:51
+#: family/templates/family_detail.html:48
 msgid "Enddatum:"
 msgstr "End date:"
 
-#: family/templates/family_detail.html:52
+#: family/templates/family_detail.html:49
 msgid "Enddatum"
 msgstr "End date"
 
-#: family/templates/family_detail.html:55
+#: family/templates/family_detail.html:52
 msgid "Anwenden"
 msgstr "Apply"
 
-#: family/templates/family_detail.html:81
+#: family/templates/family_detail.html:78
 #, python-format
 msgid ""
 "Durchschnittliche Klimapunkte:\n"
 "            %(avg)s"
 msgstr "Average climate points: %(avg)s"
 
-#: family/templates/family_detail.html:83
+#: family/templates/family_detail.html:80
 #, python-format
 msgid ""
 "Gesamte Klimapunkte:\n"
 "            %(total)s"
 msgstr "Total climate points: %(total)s"
 
-#: family/templates/family_detail.html:87
+#: family/templates/family_detail.html:84
 #, python-format
 msgid "Mitglieder: %(count)s"
 msgstr "Members: %(count)s"
 
-#: family/templates/family_detail.html:88
+#: family/templates/family_detail.html:85
 #, python-format
 msgid "Zeitraum: %(period)s"
 msgstr "Time period: %(period)s"
 
-#: family/templates/family_detail.html:101
+#: family/templates/family_detail.html:98
 #, python-format
 msgid ""
 "\n"
@@ -438,12 +438,12 @@ msgstr ""
 "\n"
 "                            <a href=\"%(url)s\">%(username)s</a>"
 
-#: family/templates/family_detail.html:104
+#: family/templates/family_detail.html:101
 #, python-format
 msgid "(%(points)s Klimapunkte)"
 msgstr "(%(points)s Klimapunkte)"
 
-#: family/templates/family_detail.html:121
+#: family/templates/family_detail.html:118
 msgid "Zu mir"
 msgstr "To me"
 

@@ -2,11 +2,15 @@
 {% load i18n %}
 
 {% block meta %}
-    <meta name="description"
-          content="{% trans "Sieh dir den Post im Forum von ClimateQuest an und lies die Antworten anderer User zu diesem Thema. Antworte selbst auf den Post, um dein Wissen zu teilen." %}">
+    <meta name="description" content="{{ post.content|striptags|truncatechars:155 }}">
 {% endblock %}
 
 {% block title %}{% blocktrans with title=post.title %}Post {{ title }}{% endblocktrans %}{% endblock %}
+{% block social %}
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{ post.title }}">
+    <meta property="og:description" content="{{ post.content|striptags|truncatechars:155 }}">
+{% endblock %}
 
 {% block content %}
     <style nonce="{{ request.csp_style_nonce }}">

@@ -44,3 +44,14 @@ class FeedbackSitemap(Sitemap):
 
     def location(self, item):
         return reverse(item)
+
+
+class CompaniesAndSchoolsSitemap(Sitemap):
+    changefreq = "monthly"
+    priority = 0.8
+
+    def items(self):
+        return ["companies_and_schools"]
+
+    def location(self, item):
+        return reverse(item)

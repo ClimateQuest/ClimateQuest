@@ -17,6 +17,9 @@ from ClimateQuest.urls import raw_sitemap_classes, sitemaps
 from events.models import Event
 from forum.models import Category as ForumCategory
 from forum.models import ForumPost
+from newsletter.models import Newsletter
+from petitions.models import Category as PetitionCategory
+from petitions.models import Petition
 from tests.conftest import LangClient
 
 
@@ -111,30 +114,20 @@ def test_allauth_account_pages_are_replaced_by_our_own(client: LangClient, db, u
 # Sitemaps of single pages: sitemap name -> URL name of the page it has to list.
 STATIC_SITEMAP_PAGES = {
     "home": "home",
+    "companies_and_schools": "companies_and_schools",
+    "facts": "facts",
     "nutzungsbedingungen": "nutzungsbedingungen",
     "support": "support",
     "feedback": "feedback",
-    "family_overview": "families_view",
-    "add_family": "create_family",
-    "join_family": "join_family",
-    "community_overview": "communities_view",
-    "add_community": "create_community",
-    "join_community": "join_community",
-    "login": "login_view",
     "register": "register_view",
-    "personal_settings": "settings_view",
-    "reset_password": "reset_password",
-    "add_aktionen": "add",
     "artikel_overview": "artikel_overview",
-    "add_artikel": "add_artikel",
     "events_overview": "events_overview",
-    "add_event": "add_event",
     "forum_overview": "forum_overview",
-    "add_forum_post": "add_forum_post",
     "mobile_apps": "mobile_apps",
     "aknachhaltigkeit": "aknachhaltigkeit",
     "hall_of_fame_detail": "hall_of_fame_detail",
     "newsletter": "newsletter_overview",
+    "petitions_overview": "petitions_overview",
 }
 
 
@@ -167,12 +160,30 @@ def make_post(user: User) -> ForumPost:
     )
 
 
+def make_newsletter(user: User) -> Newsletter:
+    return Newsletter.objects.create(title_de="t", title_en="t", content_de="c", content_en="c")
+
+
+def make_petition(user: User) -> Petition:
+    return Petition.objects.create(
+        title_de="t",
+        title_en="t",
+        content_de="c",
+        content_en="c",
+        goal=10,
+        creator=user,
+        category=PetitionCategory.objects.create(title="c"),
+    )
+
+
 @pytest.mark.parametrize(
     "sitemap_name, factory, url_name, lastmod_field",
     [
         ("artikel_detail", make_artikel, "artikel_detail", "updated_at"),
         ("event_detail", make_event, "event_detail", "last_modified"),
         ("forum_post_detail", make_post, "post_detail", "date_time"),
+        ("newsletter_detail", make_newsletter, "newsletter_detail", "created_at"),
+        ("petition_detail", make_petition, "petition_detail", "created_at"),
     ],
 )
 def test_detail_sitemaps_list_every_object_with_its_modification_date(
@@ -185,21 +196,23 @@ def test_detail_sitemaps_list_every_object_with_its_modification_date(
     assert sitemap.lastmod(obj) == getattr(obj, lastmod_field)
 
 
+def test_blocked_articles_are_not_in_the_sitemap(user: User) -> None:
+    visible = make_artikel(user)
+    Artikel.objects.filter(id=make_artikel(user).id).update(blocked=True)
+    assert list(sitemaps["artikel_detail"].items()) == [visible]
+
+
 @pytest.mark.parametrize(
-    "sitemap_name, url_name",
-    [("klimapunkte_view", "klimapunkte_view"), ("level_view", "level_view"), ("history", "history")],
+    "url_name",
+    ["login_view", "settings_view", "reset_password", "add", "add_artikel", "add_event", "create_family", "dashboard"],
 )
-def test_user_sitemaps_list_active_users_only(make_user, sitemap_name: str, url_name: str) -> None:
-    active = make_user("active")
-    make_user("inactive", is_active=False)
-    sitemap = sitemaps[sitemap_name]
-    assert list(sitemap.items()) == [active]
-    assert sitemap.location(active) == f"/de{reverse(url_name, args=[active.id])}"
-    assert sitemap.lastmod(active) == active.last_login
+def test_private_and_form_pages_are_not_in_the_sitemap(db, url_name: str) -> None:
+    listed = {sitemap.location(item) for sitemap in sitemaps.values() for item in sitemap.items()}
+    assert f"/de{reverse(url_name)}" not in listed
 
 
 def test_every_sitemap_is_covered_by_these_tests() -> None:
-    dynamic = {"artikel_detail", "event_detail", "forum_post_detail", "klimapunkte_view", "level_view", "history"}
+    dynamic = {"artikel_detail", "event_detail", "forum_post_detail", "newsletter_detail", "petition_detail"}
     assert set(raw_sitemap_classes) == set(STATIC_SITEMAP_PAGES) | dynamic
 
 

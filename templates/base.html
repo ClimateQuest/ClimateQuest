@@ -5,45 +5,55 @@
 <html lang="{{ request.LANGUAGE_CODE }}">
 
 <head>
-    {% block meta %}{% endblock %}
-
     <meta charset="UTF-8">
+    <title>{% block title %}{% trans "Die Klimaschutz-App" %}{% endblock %} - ClimateQuest</title>
+
+    {% block meta %}
+        <meta name="description"
+              content="{% trans 'Willkommen bei ClimateQuest. Motiviere dich selbst für mehr Klimaschutz, indem du Klimapunkte sammelst und dich mit anderen Usern vergleichst. Teile dein Wissen in Artikeln oder im Forum und leiste deinen Beitrag zum Klimaschutz.' %}">
+    {% endblock %}
+    <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
+
+    <link rel="canonical" href="{{ canonical_url }}">
+    {% for code, url in alternate_urls.items %}
+        <link rel="alternate" hreflang="{{ code }}" href="{{ url }}">
+    {% endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ x_default_url }}">
 
     <meta name="apple-itunes-app" content="app-id=6759392266">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="ClimateQuest">
     <meta name="theme-color" content="#0433ff">
 
-    <meta property="og:title" content="ClimateQuest">
-    <meta property="og:description"
-          content="{% trans 'Willkommen bei ClimateQuest. Motiviere dich selbst für mehr Klimaschutz, indem du Klimapunkte sammelst und dich mit anderen Usern vergleichst. Teile dein Wissen in Artikeln oder im Forum und leiste deinen Beitrag zum Klimaschutz.' %}">
+    <meta property="og:site_name" content="ClimateQuest">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:locale" content="{% if request.LANGUAGE_CODE == 'en' %}en_GB{% else %}de_DE{% endif %}">
     <meta property="og:image" content="https://climate-quest.de/static/icons/SocialMediaPreview.png">
-    <meta property="og:url" content="{{ request.build_absolute_uri }}">
-    <meta property="og:type" content="website">
-
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ClimateQuest">
-    <meta name="twitter:description"
-          content="{% trans 'Willkommen bei ClimateQuest. Motiviere dich selbst für mehr Klimaschutz, indem du Klimapunkte sammelst und dich mit anderen Usern vergleichst. Teile dein Wissen in Artikeln oder im Forum und leiste deinen Beitrag zum Klimaschutz.' %}">
     <meta name="twitter:image" content="https://climate-quest.de/static/icons/SocialMediaPreview.png">
+    {% block social %}
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="{% trans 'ClimateQuest – Klimaschutz-App: Klimapunkte sammeln und CO₂ sparen' %}">
+        <meta property="og:description"
+              content="{% trans 'Willkommen bei ClimateQuest. Motiviere dich selbst für mehr Klimaschutz, indem du Klimapunkte sammelst und dich mit anderen Usern vergleichst. Teile dein Wissen in Artikeln oder im Forum und leiste deinen Beitrag zum Klimaschutz.' %}">
+    {% endblock %}
 
-    <meta name="description"
-          content="{% trans 'Willkommen bei ClimateQuest. Motiviere dich selbst für mehr Klimaschutz, indem du Klimapunkte sammelst und dich mit anderen Usern vergleichst. Teile dein Wissen in Artikeln oder im Forum und leiste deinen Beitrag zum Klimaschutz.' %}">
-    <meta name="robots" content="index, follow">
+    {% block structured_data %}{% endblock %}
 
     <meta name="vapid-key" content="{{ vapid_public_key }}">
     <meta name="cq-user-id" content="{{ request.user.pk|default:'' }}">
-    <meta name="cps-style-nonce" content="{{ request.cps_style_nonce }}">
 
-    <title>{% block title %}MyPage{% endblock %} - ClimateQuest</title>
     <link rel="stylesheet" href="{% static 'css/normalize.css' %}">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="icon" href="{% static 'icons/favicon.ico' %}" type="image/x-icon">
     <script src="{% static 'js/cookie-consent.js' %}" defer></script>
-    <script src="{% static 'js/christmas.js' %}" defer></script>
+    {% now "n" as current_month %}
+    {% if current_month == "12" %}
+        <script src="{% static 'js/christmas.js' %}" defer></script>
+    {% endif %}
 
     {% if request.user.usererweitert.show_tour_banner %}
         <link rel="stylesheet" href="{% static 'libraries/tourguidejs/tour.min.css' %}">
@@ -53,30 +63,24 @@
 
     <link rel="manifest" href="{% static 'pwa/manifest.json' %}">
 
-    <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          "name": "ClimateQuest",
-          "applicationCategory": "LifestyleApplication",
-          "operatingSystem": "iOS, macOS, Web",
-          "url": "https://climate-quest.de",
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "5.0",
-            "ratingCount": "4"
-          },
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "EUR"
-          },
-          "applicationSubCategory": "EnvironmentApplication",
-          "browserRequirements": "Requires JavaScript"
-        }
-    </script>
-
     <style nonce="{{ request.csp_style_nonce }}">
+        .store-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .store-badges[hidden] {
+            display: none;
+        }
+
+        .store-badges img {
+            height: 40px;
+            width: auto;
+        }
+
         #up-btn {
             position: fixed;
             top: max(2rem, calc(2rem + var(--safe-area-inset-top)));
@@ -385,6 +389,15 @@
 
     getIfStandalone();
 
+    // Store badges only in a normal browser: not in the Android app (standalone) or the iOS app (message handlers).
+    document.addEventListener('DOMContentLoaded', () => {
+        const handlers = window.webkit && window.webkit.messageHandlers;
+        const inIosApp = Boolean(handlers && (handlers['logged-in'] || handlers['request-review']));
+        if (!isStandalone && !inIosApp) {
+            document.querySelectorAll('.store-badges').forEach((badges) => badges.hidden = false);
+        }
+    });
+
     window.addEventListener('visibilitychange', getIfStandalone);
 
     window.matchMedia('(display-mode: standalone)').addEventListener('change', getIfStandalone);
@@ -629,6 +642,9 @@
 </main>
 
 <footer>
+    {% include "seo/store_badges.html" %}
+    <p><a href="{% url 'mobile_apps' %}">{% trans "Mobile Apps" %}</a></p>
+    <p><a href="{% url 'companies_and_schools' %}">{% trans "Für Schulen und Unternehmen" %}</a></p>
     <p><a href="{% url 'nutzungsbedingungen' %}">{% trans "Nutzungsbedingungen" %}</a></p>
     <p><a href="{% url 'impressum' %}">{% trans "Impressum" %}</a></p>
     <p><a href="{% url 'datenschutz' %}">{% trans "Datenschutz" %}</a></p>
@@ -890,7 +906,7 @@
             <button class="closeShareOverlay"><span class="emoji">&#x2717;</span></button>
 
             <div class="share-container">
-                <h1>{% trans "Seite teilen" %}</h1>
+                <h2>{% trans "Seite teilen" %}</h2>
 
                 {% if messages %}
                     <div class="message-box">

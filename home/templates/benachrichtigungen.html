@@ -1,12 +1,8 @@
 {% extends 'base.html' %}
 {% load static %}
 {% load i18n %}
-{% block meta %}
-    <meta name="robots" content="noindex, nofollow">
-{% endblock %}
-{% block title %}
-    {% trans "Benachrichtigungen" %}
-{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+{% block title %}{% trans "Benachrichtigungen" %}{% endblock %}
 {% block content %}
     <style nonce="{{ request.csp_style_nonce }}">
         .benachrichtigungen-list {

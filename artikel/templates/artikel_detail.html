@@ -2,12 +2,31 @@
 {% load i18n %}
 {% block meta %}
     <meta name="description"
-          content="{% if request.LANGUAGE_CODE == "de" %}Lies den Artikel '{{ artikel.name_de }}' bei ClimateQuest. Hinterlasse Kommentare oder Antworten, um konstruktive Kritik, Fragen oder Anmerkungen hinzuzufügen.{% else %}Read the article '{{ artikel.name_en }} bei ClimateQuest. Leave comments to add constructive criticism and questions.'{% endif %}">
+          content="{% if request.LANGUAGE_CODE == "de" %}{{ artikel.content_de|striptags|truncatechars:155 }}{% else %}{{ artikel.content_en|striptags|truncatechars:155 }}{% endif %}">
 {% endblock %}
 
-{% block title %}
-    {% trans 'Artikel' %} {% if request.LANGUAGE_CODE == "de" %}{{ artikel.name_de }}{% else %}
-        {{ artikel.name_en }}{% endif %}
+{% block title %}{% if request.LANGUAGE_CODE == "de" %}{{ artikel.name_de }}{% else %}{{ artikel.name_en }}{% endif %}{% endblock %}
+{% block social %}
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{% if request.LANGUAGE_CODE == "de" %}{{ artikel.name_de }}{% else %}{{ artikel.name_en }}{% endif %}">
+    <meta property="og:description"
+          content="{% if request.LANGUAGE_CODE == "de" %}{{ artikel.content_de|striptags|truncatechars:155 }}{% else %}{{ artikel.content_en|striptags|truncatechars:155 }}{% endif %}">
+{% endblock %}
+{% block structured_data %}
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "{% if request.LANGUAGE_CODE == "de" %}{{ artikel.name_de|escapejs }}{% else %}{{ artikel.name_en|escapejs }}{% endif %}",
+          "inLanguage": "{{ request.LANGUAGE_CODE }}",
+          "datePublished": "{{ artikel.created_at|date:'Y-m-d' }}",
+          "dateModified": "{{ artikel.updated_at|date:'Y-m-d' }}",
+          "author": {"@type": "Person", "name": "{{ artikel.creator.username|escapejs }}"},
+          "publisher": {"@type": "Organization", "name": "ClimateQuest", "url": "https://climate-quest.de/"},
+          "mainEntityOfPage": "{{ canonical_url }}",
+          "image": "https://climate-quest.de/static/icons/SocialMediaPreview.png"
+        }
+    </script>
 {% endblock %}
 
 {% block content %}

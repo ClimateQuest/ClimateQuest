@@ -1,0 +1,42 @@
+{% load i18n static %}
+{# No aggregateRating: Google only accepts ratings that are real and shown on the page. #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://climate-quest.de/#organization",
+      "name": "ClimateQuest",
+      "url": "https://climate-quest.de/",
+      "logo": "https://climate-quest.de{% static 'icons/AppImages/ios/512.png' %}",
+      "sameAs": ["{{ app_store_url }}", "{{ play_store_url }}"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://climate-quest.de/#website",
+      "name": "ClimateQuest",
+      "url": "https://climate-quest.de/",
+      "inLanguage": ["de", "en"],
+      "publisher": {"@id": "https://climate-quest.de/#organization"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ClimateQuest",
+      "description": "{% filter escapejs %}{% trans 'Willkommen bei ClimateQuest. Motiviere dich selbst für mehr Klimaschutz, indem du Klimapunkte sammelst und dich mit anderen Usern vergleichst. Teile dein Wissen in Artikeln oder im Forum und leiste deinen Beitrag zum Klimaschutz.' %}{% endfilter %}",
+      "url": "https://climate-quest.de/",
+      "applicationCategory": "LifestyleApplication",
+      "applicationSubCategory": "EnvironmentApplication",
+      "operatingSystem": "Android, iOS, Web",
+      "inLanguage": ["de", "en"],
+      "installUrl": ["{{ app_store_url }}", "{{ play_store_url }}"],
+      "sameAs": ["{{ app_store_url }}", "{{ play_store_url }}"],
+      "screenshot": "https://climate-quest.de/static/icons/SocialMediaPreview.png",
+      "image": "https://climate-quest.de{% static 'icons/AppImages/ios/512.png' %}",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+      "publisher": {"@id": "https://climate-quest.de/#organization"},
+      "browserRequirements": "Requires JavaScript"
+    }
+  ]
+}
+</script>

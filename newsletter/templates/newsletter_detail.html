@@ -3,10 +3,15 @@
 {% load i18n %}
 
 {% block meta %}
-    <meta name="description" content="{% if request.LANGUAGE_CODE == "de" %}Newsletter von ClimateQuest: {{ newsletter.title_de }}{% else %}ClimateQuest newsletter: {{ newsletter.title_en }}{% endif %}">
+    <meta name="description" content="{% if request.LANGUAGE_CODE == "de" %}{{ newsletter.content_de|striptags|truncatechars:155 }}{% else %}{{ newsletter.content_en|striptags|truncatechars:155 }}{% endif %}">
 {% endblock %}
 
 {% block title %}Newsletter: {% if request.LANGUAGE_CODE == "de" %}{{ newsletter.title_de }}{% else %}{{ newsletter.title_en }}{% endif %}{% endblock %}
+{% block social %}
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Newsletter: {% if request.LANGUAGE_CODE == "de" %}{{ newsletter.title_de }}{% else %}{{ newsletter.title_en }}{% endif %}">
+    <meta property="og:description" content="{% if request.LANGUAGE_CODE == "de" %}{{ newsletter.content_de|striptags|truncatechars:155 }}{% else %}{{ newsletter.content_en|striptags|truncatechars:155 }}{% endif %}">
+{% endblock %}
 
 {% block content %}
     <h1>{% if request.LANGUAGE_CODE == "de" %}<a href="{% url 'newsletter_overview' %}">Newsletter</a>

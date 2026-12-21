@@ -1,12 +1,9 @@
 {% extends "base.html" %}
 
-{% block meta %}
-    <meta name="robots" content="noindex, nofollow">
-{% endblock %}
-
 {% load static %}
 {% load i18n %}
 
+{% block robots %}noindex, nofollow{% endblock %}
 {% block title %}{% if family %}{% blocktrans with name=family.name %}Chat: Family {{ name }}{% endblocktrans %}{% else %}{% trans "Die Family konnte nicht geladen werden." %}{% endif %} {% endblock %}
 
 {% block content %}

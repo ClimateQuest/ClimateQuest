@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 10:55+0100\n"
+"POT-Creation-Date: 2026-12-21 18:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,50 +17,50 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: community/templates/chat_community.html:9
+#: community/templates/chat_community.html:6
 #, python-format
 msgid "Chat: Community %(name)s"
 msgstr "Chat: Community %(name)s"
 
-#: community/templates/chat_community.html:9
-#: community/templates/community_detail.html:9
-#: community/templates/edit_community.html:9
+#: community/templates/chat_community.html:6
+#: community/templates/community_detail.html:6
+#: community/templates/edit_community.html:6
 msgid "Die Community konnte nicht geladen werden."
 msgstr "The community could not be loaded."
 
-#: community/templates/chat_community.html:107
+#: community/templates/chat_community.html:104
 #, python-format
 msgid "Chat: Community <a href=\"%(url)s\">%(name)s</a>"
 msgstr "Chat: Community <a href=\"%(url)s\">%(name)s</a>"
 
-#: community/templates/chat_community.html:109
-#: community/templates/community_detail.html:17
-#: community/templates/edit_community.html:16
+#: community/templates/chat_community.html:106
+#: community/templates/community_detail.html:14
+#: community/templates/edit_community.html:13
 #, python-format
 msgid "Eingeloggt mit Family <a href=\"%(url)s\">%(name)s</a>"
 msgstr "Logged in with Family <a href=\"%(url)s\">%(name)s</a>"
 
-#: community/templates/chat_community.html:118
+#: community/templates/chat_community.html:115
 msgid "Chat aktualisieren"
 msgstr "Update chat"
 
-#: community/templates/chat_community.html:136
+#: community/templates/chat_community.html:133
 msgid "Refresh"
 msgstr "Refresh"
 
-#: community/templates/chat_community.html:142
+#: community/templates/chat_community.html:139
 msgid ""
 "Ich werde morgen um 15:00 am See Müll sammeln gehen. Wer will mitmachen?"
 msgstr ""
 "I will go garbage collecting at the lake tomorrow at 15:00. Who wants to "
 "join?"
 
-#: community/templates/chat_community.html:143
-#: community/templates/chat_community.html:149
+#: community/templates/chat_community.html:140
+#: community/templates/chat_community.html:146
 msgid "Beispiel"
 msgstr "Example"
 
-#: community/templates/chat_community.html:148
+#: community/templates/chat_community.html:145
 msgid ""
 "Wir machen eine Challenge: Wer schafft es von heute bis nächste Woche "
 "Sonntag am meisten Klimapunkte zu sammeln?"
@@ -68,7 +68,7 @@ msgstr ""
 "We are doing a challenge: Who can collect the most climate points from today"
 " until next Sunday?"
 
-#: community/templates/chat_community.html:157
+#: community/templates/chat_community.html:154
 #, python-format
 msgid ""
 "<a href=\"%(url)s\" class=\"chat-community-meta\">%(username)s</a> aus "
@@ -77,24 +77,24 @@ msgstr ""
 "<a href=\"%(url)s\" class=\"chat-community-meta\">%(username)s</a> from "
 "Family %(family_name)s"
 
-#: community/templates/chat_community.html:158
+#: community/templates/chat_community.html:155
 #, python-format
 msgid "%(date)s"
 msgstr "%(date)s"
 
-#: community/templates/chat_community.html:162
+#: community/templates/chat_community.html:159
 msgid "Noch keine Nachrichten."
 msgstr "No messages yet."
 
-#: community/templates/chat_community.html:166
+#: community/templates/chat_community.html:163
 msgid "Nachricht"
 msgstr "Message"
 
-#: community/templates/chat_community.html:167
+#: community/templates/chat_community.html:164
 msgid "Nachricht eingeben..."
 msgstr "Enter message..."
 
-#: community/templates/chat_community.html:168
+#: community/templates/chat_community.html:165
 msgid "Senden"
 msgstr "Send"
 
@@ -143,87 +143,87 @@ msgstr "View details"
 msgid "Du bist keiner Community beigetreten."
 msgstr "You have not joined any community."
 
-#: community/templates/community_detail.html:9
+#: community/templates/community_detail.html:6
 #, python-format
 msgid "Community %(name)s"
 msgstr "Community %(name)s"
 
-#: community/templates/community_detail.html:15
+#: community/templates/community_detail.html:12
 #, python-format
 msgid "Community <i>%(name)s</i>"
 msgstr "Community <i>%(name)s</i>"
 
-#: community/templates/community_detail.html:25
+#: community/templates/community_detail.html:22
 msgid "Bearbeiten"
 msgstr "Edit"
 
-#: community/templates/community_detail.html:27
+#: community/templates/community_detail.html:24
 msgid "Chatten"
 msgstr "Chat"
 
-#: community/templates/community_detail.html:29
+#: community/templates/community_detail.html:26
 msgid "Die Chat-Funktion ist für diese Community deaktiviert."
 msgstr "The chat function is disabled for this community."
 
-#: community/templates/community_detail.html:34
+#: community/templates/community_detail.html:31
 msgid "Zeitraum auswählen"
 msgstr "Select time period"
 
-#: community/templates/community_detail.html:36
+#: community/templates/community_detail.html:33
 msgid "Gesamt"
 msgstr "Total"
 
-#: community/templates/community_detail.html:37
+#: community/templates/community_detail.html:34
 msgid "Heute"
 msgstr "Today"
 
-#: community/templates/community_detail.html:38
+#: community/templates/community_detail.html:35
 msgid "7 Tage"
 msgstr "7 days"
 
-#: community/templates/community_detail.html:39
+#: community/templates/community_detail.html:36
 msgid "30 Tage"
 msgstr "30 days"
 
-#: community/templates/community_detail.html:40
+#: community/templates/community_detail.html:37
 msgid "365 Tage"
 msgstr "365 days"
 
-#: community/templates/community_detail.html:41
+#: community/templates/community_detail.html:38
 msgid "Benutzerdefiniert"
 msgstr "Custom"
 
-#: community/templates/community_detail.html:45
+#: community/templates/community_detail.html:42
 msgid "Startdatum:"
 msgstr "Start date:"
 
-#: community/templates/community_detail.html:46
+#: community/templates/community_detail.html:43
 msgid "Startdatum"
 msgstr "Start date"
 
-#: community/templates/community_detail.html:47
+#: community/templates/community_detail.html:44
 msgid "Enddatum:"
 msgstr "End date:"
 
-#: community/templates/community_detail.html:48
+#: community/templates/community_detail.html:45
 msgid "Enddatum"
 msgstr "End date"
 
-#: community/templates/community_detail.html:51
+#: community/templates/community_detail.html:48
 msgid "Anwenden"
 msgstr "Apply"
 
-#: community/templates/community_detail.html:55
+#: community/templates/community_detail.html:52
 #, python-format
 msgid "Zeitraum: %(z)s"
 msgstr "Time period: %(z)s"
 
-#: community/templates/community_detail.html:91
+#: community/templates/community_detail.html:88
 #, python-format
 msgid "(durchschnittlich %(avg)s Klimapunkte)"
 msgstr "(average %(avg)s climate points)"
 
-#: community/templates/community_detail.html:108
+#: community/templates/community_detail.html:105
 msgid "Zu mir"
 msgstr "To me"
 
@@ -262,28 +262,28 @@ msgid "Passwort"
 msgstr "Password"
 
 #: community/templates/create_community.html:24
-#: community/templates/edit_community.html:27
-#: community/templates/edit_community.html:66
-#: community/templates/edit_community.html:121
-#: community/templates/edit_community.html:144
+#: community/templates/edit_community.html:24
+#: community/templates/edit_community.html:63
+#: community/templates/edit_community.html:118
+#: community/templates/edit_community.html:141
 msgid "Admin Passwort:"
 msgstr "Admin Password:"
 
 #: community/templates/create_community.html:25
-#: community/templates/edit_community.html:28
-#: community/templates/edit_community.html:67
-#: community/templates/edit_community.html:122
+#: community/templates/edit_community.html:25
+#: community/templates/edit_community.html:64
+#: community/templates/edit_community.html:119
 msgid "Admin Passwort"
 msgstr "Admin Password"
 
 #: community/templates/create_community.html:27
-#: community/templates/edit_community.html:123
+#: community/templates/edit_community.html:120
 #: community/templates/join_community.html:23
 msgid "Familyname:"
 msgstr "Family name:"
 
 #: community/templates/create_community.html:28
-#: community/templates/edit_community.html:124
+#: community/templates/edit_community.html:121
 #: community/templates/join_community.html:24
 msgid "Familyname"
 msgstr "Family name"
@@ -299,7 +299,7 @@ msgid "Family Admin Passwort"
 msgstr "Family Admin Password"
 
 #: community/templates/create_community.html:34
-#: community/templates/edit_community.html:85
+#: community/templates/edit_community.html:82
 msgid ""
 "Wir empfehlen folgende Admin-Passwort-Anforderungen, um die Community vor "
 "unerlaubter Bearbeitung zu schützen:"
@@ -308,27 +308,27 @@ msgstr ""
 "community from unauthorized editing:"
 
 #: community/templates/create_community.html:36
-#: community/templates/edit_community.html:87
+#: community/templates/edit_community.html:84
 msgid "Mindestens acht Zeichen"
 msgstr "At least eight characters"
 
 #: community/templates/create_community.html:37
-#: community/templates/edit_community.html:88
+#: community/templates/edit_community.html:85
 msgid "Mindestens ein Großbuchstabe"
 msgstr "At least one uppercase letter"
 
 #: community/templates/create_community.html:38
-#: community/templates/edit_community.html:89
+#: community/templates/edit_community.html:86
 msgid "Mindestens ein Kleinbuchstabe"
 msgstr "At least one lowercase letter"
 
 #: community/templates/create_community.html:39
-#: community/templates/edit_community.html:90
+#: community/templates/edit_community.html:87
 msgid "Mindestens eine Zahl"
 msgstr "At least one number"
 
 #: community/templates/create_community.html:40
-#: community/templates/edit_community.html:91
+#: community/templates/edit_community.html:88
 msgid "Mindestens ein Sonderzeichen"
 msgstr "At least one special character"
 
@@ -340,132 +340,132 @@ msgid ""
 msgstr "Or <a href=\"%(join_community_link)s\">join an existing community</a>."
 
 #: community/templates/create_community.html:78
-#: community/templates/edit_community.html:42
+#: community/templates/edit_community.html:39
 msgid "Überprüfe, ob Communityname bereits existiert..."
 msgstr "Checking if community name already exists..."
 
 #: community/templates/create_community.html:84
-#: community/templates/edit_community.html:48
+#: community/templates/edit_community.html:45
 msgid "Communityname bereits vorhanden"
 msgstr "Community name already exists"
 
 #: community/templates/create_community.html:87
-#: community/templates/edit_community.html:51
+#: community/templates/edit_community.html:48
 msgid "Communityname noch nicht vorhanden"
 msgstr "Community name does not exist yet"
 
-#: community/templates/edit_community.html:9
+#: community/templates/edit_community.html:6
 #, python-format
 msgid "Community %(name)s bearbeiten"
 msgstr "Edit Community %(name)s"
 
-#: community/templates/edit_community.html:14
+#: community/templates/edit_community.html:11
 #, python-format
 msgid "Community <a href=\"%(url)s\">%(name)s</a> bearbeiten"
 msgstr "Edit Community <a href=\"%(url)s\">%(name)s</a>"
 
-#: community/templates/edit_community.html:24
+#: community/templates/edit_community.html:21
 msgid "Communityname ändern"
 msgstr "Change community name"
 
-#: community/templates/edit_community.html:29
+#: community/templates/edit_community.html:26
 msgid "Neuer Communityname:"
 msgstr "New community name:"
 
-#: community/templates/edit_community.html:31
+#: community/templates/edit_community.html:28
 msgid "Neuer Communityname"
 msgstr "New community name"
 
-#: community/templates/edit_community.html:32
-#: community/templates/edit_community.html:70
-#: community/templates/edit_community.html:94
-#: community/templates/edit_community.html:125
-#: community/templates/edit_community.html:152
+#: community/templates/edit_community.html:29
+#: community/templates/edit_community.html:67
+#: community/templates/edit_community.html:91
+#: community/templates/edit_community.html:122
+#: community/templates/edit_community.html:149
 msgid "Speichern"
 msgstr "Save"
 
-#: community/templates/edit_community.html:63
+#: community/templates/edit_community.html:60
 msgid "Passwort ändern"
 msgstr "Change password"
 
-#: community/templates/edit_community.html:68
+#: community/templates/edit_community.html:65
 msgid "Neues Passwort:"
 msgstr "New password:"
 
-#: community/templates/edit_community.html:69
+#: community/templates/edit_community.html:66
 msgid "Neues Passwort"
 msgstr "New password"
 
-#: community/templates/edit_community.html:75
+#: community/templates/edit_community.html:72
 msgid "Admin Passwort ändern"
 msgstr "Change admin password"
 
-#: community/templates/edit_community.html:78
+#: community/templates/edit_community.html:75
 msgid "Aktuelles Admin Passwort:"
 msgstr "Current admin password:"
 
-#: community/templates/edit_community.html:80
+#: community/templates/edit_community.html:77
 msgid "aktuelles Admin Passwort"
 msgstr "current admin password"
 
-#: community/templates/edit_community.html:81
+#: community/templates/edit_community.html:78
 msgid "Neues Admin Passwort:"
 msgstr "New admin password:"
 
-#: community/templates/edit_community.html:82
+#: community/templates/edit_community.html:79
 msgid "neues Admin Passwort"
 msgstr "new admin password"
 
-#: community/templates/edit_community.html:118
+#: community/templates/edit_community.html:115
 msgid "Mitglieder entfernen"
 msgstr "Remove members"
 
-#: community/templates/edit_community.html:130
+#: community/templates/edit_community.html:127
 msgid "Community verlassen"
 msgstr "Leave community"
 
-#: community/templates/edit_community.html:131
+#: community/templates/edit_community.html:128
 msgid "Willst du diese Community wirklich verlassen?"
 msgstr "Do you really want to leave this community?"
 
-#: community/templates/edit_community.html:133
+#: community/templates/edit_community.html:130
 msgid "Family-Admin-Passwort:"
 msgstr "Family admin password:"
 
-#: community/templates/edit_community.html:135
+#: community/templates/edit_community.html:132
 msgid "Family-Admin-Passwort"
 msgstr "Family admin password"
 
-#: community/templates/edit_community.html:136
+#: community/templates/edit_community.html:133
 msgid "Diese Community verlassen"
 msgstr "Leave this community"
 
-#: community/templates/edit_community.html:141
+#: community/templates/edit_community.html:138
 msgid "Chat-Einstellungen"
 msgstr "Chat settings"
 
-#: community/templates/edit_community.html:145
-#: community/templates/edit_community.html:172
+#: community/templates/edit_community.html:142
+#: community/templates/edit_community.html:169
 msgid "Admin-Passwort"
 msgstr "Admin password"
 
-#: community/templates/edit_community.html:150
+#: community/templates/edit_community.html:147
 msgid "Chat-Funktion aktivieren / deaktivieren"
 msgstr "Enable / disable chat function"
 
-#: community/templates/edit_community.html:168
+#: community/templates/edit_community.html:165
 msgid "Community löschen"
 msgstr "Delete community"
 
-#: community/templates/edit_community.html:169
+#: community/templates/edit_community.html:166
 msgid "Willst du diese Community wirklich löschen?"
 msgstr "Do you really want to delete this community?"
 
-#: community/templates/edit_community.html:171
+#: community/templates/edit_community.html:168
 msgid "Admin-Passwort:"
 msgstr "Admin password:"
 
-#: community/templates/edit_community.html:173
+#: community/templates/edit_community.html:170
 msgid "Diese Community löschen"
 msgstr "Delete this community"
 

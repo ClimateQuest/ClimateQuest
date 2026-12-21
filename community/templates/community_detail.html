@@ -2,10 +2,7 @@
 
 {% load i18n %}
 
-{% block meta %}
-    <meta name="robots" content="noindex, nofollow">
-{% endblock %}
-
+{% block robots %}noindex, nofollow{% endblock %}
 {% block title %}{% if community %}{% blocktrans with name=community.name %}Community {{ name }}{% endblocktrans %}{% else %}{% trans "Die Community konnte nicht geladen werden." %}{% endif %} {% endblock %}
 
 {% block content %}

@@ -1,10 +1,7 @@
 {% extends 'base.html' %}
 {% load i18n %}
 
-{% block meta %}
-    <meta name="robots" content="noindex, nofollow">
-{% endblock %}
-
+{% block robots %}noindex, nofollow{% endblock %}
 {% block title %}{% trans "Aktion" %}
     {% if request.LANGUAGE_CODE == 'de' %}{{ current_action.aktion.name }}{% else %}
         {{ current_action.aktion.name_en }}{% endif %}{% if not request.user == user %} {% trans "von" %} {{ user }}
