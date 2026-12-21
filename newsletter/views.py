@@ -10,7 +10,7 @@ from .models import Newsletter
 
 # Create your views here.
 def newsletter_overview(request):
-    newsletters: QuerySet[Newsletter] = Newsletter.objects.all().order_by(Newsletter.created_at)
+    newsletters: QuerySet[Newsletter] = Newsletter.objects.all().order_by("-created_at")
     return render(request, "./newsletter_overview.html", {"newsletters": newsletters})
 
 def newsletter_detail(request, newsletter_id):

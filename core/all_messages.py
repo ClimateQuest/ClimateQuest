@@ -107,6 +107,8 @@ all_messages = {
     "email_changed": _("E-Mail-Adresse erfolgreich geändert"),
     "mailinglist_enabled": _("E-Mail Benachrichtigungen aktiviert"),
     "mailinglist_disabled": _("E-Mail Benachrichtigungen deaktiviert"),
+    "newsletter_enabled": _("Newsletter aktiviert"),
+    "newsletter_disabled": _("Newsletter deaktiviert"),
     "allows_data_view_enabled": _("Persönliche Daten Ansicht aktiviert"),
     "allows_data_view_disabled": _("Persönliche Daten Ansicht blockiert"),
     "account_deleted": _("Account erfolgreich gelöscht"),

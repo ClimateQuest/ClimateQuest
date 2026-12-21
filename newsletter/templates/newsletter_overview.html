@@ -16,4 +16,26 @@
         {% endfor %}
     {% endif %}
 
+    <a href="{% url 'settings_view' %}#newsletter_checkbox" class="redirect-link">
+        <span>Zu den Newsletter-Einstellungen</span>
+        <span class="redirect-link-icon">→</span>
+    </a>
+
+    {% if newsletters %}
+        {% for single_newsletter in newsletters %}
+            <section class="event-card event-card-participant">
+                <div class="event-main">
+                    <h2 class="event-title">
+                        {% if request.LANGUAGE_CODE == "de" %}{{ single_newsletter.title_de }}{% else %}
+                            {{ single_newsletter.title_en }}{% endif %}</h2>
+                    <p><strong>{% trans 'Erstellt am:' %}</strong> <span class="event-date">{{ single_newsletter.created_at|date:"SHORT_DATE_FORMAT" }}</span></p>
+                </div>
+
+                {% url 'newsletter_detail' single_newsletter.id as detail_url %}
+                <a class="event-link" href="{{ detail_url }}">{% trans 'Details ansehen' %}</a>
+            </section>
+        {% endfor %}
+    {% else %}
+        <p><i>{% trans 'Es gibt derzeit keine Newsletter.' %}</i></p>
+    {% endif %}
 {% endblock %}

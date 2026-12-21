@@ -353,6 +353,13 @@ SETTINGS_ACTIONS = {
     "change_email_settings": lambda request: _change_boolean_setting(
         request, "mailinglist", "mailinglist", "mailinglist_enabled", "mailinglist_disabled"
     ),
+    "change_newsletter_settings": lambda request: _change_boolean_setting(
+        request,
+        "newsletter",
+        "newsletter",
+        "newsletter_enabled",
+        "newsletter_disabled"
+    ),
     "change_block_data_settings": lambda request: _change_boolean_setting(
         request, "allows_data_view", "block_data_settings", "allows_data_view_enabled", "allows_data_view_disabled"
     ),
@@ -444,6 +451,10 @@ def check_email(request):
 @login_required
 def get_email_settings(request):
     return JsonResponse({"mailinglist": request.user.usererweitert.mailinglist})
+
+@login_required
+def get_newsletter_settings(request):
+    return JsonResponse({"newsletter": request.user.usererweitert.newsletter})
 
 
 @login_required

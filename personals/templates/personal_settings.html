@@ -233,6 +233,31 @@
     </script>
     <hr>
 
+    <h3 id="newslettersettings_h3">{% trans "Newsletter-Einstellungen Einstellungen" %}</h3>
+    <form method="post">
+        {% csrf_token %}
+        <label class="custom-checkbox">
+            <input type="checkbox" name="newsletter" id="newsletter_checkbox">
+            <span class="checkmark"></span>
+            <span class="label-text">{% trans "Newsletter abonnieren" %}</span>
+        </label>
+        <button type="submit" name="change_newsletter_settings">{% trans "Speichern" %}</button>
+    </form>
+
+    <script nonce="{{ request.csp_script_nonce }}">
+        const newsletter_checkbox = document.getElementById('newsletter_checkbox');
+        fetch(`/personals/get_newsletter_settings`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.newsletter) {
+                    newsletter_checkbox.checked = true;
+                } else {
+                    newsletter_checkbox.checked = false;
+                }
+            })
+    </script>
+    <hr>
+
     <h3 id="block_data_h3">{% trans "Einsicht persönlicher Daten" %}</h3>
     <form method="post">
         {% csrf_token %}
