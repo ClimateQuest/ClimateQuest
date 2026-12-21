@@ -1642,3 +1642,35 @@ canvas {
 .content-wizard:not(.content-wizard--active) .wizard-select-all {
     display: none;
 }
+
+/* Note that times are shown in the site's time zone (no consent for the browser's one, see locale.js). */
+footer .time-zone-note {
+    font-size: 0.8rem;
+    max-inline-size: 40rem;
+    margin-inline: auto;
+}
+
+/* Overview of cookies and other storage in the privacy policy. */
+.table-scroll {
+    overflow-x: auto;
+}
+
+.storage-table {
+    border-collapse: collapse;
+    inline-size: 100%;
+    font-size: 0.9rem;
+}
+
+.storage-table caption {
+    text-align: start;
+    font-weight: bold;
+    padding-block-end: 0.5rem;
+}
+
+.storage-table th,
+.storage-table td {
+    border: 1px solid var(--color-border, rgba(0, 0, 0, 0.15));
+    padding: 0.5rem;
+    text-align: start;
+    vertical-align: top;
+}

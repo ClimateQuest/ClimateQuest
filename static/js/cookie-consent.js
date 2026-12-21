@@ -1,7 +1,7 @@
 // Texts come from Django's JavaScript catalog (djangojs), so every configured language works.
 const cookieTexts = {
     cookieTitle: () => gettext('Wir verwenden Cookies,'),
-    cookieBody: () => gettext('um die Funktionalität unserer Webseite zu gewährleisten und sie vor Spam und Missbrauch zu schützen.'),
+    cookieBody: () => gettext('um die Funktionalität unserer Webseite zu gewährleisten, sie vor Spam und Missbrauch zu schützen und – wenn du zustimmst – Zeiten in deiner Zeitzone anzuzeigen.'),
     learnMore: () => gettext('Mehr erfahren'),
     ageConfirm: () => gettext('Durch das Akzeptieren der Cookies bestätigst du, dass du volljährig bist oder dass eine erziehungsberechtigte Person diese Einwilligung erteilt hat.'),
     acceptAll: () => gettext('Alle akzeptieren'),
@@ -25,6 +25,10 @@ const cookieCategoryTexts = {
     recaptcha: {
         label: () => gettext('reCAPTCHA'),
         explanation: () => gettext('Wird zur Registrierung benötigt.'),
+    },
+    timezone: {
+        label: () => gettext('Zeitzone'),
+        explanation: () => gettext('Liest die Zeitzone deines Browsers aus und speichert sie für 180 Tage im Cookie „cq_time_zone“, damit wir dir Zeiten in deiner Ortszeit anzeigen. Ohne Einwilligung zeigen wir deutsche Zeit (Europe/Berlin).'),
     },
 };
 
@@ -52,6 +56,15 @@ const cookieCategories = {
         },
         get explanation() {
             return tCategory('recaptcha', 'explanation');
+        },
+        required: false
+    },
+    timezone: {
+        get label() {
+            return tCategory('timezone', 'label');
+        },
+        get explanation() {
+            return tCategory('timezone', 'explanation');
         },
         required: false
     }
@@ -131,6 +144,7 @@ function setConsent(consent) {
     ['cookie-banner', 'cookie-overlay'].forEach(id => document.getElementById(id)?.remove());
     document.body.classList.remove('blocked');
     handleCookieBlocks(consent);
+    document.dispatchEvent(new CustomEvent('cq:consent-changed', {detail: consent}));
 }
 
 function handleCookieBlocks(consentState) {
@@ -179,12 +193,38 @@ function handleCookieBlocks(consentState) {
     });
 }
 
+// A choice made before a category existed is incomplete: ask again instead of assuming anything.
+function storedConsent() {
+    try {
+        const consent = JSON.parse(localStorage.getItem('cookieConsent'));
+        return consent && Object.keys(cookieCategories).every(key => key in consent) ? consent : null;
+    } catch (e) {
+        return null;
+    }
+}
+
 window.addEventListener('load', () => {
-    const consent = localStorage.getItem('cookieConsent');
+    const consent = storedConsent();
     if (consent) {
-        setConsent(JSON.parse(consent));
+        setConsent(consent);
     } else {
         addCookieBanner();
+    }
+});
+
+// Lets the user change or withdraw consent at any time (cookie button, links with data-open-cookie-settings).
+function openCookieSettings() {
+    if (document.getElementById('cookie-banner')) {
+        return;
+    }
+    localStorage.removeItem('cookieConsent');
+    addCookieBanner();
+}
+
+document.addEventListener('click', (event) => {
+    if (event.target.closest('[data-open-cookie-settings]')) {
+        event.preventDefault();
+        openCookieSettings();
     }
 });
 
@@ -195,16 +235,12 @@ function addResetBtn() {
     resetBtnDiv.ariaLabel = t('resetLabel');
     resetBtnDiv.innerHTML = '<button id="cookie-reset" class="emoji">&#x1F36A;</button>';
     const resetBtn = resetBtnDiv.querySelector('#cookie-reset');
-    resetBtn.addEventListener('click', () => {
-        localStorage.removeItem('cookieConsent');
-        addCookieBanner();
-    });
+    resetBtn.addEventListener('click', openCookieSettings);
     document.body.appendChild(resetBtnDiv);
 }
 
 function getCookiePreferences() {
-    const consentString = localStorage.getItem('cookieConsent');
-    return consentString ? JSON.parse(consentString) : {};
+    return storedConsent() || {};
 }
 
 document.addEventListener('DOMContentLoaded', () => {

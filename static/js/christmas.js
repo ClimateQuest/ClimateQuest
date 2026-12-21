@@ -177,7 +177,7 @@ footer{border-top:3px dashed var(--xmas-red);margin-top:24px}
         function sync() {
             var on = isEnabled();
             btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-            btn.setAttribute('aria-label', on ? 'Weihnachtsdesign ausschalten' : 'Weihnachtsdesign einschalten');
+            btn.setAttribute('aria-label', on ? gettext('Weihnachtsdesign ausschalten') : gettext('Weihnachtsdesign einschalten'));
             btn.title = btn.getAttribute('aria-label');
             btn.style.opacity = on ? '1' : '0.55';
         }

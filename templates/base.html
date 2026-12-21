@@ -635,6 +635,15 @@
     <p><a href="{% url 'nutzungsbedingungen' %}">{% trans "Nutzungsbedingungen" %}</a></p>
     <p><a href="{% url 'impressum' %}">{% trans "Impressum" %}</a></p>
     <p><a href="{% url 'datenschutz' %}">{% trans "Datenschutz" %}</a></p>
+    {% if TIME_ZONE_IS_DEFAULT %}
+        <p class="time-zone-note">
+            {% blocktranslate %}Zeiten werden in deutscher Zeit ({{ CURRENT_TIME_ZONE }}) angezeigt.{% endblocktranslate %}
+            <a href="#" data-open-cookie-settings>{% trans "Ortszeit in den Cookie-Einstellungen erlauben" %}</a>
+            {% if user.is_authenticated %}
+                · <a href="{% url 'settings_view' %}#change_time_zone_h3">{% trans "Zeitzone selbst wählen" %}</a>
+            {% endif %}
+        </p>
+    {% endif %}
     <br>
     <br>
 </footer>
@@ -1311,41 +1320,32 @@
                         <div id="rating-modal-content">
                             <button class="closeShareOverlay" id="close-rating-modal"><span
                                     class="emoji">&#x2717;</span></button>
-                            <h2>Gefällt dir ClimateQuest?</h2>
+                            <h2>{% trans "Gefällt dir ClimateQuest?" %}</h2>
                             <a href="https://www.trustpilot.com/review/climate-quest.de" class="redirect-link"
                                target="_blank">
                                 <span>{% trans 'Bewerte uns auf Trustpilot' %}</span>
                                 <span class="redirect-link-icon">→</span>
                             </a>
                             <br><br>
-                            <p>Wir freuen uns sehr über alle Bewertungen!!!</p></div>
+                            <p>{% trans "Wir freuen uns sehr über alle Bewertungen!" %}</p></div>
                     </div>
                     <script nonce="{{ request.csp_script_nonce }}">
                         if (isStandalone) {
                             requestAppReview();
                         } else {
-                            let count = Number(localStorage.getItem("rating-count"));
-                            if (!isNaN(count)) {
-                                count += 1;
-                                localStorage.setItem("rating-count", count);
-                                if ([2].includes(count)) {
-                                    let modal = document.getElementById('rating-modal');
-                                    setTimeout(() => {
-                                        modal.classList.add('visible');
-                                    }, 1000)
-                                    modal.onclick = (e) => {
-                                        if (e.target === modal) {
-                                            modal.classList.remove("visible");
-                                        }
-                                    };
-                                }
-
-                                document.getElementById("close-rating-modal").addEventListener('click', () => {
-                                    document.getElementById('rating-modal').classList.remove('visible');
+                            // The server decides when to ask (see utils/action_feedback.py); nothing is stored in the browser.
+                            {% if "rating-prompt" in message.extra_tags %}
+                                const modal = document.getElementById('rating-modal');
+                                setTimeout(() => modal.classList.add('visible'), 1000);
+                                modal.addEventListener('click', (e) => {
+                                    if (e.target === modal) {
+                                        modal.classList.remove('visible');
+                                    }
                                 });
-                            } else {
-                                localStorage.setItem("rating-count", 1);
-                            }
+                                document.getElementById('close-rating-modal').addEventListener('click', () => {
+                                    modal.classList.remove('visible');
+                                });
+                            {% endif %}
                         }
 
                         function requestAppReview() {

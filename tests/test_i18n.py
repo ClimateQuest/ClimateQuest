@@ -147,6 +147,8 @@ def test_anonymous_visitors_use_their_browsers_time_zone(client, db):
     assert current_zone(client) == "Europe/Berlin"
     client.cookies[TIME_ZONE_COOKIE] = "Asia/Tokyo"
     assert current_zone(client) == "Asia/Tokyo"
+    client.cookies[TIME_ZONE_COOKIE] = "America%2FArgentina%2FBuenos_Aires"  # as written by static/js/locale.js
+    assert current_zone(client) == "America/Argentina/Buenos_Aires"
     client.cookies[TIME_ZONE_COOKIE] = "Mars/Olympus"
     assert current_zone(client) == "Europe/Berlin"
 

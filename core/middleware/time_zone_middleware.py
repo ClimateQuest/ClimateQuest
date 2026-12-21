@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 import zoneinfo
+from urllib.parse import unquote
 
 from django.http import HttpRequest, HttpResponse
 from django.utils import timezone
 
 from core.i18n import parse_time_zone
 
-# Set by static/js/locale.js to the browser's IANA time zone (e.g. "Europe/Berlin").
+# Set by static/js/locale.js to the browser's IANA time zone (e.g. "Europe/Berlin"), only with the visitor's consent
+# (cookie banner category "timezone"); described in the privacy policy (home/templates/datenschutz.html).
 TIME_ZONE_COOKIE = "cq_time_zone"
 SESSION_KEY = "time_zone"
 
@@ -16,7 +18,8 @@ class UserTimeZoneMiddleware:
     """Shows all times in the user's time zone; everything is still stored in UTC.
 
     Order of preference: the time zone saved in the profile, the browser's time zone (cookie), ``TIME_ZONE``.
-    A profile without a time zone adopts the browser's one, so users never have to set it by hand.
+    A profile without a time zone adopts the browser's one, so users who consented never have to set it by hand.
+    ``request.time_zone_is_default`` tells templates whether the site's default is shown.
     """
 
     def __init__(self, get_response):
@@ -24,6 +27,7 @@ class UserTimeZoneMiddleware:
 
     def __call__(self, request: HttpRequest) -> HttpResponse:
         time_zone = resolve_time_zone(request)
+        request.time_zone_is_default = time_zone is None
         if time_zone is None:
             timezone.deactivate()
         else:
@@ -35,7 +39,7 @@ class UserTimeZoneMiddleware:
 
 
 def resolve_time_zone(request: HttpRequest) -> zoneinfo.ZoneInfo | None:
-    browser_time_zone_name = request.COOKIES.get(TIME_ZONE_COOKIE, "")
+    browser_time_zone_name = unquote(request.COOKIES.get(TIME_ZONE_COOKIE, ""))  # locale.js URL-encodes the "/"
     browser_time_zone = parse_time_zone(browser_time_zone_name)
     if not request.user.is_authenticated:
         return browser_time_zone

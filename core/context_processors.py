@@ -35,5 +35,6 @@ def i18n(request):
         "LANGUAGE_BIDI": bidi,
         "TEXT_DIRECTION": "rtl" if bidi else "ltr",
         "CURRENT_TIME_ZONE": timezone.get_current_timezone_name(),
+        "TIME_ZONE_IS_DEFAULT": getattr(request, "time_zone_is_default", False),
         "language_choices": SimpleLazyObject(language_choices),
     }

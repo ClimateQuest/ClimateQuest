@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 14:54+0100\n"
+"POT-Creation-Date: 2026-12-21 15:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,21 +17,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: utils/action_feedback.py:16
+#: utils/action_feedback.py:19
 #, python-brace-format
 msgid ""
 "Du hast eine neue Aktion vom Typen {name} erstellt und bist so ins Level "
 "{level} aufgestiegen."
 msgstr "You created a new {name} action and reached the level {level}."
 
-#: utils/action_feedback.py:17
+#: utils/action_feedback.py:20
 #, python-brace-format
 msgid ""
 "Du hast eine Aktion vom Typen {name} bearbeitet und bist so ins Level "
 "{level} aufgestiegen."
 msgstr "You edited a {name} action and reached the level {level}."
 
-#: utils/action_feedback.py:21
+#: utils/action_feedback.py:24
 #, python-brace-format
 msgid ""
 "Du hast eine Aktion vom Typen {name} bearbeitet, dadurch Klimapunkte "
@@ -40,7 +40,7 @@ msgstr ""
 "You edited a {name} action, lost climate points and dropped to the level "
 "{level}."
 
-#: utils/action_feedback.py:25
+#: utils/action_feedback.py:28
 #, python-brace-format
 msgid ""
 "Du hast eine Aktion vom Typen {name} gelöscht, dadurch Klimapunkte verloren "
@@ -49,27 +49,27 @@ msgstr ""
 "You deleted a {name} action, lost climate points and dropped to the level "
 "{level}."
 
-#: utils/action_feedback.py:30
+#: utils/action_feedback.py:33
 #, python-brace-format
 msgid ""
 "Du hast eine neue Aktion vom Typen {name} erstellt und so deine Streak "
 "verlängert."
 msgstr "You created a new {name} action and extended your streak."
 
-#: utils/action_feedback.py:31
+#: utils/action_feedback.py:34
 #, python-brace-format
 msgid ""
 "Du hast eine Aktion vom Typen {name} bearbeitet und so deine Streak "
 "verlängert."
 msgstr "You edited a {name} action and extended your streak."
 
-#: utils/action_feedback.py:34
+#: utils/action_feedback.py:37
 #, python-brace-format
 msgid ""
 "Du hast eine Aktion vom Typen {name} bearbeitet und so deine Streak verkürzt."
 msgstr "You edited a {name} action and shortened your streak."
 
-#: utils/action_feedback.py:35
+#: utils/action_feedback.py:38
 #, python-brace-format
 msgid ""
 "Du hast eine Aktion vom Typen {name} gelöscht und so deine Streak verkürzt."

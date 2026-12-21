@@ -5,7 +5,9 @@ wizard, time zones, newsletter) and the code it touches.
 
 ## Bugs & Usability Issues
 
-No issues found.
+- [ ] static/pwa/register_sw.js:28 - the browser asks for notification permission on the very first page load, even
+  for visitors who are not logged in (who cannot receive push messages at all). Expected: ask only for logged-in
+  users, after a click on an "enable notifications" button that explains what they get.
 
 ## Efficiency
 
@@ -17,13 +19,23 @@ No issues found.
 
 ## Security Vulnerabilities
 
-No issues found (wizard input is validated by Django forms, rich text goes through `clean_html`, translated fields
+- [ ] personals/views.py:515 `register_ios_device` - High: no login check and `csrf_exempt`; anyone can link an APNs
+  token to any `user_id` and then receive that user's push messages (notification texts). Expected: authenticate the
+  request (session or a signed token the app gets at login) and only register devices for the logged-in user.
+  <!-- needs a change in the iOS app as well; not fixed here -->
+
+Otherwise no issues found (wizard input is validated by Django forms, rich text goes through `clean_html`, translated fields
 are escaped in notifications, the newsletter view checks `is_staff`).
 
 ## Decided (not a bug)
 
 - Unchecking a language in the edit wizard removes that translation: the user explicitly chose the languages.
-- The first page a new visitor sees uses the site time zone; `locale.js` sets the time-zone cookie for later pages.
+- The first page a new visitor sees uses the site time zone; `locale.js` sets the time-zone cookie for later pages
+  (only with consent, category "timezone" of the cookie banner).
+- The time-zone cookie is not re-checked against the consent on the server: it can only exist with consent, and
+  `locale.js` deletes it on the next page after consent is withdrawn (one request may still use it).
+- A time zone copied into the profile stays after consent is withdrawn; it is an account setting the user can change
+  (documented in the privacy policy, section 4.3).
 
 ## Known, previously-investigated limitations
 
@@ -32,8 +44,18 @@ are escaped in notifications, the newsletter view checks `is_staff`).
 
 ## Law
 
-- The new functional cookie `cq_time_zone` (browser time zone, one year) should be listed in the privacy policy /
-  cookie notice. <!-- needs legal sign-off -->
+- home/templates/datenschutz.html sections 4.2-4.5 (cookie table, time zone, Google/Apple sign-in, push) were
+  written from the code; the legal assessment (especially § 25 Abs. 2 Nr. 2 TDDDG for the service worker and
+  `messages` cookie, the third-country statement for Mozilla, Art. 6 Abs. 1 lit. c for the consent record) needs
+  review by a lawyer or data protection officer. <!-- needs legal sign-off -->
+- personals/adapters.py `_build_username` - sign-in with Google/Apple makes the real name the public username
+  (privacy by default, Art. 25 DSGVO). Documented in the policy (4.4); consider a random or chosen username instead.
+  <!-- needs product decision -->
+- The privacy policy mentions YouTube (sections 3 and "Übermittlung in Drittländer"), but nothing is embedded: the
+  only YouTube reference is a plain link (pages/templates/aknachhaltigkeit.html) and `clean_html` strips iframes.
+  <!-- remove the mention after legal review -->
+- The consent stored in localStorage never expires; supervisory authorities expect asking again after a reasonable
+  time (often 6-12 months). <!-- needs product decision -->
 
 ## Fixed
 - [x] aktionen/templates/add.html, users/templates/action_detail.html - action picker broke on translated texts with
@@ -56,3 +78,15 @@ are escaped in notifications, the newsletter view checks `is_staff`).
   is checked for placeholders and apostrophes.
 - [x] personals/templates/personal_settings.html, core/all_messages.py - typos "Einstellungen Einstellungen" and
   "Abonent:innen" in source texts - fixed.
+- [x] static/js/locale.js - `cq_time_zone` was set without consent (§ 25 TDDDG) for a year - fixed: own banner
+  category "timezone", set for 180 days only with consent, deleted when consent is missing or withdrawn; a stored
+  choice from before the category existed asks again; documented in the privacy policy (4.2, 4.3).
+- [x] core/middleware/time_zone_middleware.py - the URL-encoded cookie (`Asia%2FTokyo`) was never decoded, so the
+  browser's time zone was never used - fixed: `unquote`; regression test.
+- [x] templates/base.html - the review prompt counted level-ups in localStorage (`rating-count`, needs consent) -
+  fixed: the server decides (`utils.action_feedback.request_review`, level 2), nothing stored in the browser.
+- [x] templates/base.html, static/js/christmas.js - untranslated German texts in the review prompt and the Christmas
+  switch - fixed: gettext.
+- [x] home/templates/datenschutz.html - cookies, localStorage, the service worker cache, Google/Apple sign-in and push
+  notifications were not documented; wrong name of the TDDDG - fixed: sections 4.2-4.5, tests keep the storage table
+  and the code in sync (tests/test_privacy.py).

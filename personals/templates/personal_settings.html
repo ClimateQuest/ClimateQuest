@@ -327,9 +327,20 @@
                 <option value="{{ time_zone }}" {% if time_zone == CURRENT_TIME_ZONE %}selected{% endif %}>{{ time_zone }}</option>
             {% endfor %}
         </select>
-        <small>{% trans "Zeiten werden dir in dieser Zeitzone angezeigt." %}</small>
+        <button type="button" data-use-browser-time-zone>{% trans "Zeitzone meines Browsers übernehmen" %}</button>
+        <small>{% trans "Zeiten werden dir in dieser Zeitzone angezeigt. Die Zeitzone deines Browsers wird nur ausgelesen, wenn du hier klickst oder ihr in den Cookie-Einstellungen zugestimmt hast." %}</small>
         <button type="submit" name="change_time_zone">{% trans "Speichern" %}</button>
     </form>
+    <script nonce="{{ request.csp_script_nonce }}">
+        // Reads the browser's time zone only on this explicit click; it is saved when the user presses "Speichern".
+        document.querySelector('[data-use-browser-time-zone]').addEventListener('click', () => {
+            const select = document.getElementById('time_zone');
+            const browserTimeZone = cqLocale.browserTimeZone();
+            if ([...select.options].some(option => option.value === browserTimeZone)) {
+                select.value = browserTimeZone;
+            }
+        });
+    </script>
 
     <hr>
     <h3 id="tour_banner_h3">{% trans "Tour-Banner anzeigen / ausblenden" %}</h3>

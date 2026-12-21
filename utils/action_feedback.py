@@ -11,6 +11,9 @@ from utils.functions import create_notification
 PARTY = '<span class="emoji">&#x1F973;</span>'
 SAD = '<span class="emoji">&#x1F622;</span>'
 
+# The website asks for a review once, when this level is reached (the second level-up of a new user).
+REVIEW_PROMPT_LEVEL = 2
+
 # Message per verb. ``{name}`` is the action type, ``{level}`` the new level.
 LEVEL_UP = {
     "created": _("Du hast eine neue Aktion vom Typen {name} erstellt und bist so ins Level {level} aufgestiegen."),
@@ -43,6 +46,15 @@ def _announce(request, template, emoji, level_url, flash, **values):
     flash(request, str(text))
 
 
+def request_review(request, level_number):
+    """Ask for a review after a level-up: the iOS app asks on every one, the website on reaching REVIEW_PROMPT_LEVEL.
+
+    Decided on the server so that no counter has to be stored in the browser (§ 25 TDDDG).
+    """
+    extra_tags = "rating-prompt" if level_number == REVIEW_PROMPT_LEVEL else ""
+    messages.info(request, "request-review", extra_tags=extra_tags)
+
+
 def report_action_change(request, verb, action_type, old, new):
     """Notify the user about level and streak changes caused by creating/editing/deleting an action.
 
@@ -57,7 +69,7 @@ def report_action_change(request, verb, action_type, old, new):
         if old_level["level_number"] < new_level["level_number"] and verb in LEVEL_UP:
             _announce(request, LEVEL_UP[verb], PARTY, reverse("level_me"), messages.success, name=name, level=level)
             if verb == "created":
-                messages.info(request, "request-review")
+                request_review(request, new_level["level_number"])
         elif old_level["level_number"] > new_level["level_number"] and verb in LEVEL_DOWN:
             _announce(request, LEVEL_DOWN[verb], SAD, reverse("level_me"), messages.error, name=name, level=level)
 

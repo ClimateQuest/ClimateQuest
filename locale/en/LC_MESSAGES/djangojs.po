@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 14:54+0100\n"
+"POT-Creation-Date: 2026-12-21 15:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: static/js/christmas.js:180
+msgid "Weihnachtsdesign ausschalten"
+msgstr "Turn off Christmas design"
+
+#: static/js/christmas.js:180
+msgid "Weihnachtsdesign einschalten"
+msgstr "Turn on Christmas design"
 
 #: static/js/content-wizard.js:42
 msgid "Schritt %(current)s von %(total)s"
@@ -35,9 +43,12 @@ msgstr "We use cookies"
 
 #: static/js/cookie-consent.js:4
 msgid ""
-"um die Funktionalität unserer Webseite zu gewährleisten und sie vor Spam und "
-"Missbrauch zu schützen."
-msgstr "to keep our website working and to protect it from spam and abuse."
+"um die Funktionalität unserer Webseite zu gewährleisten, sie vor Spam und "
+"Missbrauch zu schützen und – wenn du zustimmst – Zeiten in deiner Zeitzone "
+"anzuzeigen."
+msgstr ""
+"to keep our website working, to protect it from spam and abuse and – if you "
+"agree – to show times in your time zone."
 
 #: static/js/cookie-consent.js:5
 msgid "Mehr erfahren"
@@ -109,3 +120,17 @@ msgstr "reCAPTCHA"
 #: static/js/cookie-consent.js:27
 msgid "Wird zur Registrierung benötigt."
 msgstr "Required for registration."
+
+#: static/js/cookie-consent.js:30
+msgid "Zeitzone"
+msgstr "Time zone"
+
+#: static/js/cookie-consent.js:31
+msgid ""
+"Liest die Zeitzone deines Browsers aus und speichert sie für 180 Tage im "
+"Cookie „cq_time_zone“, damit wir dir Zeiten in deiner Ortszeit anzeigen. "
+"Ohne Einwilligung zeigen wir deutsche Zeit (Europe/Berlin)."
+msgstr ""
+"Reads your browser's time zone and stores it for 180 days in the cookie "
+"\"cq_time_zone\" so that we can show you times in your local time. Without "
+"consent, we show German time (Europe/Berlin)."

@@ -31,20 +31,58 @@
         return new Intl.DateTimeFormat(language, {...options, timeZone: 'UTC'}).format(new Date(isoDate));
     }
 
-    // Tell the server the browser's time zone, so times can be shown in it (see UserTimeZoneMiddleware).
-    function rememberBrowserTimeZone() {
-        const browserTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-        const cookie = 'cq_time_zone=' + encodeURIComponent(browserTimeZone);
-        if (browserTimeZone && !document.cookie.split('; ').includes(cookie)) {
-            document.cookie = cookie + '; path=/; max-age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+    const TIME_ZONE_COOKIE = 'cq_time_zone';
+    const TIME_ZONE_COOKIE_MAX_AGE = 180 * 24 * 60 * 60;  // 180 days, as stated in the privacy policy
+
+    // Reading and storing the browser's time zone needs consent (§ 25 TDDDG): category "timezone" of the cookie banner.
+    function hasTimeZoneConsent() {
+        try {
+            const consent = JSON.parse(localStorage.getItem('cookieConsent'));
+            return Boolean(consent && consent.timezone === true);
+        } catch (e) {
+            return false;
         }
     }
 
-    rememberBrowserTimeZone();
+    function writeTimeZoneCookie(value, maxAge) {
+        const secure = location.protocol === 'https:' ? '; Secure' : '';
+        document.cookie = TIME_ZONE_COOKIE + '=' + value + '; path=/; max-age=' + maxAge + '; SameSite=Lax' + secure;
+    }
+
+    function storedTimeZoneCookie() {
+        const prefix = TIME_ZONE_COOKIE + '=';
+        const entry = document.cookie.split('; ').find(part => part.startsWith(prefix));
+        return entry === undefined ? null : entry.slice(prefix.length);
+    }
+
+    // With consent the server learns the browser's time zone (see UserTimeZoneMiddleware); without it the cookie goes.
+    function syncTimeZoneCookie() {
+        const stored = storedTimeZoneCookie();
+        if (!hasTimeZoneConsent()) {
+            if (stored !== null) {
+                writeTimeZoneCookie('', 0);
+            }
+            return;
+        }
+        const browserTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const value = browserTimeZone ? encodeURIComponent(browserTimeZone) : null;
+        if (value && value !== stored) {
+            writeTimeZoneCookie(value, TIME_ZONE_COOKIE_MAX_AGE);
+        }
+    }
+
+    syncTimeZoneCookie();
+    document.addEventListener('cq:consent-changed', syncTimeZoneCookie);
+
+    // Only called on an explicit user action (button "use my browser's time zone" in the settings).
+    function browserTimeZone() {
+        return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    }
 
     window.cqLocale = Object.freeze({
         language,
         timeZone,
+        browserTimeZone,
         isRtl: document.documentElement.dir === 'rtl',
         formatNumber,
         parseNumber,

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 14:54+0100\n"
+"POT-Creation-Date: 2026-12-21 15:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -204,8 +204,8 @@ msgstr ""
 #: personals/templates/personal_settings.html:288
 #: personals/templates/personal_settings.html:303
 #: personals/templates/personal_settings.html:317
-#: personals/templates/personal_settings.html:331
-#: personals/templates/personal_settings.html:344
+#: personals/templates/personal_settings.html:332
+#: personals/templates/personal_settings.html:355
 msgid "Speichern"
 msgstr "Save"
 
@@ -382,30 +382,39 @@ msgid "Zeitzone"
 msgstr "Time zone"
 
 #: personals/templates/personal_settings.html:330
-msgid "Zeiten werden dir in dieser Zeitzone angezeigt."
-msgstr "Times are shown to you in this time zone."
+msgid "Zeitzone meines Browsers übernehmen"
+msgstr "Use my browser's time zone"
 
-#: personals/templates/personal_settings.html:335
+#: personals/templates/personal_settings.html:331
+msgid ""
+"Zeiten werden dir in dieser Zeitzone angezeigt. Die Zeitzone deines Browsers "
+"wird nur ausgelesen, wenn du hier klickst oder ihr in den Cookie-"
+"Einstellungen zugestimmt hast."
+msgstr ""
+"Times are shown to you in this time zone. Your browser's time zone is only "
+"read when you click here or if you have agreed to it in the cookie settings."
+
+#: personals/templates/personal_settings.html:346
 msgid "Tour-Banner anzeigen / ausblenden"
 msgstr "Show / Hide tour-banner"
 
-#: personals/templates/personal_settings.html:342
+#: personals/templates/personal_settings.html:353
 msgid "Tour-Banner anzeigen"
 msgstr "Show tour-banner"
 
-#: personals/templates/personal_settings.html:348
+#: personals/templates/personal_settings.html:359
 msgid "Account löschen"
 msgstr "Delete account"
 
-#: personals/templates/personal_settings.html:349
+#: personals/templates/personal_settings.html:360
 msgid "Willst du deinen Account wirklich löschen?"
 msgstr "Do you really want to delete your account?"
 
-#: personals/templates/personal_settings.html:351
+#: personals/templates/personal_settings.html:362
 msgid "Diesen Account löschen"
 msgstr "Delete this account"
 
-#: personals/templates/personal_settings.html:352
+#: personals/templates/personal_settings.html:363
 msgid ""
 "Dadurch werden alle mit deinem Konto verknüpften Daten wie Aktionen oder "
 "Chat-Nachrichten gelöscht. Alle Mitglieder deiner Families und Communities "
@@ -415,11 +424,11 @@ msgstr ""
 "deleted. All members of your families and communities will be notified about "
 "this."
 
-#: personals/templates/personal_settings.html:356
+#: personals/templates/personal_settings.html:367
 msgid "Löschen einzelner Daten"
 msgstr "Delete individual data"
 
-#: personals/templates/personal_settings.html:358
+#: personals/templates/personal_settings.html:369
 #, python-format
 msgid ""
 "Wenn du nur einige mit deinem Konto verknüpften Daten\n"
@@ -435,7 +444,7 @@ msgstr ""
 "you want to delete. If the data can already be deleted via the website, it "
 "will actually be deleted and stored as a backup for a maximum of 14 days."
 
-#: personals/templates/personal_settings.html:366
+#: personals/templates/personal_settings.html:377
 #, python-format
 msgid ""
 "<a href=\"%(url)s\">\n"
