@@ -27,11 +27,6 @@ def is_supported_language(code: str | None) -> bool:
     return code in language_codes()
 
 
-def content_fallback_order() -> tuple[str, ...]:
-    """Fallback chain for content in every language: the fallback language first, then all others."""
-    return tuple(dict.fromkeys([settings.FALLBACK_LANGUAGE_CODE, *language_codes()]))
-
-
 def language_choices() -> list[dict[str, object]]:
     """``code``, ``name`` (in that language), ``label`` (in the active language) and ``bidi`` of every language."""
     return [
@@ -44,11 +39,6 @@ def language_choices() -> list[dict[str, object]]:
 def language_name(code: str) -> str:
     """Name of a language in the active language (e.g. "Englisch" while German is active)."""
     return translation.get_language_info(code)["name_translated"]
-
-
-def localized_field_names(field: str) -> list[str]:
-    """Database columns of a translated field, e.g. ``title`` -> ``["title_en", "title_de"]``."""
-    return [build_localized_fieldname(field, code) for code in language_codes()]
 
 
 def translations_of(instance: object, field: str) -> dict[str, str]:

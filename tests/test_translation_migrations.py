@@ -364,14 +364,24 @@ def test_backward_migration_fills_new_rows_for_the_old_code(migrator):
     from home.models import Benachrichtigung
     from personals.models import Level
 
-    migrator.latest()
+    latest_apps = migrator.latest()
     user = User.objects.create(username="new")
     category = ArtikelCategory.objects.create(title_de="Neu")
     Artikel.objects.create(name_de="Neu", content_de="<p>neu</p>", creator=user, category=category)
     Benachrichtigung.objects.create(user=user, benachrichtigung_en="Only English", url="/")
     Level.objects.create(klimapunkte=5, description_de="Neu")
+    from events.models import Event
+
+    event = Event.objects.create(
+        name_en="Cleanup", description_en="<p>en</p>", adress="a", date_time=timezone.now(), duration=1, creator=user
+    )
+    latest_apps.get_model("events", "Event").objects.filter(pk=event.pk).update(
+        name="stale"
+    )  # raw base column out of date (e.g. written by an old worker)
 
     apps = migrator.migrate(BEFORE)
+    restored = apps.get_model("events", "Event").objects.get()
+    assert (restored.name, restored.description) == ("Cleanup", "<p>en</p>")
     article = apps.get_model("artikel", "Artikel").objects.get()
     assert (article.name_de, article.name_en, article.content_en) == ("Neu", "Neu", "<p>neu</p>")
     notification = apps.get_model("home", "Benachrichtigung").objects.get()

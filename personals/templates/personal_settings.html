@@ -64,7 +64,7 @@
             if (username.length > 0) {
                 feedback.textContent = '{% trans "Überprüfe, ob Benutzername bereits existiert..." %}';
                 feedback.style.color = 'grey';
-                fetch(`/personals/check-username/?username=${encodeURIComponent(username)}`)
+                fetch(`/{{ LANGUAGE_CODE }}{% url 'check_username' %}?username=${encodeURIComponent(username)}`)
                     .then(response => response.json())
                     .then(data => {
                         if (data.exists) {
@@ -190,7 +190,7 @@
             const email_feedback = document.getElementById('email-feedback');
 
             if (email.length > 0) {
-                fetch(`/personals/check-email/?email=${encodeURIComponent(email)}`)
+                fetch(`/{{ LANGUAGE_CODE }}{% url 'check_email' %}?email=${encodeURIComponent(email)}`)
                     .then(response => response.json())
                     .then(data => {
                         if (data.exists) {
@@ -221,7 +221,7 @@
 
     <script nonce="{{ request.csp_script_nonce }}">
         const mailinglist_checkbox = document.getElementById('mailinglist_checkbox');
-        fetch(`/personals/get_email_settings`)
+        fetch('/{{ LANGUAGE_CODE }}{% url 'get_email_settings' %}')
             .then(response => response.json())
             .then(data => {
                 if (data.mailinglist) {
@@ -246,7 +246,7 @@
 
     <script nonce="{{ request.csp_script_nonce }}">
         const newsletter_checkbox = document.getElementById('newsletter_checkbox');
-        fetch(`/personals/get_newsletter_settings`)
+        fetch('/{{ LANGUAGE_CODE }}{% url 'get_newsletter_settings' %}')
             .then(response => response.json())
             .then(data => {
                 if (data.newsletter) {
@@ -271,7 +271,7 @@
 
     <script nonce="{{ request.csp_script_nonce }}">
         const block_data_checkbox = document.getElementById('block_data_checkbox');
-        fetch(`/personals/get_block_data_settings`)
+        fetch('/{{ LANGUAGE_CODE }}{% url 'get_block_data_settings' %}')
             .then(response => response.json())
             .then(data => {
                 block_data_checkbox.checked = !!data.block_data_settings;

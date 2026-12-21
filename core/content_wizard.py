@@ -107,11 +107,9 @@ class TranslationForm(forms.Form):
         for name, field in self.fields.items():
             if name in self.errors:  # e.g. too long: one message per field is enough
                 continue
-            value = cleaned_data.get(name)
-            if isinstance(value, str):
-                value = value.strip()
-                cleaned_data[name] = clean_html(value) if _is_rich_text(field) else value
-            if not _has_text(cleaned_data.get(name), field):
+            value = cleaned_data[name].strip()
+            cleaned_data[name] = clean_html(value) if _is_rich_text(field) else value
+            if not _has_text(cleaned_data[name], field):
                 self.add_error(name, field.error_messages["required"])
         return cleaned_data
 
@@ -258,7 +256,3 @@ class ContentWizard:
             for field in self.translated_fields:
                 value = form.cleaned_data.get(field.name) if code in selected else None
                 setattr(instance, build_localized_fieldname(field.name, code), value or None)
-
-    def translation(self, code: str) -> dict[str, str]:
-        """Cleaned values of one chosen language."""
-        return dict(self.translation_forms[code].cleaned_data)
