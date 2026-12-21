@@ -1,160 +1,112 @@
-# ClimateQuest – ASO / SEO / AI-visibility audit (21.12.2026)
+# ClimateQuest – ASO / SEO / AI visibility: what you have to do yourself
 
-**Scope note:** This cloud session's network blocks climate-quest.de, apps.apple.com and play.google.com,
-so the live store listings and the live website could not be read. Section A was **verified in the code**
-(Django test client against this repository). Sections C/D are checklists to compare against your current
-listings. Production may differ if a reverse proxy (nginx etc.) serves some files before Django.
-Check those items with `curl -I https://climate-quest.de/robots.txt` and the similar commands below.
+Updated 21.12.2026. All code findings from the audit are fixed on branch `claude/amazing-wright-8nnhv4`.
+This list holds only what can't be done in this repository: store consoles, native app projects, external
+services, writing content, and decisions.
 
-Priority: 🔴 blocks discovery or app linking · 🟠 large effect · 🟢 worthwhile
+The store listings themselves could not be read (this session's network blocks the stores), so sections C and D
+are checklists. Compare each item with your current listing.
+
+Priority: 🔴 do first · 🟠 large effect · 🟢 worthwhile
 
 ---
 
-## A. Website: technical SEO (in code, verified)
+## A. Right after deploying
 
-1. 🔴 **`/sitemap.xml` crashes with HTTP 500.** `newsletter/sitemaps.py:10` returns `"newletter_overview"`
-   (typo). The URL name is `newsletter_overview`. Google/Bing therefore get no sitemap at all.
-   Add a test that fetches `/en/sitemap.xml` and expects 200.
-2. 🔴 **Crawler and app-verification files are redirected.** `LanguageFallbackMiddleware` sends a 302 for every
-   path without `/de/` or `/en/`:
-   - `/robots.txt` → `/en/robots.txt`
-   - `/sitemap.xml` → `/en/sitemap.xml`
-   - `/.well-known/assetlinks.json` → `/en/.well-known/assetlinks.json`. **Android TWA verification and Play app links
-     do not accept redirects.** The Android app then shows the browser URL bar, and links do not open the app.
-   - `/apple-app-site-association` → redirect. **Apple does not follow redirects for AASA**, so universal links fail.
-   Fix: add `/robots.txt`, `/sitemap.xml`, `/.well-known/`, `/apple-app-site-association`, `/llms.txt`, `/favicon.ico`,
-   `/sw.js` to `EXCLUDED_PATH_PREFIXES` in `core/middleware/language_middleware.py`.
-3. 🔴 **The AASA file has no usable content** (`templates/aasa.json`). It uses the old `"appID"` key without `"paths"`,
-   so it matches no URL. Use the current format:
-   `{"applinks":{"details":[{"appIDs":["B7BTC4NDP8.de.climate-quest"],"components":[{"/":"/*"}]}]}}`. Also serve it at
-   `/.well-known/apple-app-site-association` (that is the path Apple checks first). Check that the bundle ID is correct.
-4. 🔴 **robots.txt rules match nothing.** Every real URL starts with `/de/` or `/en/`, but the `Disallow:` lines have no
-   prefix (e.g. `/personals/settings/`). Use `Disallow: /*/personals/settings/` and the same for the other lines.
-5. 🟠 **The sitemap lists pages that should not be indexed and leaves out good ones.**
-   - Remove: login, register, reset_password, personal settings, add/create/join/edit forms
-     (`add_aktionen`, `add_artikel`, `add_event`, `add_forum_post`, `create_family`, `join_family`, `create_community`,
-     `join_community`). Also remove **the Klimapunkte, Level and History pages of every active user**
-     (`users/sitemaps.py`). That is thin, duplicate content and puts user profiles in search engines (privacy).
-     Add `<meta name="robots" content="noindex">` to these pages.
-   - `ArtikelDetailSitemap` uses `Artikel.objects.all()`, so **blocked articles** are listed too. Filter with `blocked=False`.
-   - Add: `/pages/facts/`, `/companies-schools`, newsletter detail pages, and the landing pages in G.
-   - In production, check that the Sites framework domain is `climate-quest.de` (the test DB shows `example.com`).
-6. 🟠 **Each page has two `<meta name="description">` tags.** `base.html` always outputs the generic one, and `{% block meta %}`
-   adds a second. Put the default inside the block, or add a `{% block description %}`.
-7. 🟠 **No `<link rel="canonical">` and no `hreflang` tags in `<head>`.** Only the sitemap has alternates. Add
-   `canonical` and `alternate hreflang="de|en|x-default"` to `base.html`. Without them, `/de/x` and `/en/x` compete with each other.
-8. 🟠 **Titles have weak keywords.**
-   - Home page: `Startseite - ClimateQuest`. Better: `ClimateQuest – Klimaschutz-App: CO₂ sparen & Klimapunkte sammeln`
-     (EN: `ClimateQuest – Climate Action App: Cut CO₂, Earn Points`).
-   - Base default is `MyPage`.
-   - The brand appears twice in `hall_of_fame_detail.html`, `track.html` and `templates/socialaccount/*.html`
-     (`… - ClimateQuest - ClimateQuest`).
-   - `companies_and_schools.html` is titled only `Schulen`. Better: `Klimaschutz-Projekt für Schulen & Unternehmen`.
-9. 🟠 **Open Graph and Twitter tags are the same on every page** (`og:title` is always "ClimateQuest", the description is generic).
-   Make them per page, at least for articles, events, forum posts and facts, so that shared links look specific.
-   `og:url` uses `build_absolute_uri` (keeps query strings). Use the canonical URL.
-10. 🟠 **The JSON-LD in `base.html` is risky and incomplete.**
-    - `aggregateRating 5.0 / 4` is hard-coded. Google requires ratings that are real and visible on the page, or it can issue a
-      manual action. Remove it, or fill it from real store data.
-    - `operatingSystem: "iOS, macOS, Web"` leaves out **Android**.
-    - Add `installUrl`/`downloadUrl`, plus `sameAs` with both store URLs, a `screenshot` and `inLanguage`.
-    - Add an `Organization` schema (name, logo, url, sameAs to social profiles).
-    - Add `Article` schema on articles, `Event` schema on events (can appear in Google's event results), `DiscussionForumPosting`
-      on forum posts, and `FAQPage` on a FAQ page.
-    - Output this block only on the relevant pages, not on all pages including logged-in ones.
-11. 🟠 **The home page has no store links.** Only `/pages/mobile-apps/` links to the App Store and Play Store. Add official
-    store badges to the logged-out home page (hero) and the footer. This also gives search engines and AI tools the link
-    between website and apps.
-12. 🟢 **Two `<h1>` elements per page.** The share dialog in `base.html:894` is an `<h1>`; make it `<h2>`/`<p>`. The home page `<h1>` is a temperature
-    statistic. Make the main `<h1>` say what ClimateQuest is ("Die App, die Klimaschutz zum Spiel macht").
-13. 🟢 **English article meta description is broken** (`artikel_detail.html:5`): German "bei" in the English text and a misplaced quote.
-    Use the article's own summary or first 155 characters as the description.
-14. 🟢 `user-scalable=no` in the viewport meta: Lighthouse/accessibility penalty. Remove it.
-15. 🟢 `christmas.js` loads on every page all year. Load it only in December (helps Core Web Vitals slightly).
-16. 🟢 The `/` → `/en/`|`/de/` redirect is a 302 based on `Accept-Language`. Add `Vary: Accept-Language, Cookie`.
-    Googlebot crawls without the header and lands on **/en/** first, so make sure German pages can be reached through hreflang and the sitemap (see 7, 1).
-17. 🟢 Typo on the mobile apps page: "Lade dir die mobilen App …" → "die mobile App".
+1. 🔴 **Check the fixed-address files.** Each must answer `200` with no `Location` header:
+   `https://climate-quest.de/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/.well-known/assetlinks.json`,
+   `/.well-known/apple-app-site-association`. If one still redirects, a reverse proxy (nginx etc.) in front of
+   Django is changing it.
+2. 🔴 **Check the Sites framework domain:** Django admin → Sites must say `climate-quest.de`, otherwise the sitemap
+   lists wrong addresses.
+3. 🔴 **iOS universal links:** in Xcode, check that the bundle ID matches `B7BTC4NDP8.de.climate-quest` (in
+   `templates/aasa.json`) and that *Associated Domains* contains `applinks:climate-quest.de`. Apple loads the file
+   through its CDN, so changes can take a day or more to arrive.
+4. 🔴 **Android app links:** after deploying, check in the Play Console (Deep links) that `climate-quest.de` is verified.
+   Then check that the app no longer shows the browser address bar.
+5. 🟠 **Web push:** subscriptions were never saved before the fix. Check that new ones now appear in Django admin
+   (Webpush → Push informations).
 
-## B. Web app manifest / PWA (in code)
+## B. Search engines and AI assistants
 
-18. 🟢 Add `"related_applications"` (play + itunes) to `static/pwa/manifest.json`, so Chrome can offer the Play app instead of
-    the PWA install.
-19. 🟢 Icons have no `type` and no `"purpose": "maskable"` icon. `categories` could be `["lifestyle","education"]`. Translate
-    `description` and `shortcuts` (or serve a manifest per language).
+6. 🔴 **Google Search Console** and **Bing Webmaster Tools** (Bing also feeds ChatGPT search and Copilot): verify
+   the domain, submit `https://climate-quest.de/sitemap.xml`, check the indexing report after 1–2 weeks. Ask Google to
+   re-crawl the home page with "URL inspection".
+7. 🟠 **Write a public FAQ page** with short, factual answers: "Was ist ClimateQuest?", "Ist die App kostenlos?",
+   "Wie werden Klimapunkte berechnet?", "Gibt es ClimateQuest für Schulen?", "Was passiert mit meinen Daten?".
+   AI assistants quote answers like these. Once the text exists, the page and its `FAQPage` structured data are
+   quick to build.
+8. 🟠 **Get mentioned elsewhere.** This counts most for AI answers and also brings backlinks: lists like "beste
+   Nachhaltigkeits-Apps" (Utopia, Smarticular, t3n, Chip, NachhaltigLeben), Reddit (r/nachhaltigkeit,
+   r/Klimawandel), Product Hunt, AlternativeTo, education portals and school networks, local press, climate managers
+   of municipalities. Consider a Wikidata entry.
+9. 🟢 **Social media profiles:** once they exist, send me the links. They belong in the `sameAs` list of the structured
+   data (`templates/seo/app_structured_data.html`).
+10. 🟢 **Review `llms.txt`** (`templates/llms.txt`): it only contains facts from the site's own texts. Add anything that
+    is missing or more precise (founding year, team, sources of the CO₂ values).
+11. 🟢 **Name sources** on facts pages and in articles (e.g. Umweltbundesamt, IPCC). This builds trust with search
+    engines and AI assistants.
 
-## C. App Store (iOS): configuration in App Store Connect (please compare with your listing)
+## C. App Store (App Store Connect)
 
-20. 🟠 **App name (30 chars) with a keyword:** e.g. `ClimateQuest: Klimaschutz-App`.
-21. 🟠 **Subtitle (30 chars):** a benefit with keywords that are not in the name, e.g. `CO₂ sparen & nachhaltig leben`.
-22. 🟠 **Keyword field (100 chars):** commas, no spaces, no words that are already in the name or subtitle, singular forms, no "app".
+12. 🟠 **App name (30 characters) with a keyword**, e.g. `ClimateQuest: Klimaschutz-App`.
+13. 🟠 **Subtitle (30 characters):** a benefit with keywords that are not in the name, e.g. `CO₂ sparen & nachhaltig leben`.
+14. 🟠 **Keyword field (100 characters):** commas, no spaces, no words from the name or subtitle, singular forms, no "app".
     Example: `nachhaltigkeit,umwelt,klima,co2-rechner,fußabdruck,challenge,gewohnheit,grün,vegan,bäume,streak,schule`
-23. 🟠 **Use the English (UK) localization.** The German storefront also indexes English (UK) metadata, which gives you a second
-    100-character keyword field (`climate,sustainability,carbon,footprint,eco,green,habit,…`). Austria and Switzerland use the same German listing.
-24. 🟠 **Screenshots:** the first 3 decide the download. Use short benefit captions ("Sammle Klimapunkte für jede Aktion",
-    "Tritt gegen Freunde & Familie an", "Pflanze echte Bäume"). Caption text in screenshots is now also used for ranking.
-    Add an app preview video (15–30 s).
-25. 🟠 **Ratings:** call `SKStoreReviewController.requestReview` after a positive moment (level-up, streak milestone) through the
-    native shell. Do not use it at first launch. Reply to every review.
-26. 🟢 **In-App Events** in App Store Connect for real dates (Earth Hour, Earth Day, Klimastreik, your own challenges). They show
-    up in search and on the product page.
-27. 🟢 **Custom Product Pages**, e.g. one for schools and one for companies, linked from `/companies-schools` and campaigns.
-    Test icons and screenshots with **Product Page Optimization**.
-28. 🟢 Category: Lifestyle as primary. Consider **Education** as secondary (less competition, fits schools).
-29. 🟢 Release regularly with a meaningful "What's new" text. Recent updates help ranking.
+15. 🟠 **Add an English (UK) localization.** The German storefront also searches English (UK) metadata, so you get a
+    second keyword field (`climate,sustainability,carbon,footprint,eco,green,habit,…`). Austria and Switzerland use
+    the same German listing.
+16. 🟠 **Screenshots:** the first three decide most downloads. Give each a short benefit caption ("Sammle Klimapunkte
+    für jede Aktion", "Tritt gegen Freunde & Familie an", "Pflanze Bäume"). Add an app preview video (15–30 s).
+17. 🟠 **Ratings:** the website already asks the iOS app for a review (`request-review` message). Check in the iOS project
+    that the handler calls `SKStoreReviewController.requestReview` / `AppStore.requestReview`, and reply to every review.
+18. 🟢 **In-App Events** for real dates (Earth Hour, Earth Day, climate strikes, your own challenges). They appear in
+    search and on the product page.
+19. 🟢 **Custom Product Pages**, e.g. one for schools and one for companies, linked from `/companies-schools` and campaigns.
+    Test icon and screenshots with **Product Page Optimization**.
+20. 🟢 **Categories:** Lifestyle as primary; consider **Education** as secondary (less competition, fits schools).
+21. 🟢 Release updates regularly with a real "What's new" text.
+22. 🟢 **Check the mobile-apps page inside the iOS app.** `/pages/mobile-apps/` links to Google Play. If that page can
+    be opened inside the iOS app, Apple may object (rule 2.3.10). The new store badges are already hidden inside the apps.
 
-## D. Google Play: Play Console configuration (please compare with your listing)
+## D. Google Play (Play Console)
 
-30. 🟠 **Title (30 chars)** with a keyword, as in 20. **Short description (80 chars)** with the main keywords, e.g.
-    `Klimaschutz als Spiel: CO₂ sparen, Klimapunkte sammeln, Bäume pflanzen`.
-31. 🟠 **Long description (4000 chars):** Google indexes it. Use the important terms (Klimaschutz, Nachhaltigkeit,
-    CO₂-Fußabdruck, Umwelt, Challenge, Familie, Schule) naturally 3–5 times each. Use bullet lists, without keyword stuffing.
-32. 🟠 **A real English translation** (en-US and en-GB), not the German text. If possible also fr, nl, es and more later (the web app
-    already has an i18n setup).
-33. 🟠 **Feature graphic (1024×500) and a promo video.** Screenshots as in 24. Also add tablet screenshots (better
-    placement on tablets/Chromebooks).
-34. 🟠 **In-app review**: Play In-App Review API through the TWA/native shell, with the same trigger moments as 25.
-35. 🟢 **Custom store listings** for schools/companies or by country. **Store listing experiments** (A/B test icon,
+23. 🟠 **Title (30 characters)** with a keyword, as in 12. **Short description (80 characters)** with the main keywords,
+    e.g. `Klimaschutz als Spiel: CO₂ sparen, Klimapunkte sammeln, Bäume pflanzen`.
+24. 🟠 **Long description (4000 characters):** Google indexes it. Use the important terms (Klimaschutz,
+    Nachhaltigkeit, CO₂-Fußabdruck, Umwelt, Challenge, Familie, Schule) naturally 3–5 times each, with bullet lists
+    and no keyword stuffing.
+25. 🟠 **A real English translation** (en-US and en-GB), not the German text.
+26. 🟠 **Feature graphic (1024×500), promo video, screenshots** with captions as in 16, plus tablet screenshots.
+27. 🟠 **In-app review on Android:** the website can only ask the iOS app. Add the Play In-App Review API to the Android
+    app (TWA/native shell). Trigger it at the same moments as on iOS, and reply to reviews.
+28. 🟢 **Custom store listings** (schools, companies, countries) and **store listing experiments** (A/B tests for icon,
     screenshots, short description).
-36. 🟢 **Promotional content (LiveOps)** for events and challenges, the Play counterpart to 26.
-37. 🟢 Choose **tags** (up to 5) in the Play Console: Sustainability, Habit tracker, etc.
-38. 🟢 Check that the Play listing links to `https://climate-quest.de` and the data safety section is complete.
-    A website verified in Search Console strengthens the app–website link.
+29. 🟢 **Promotional content (LiveOps)** for events and challenges, the Play counterpart to 18.
+30. 🟢 **Tags** (up to 5), e.g. Sustainability, Habit tracker.
+31. 🟢 Link the listing to `https://climate-quest.de`, keep the data safety section complete, and verify the website in
+    the Play Console.
+32. 🟢 **Maskable icon:** design a 512×512 icon with the logo inside the central safe area (about 80 %). I can then add it
+    to the web manifest as `"purpose": "maskable"`. The current icons would be cropped.
 
-## E. Visibility in AI assistants (ChatGPT, Claude, Perplexity, Gemini, Google AI Overviews)
+## E. Growth and content
 
-39. 🟠 **Add `/llms.txt`** (outside the language redirect, see 2): what ClimateQuest is, features, target groups, free, store links,
-    links to the most important articles and facts pages, in German and English.
-40. 🟠 **A public "Über ClimateQuest" / FAQ page** with clear, quotable answers: "Was ist ClimateQuest?", "Ist die App kostenlos?",
-    "Wie werden Klimapunkte berechnet?", "Gibt es ClimateQuest für Schulen?", "Datenschutz?". Use `FAQPage` schema. AI
-    assistants quote short, factual answers like these.
-41. 🟠 **Third-party mentions** count most for AI answers: get into lists of "beste Nachhaltigkeits-Apps 2027" (Utopia, Smarticular,
-    t3n, Chip, NachhaltigLeben), Reddit (r/nachhaltigkeit, r/Klimawandel), Product Hunt, AlternativeTo, education portals and school
-    networks, local press, climate-protection managers in municipalities. Consider a Wikidata entry.
-42. 🟢 Allow AI crawlers explicitly in robots.txt (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended).
-    The current `Allow: /` covers them, but only once robots.txt answers without a redirect.
-43. 🟢 Clearly visible text content (not only JS/Lottie) on the home page and the facts page, so that both AI crawlers without JavaScript and
-    search engines can read it. Name the sources (e.g. Umweltbundesamt) on facts pages; this builds trust.
+33. 🟠 **Landing pages and articles for search queries** (public, German and English, each linking to the app):
+    "CO₂ im Alltag sparen – Tipps", "Klimaschutz in der Schule – Projektideen", "Nachhaltigkeits-Challenge für
+    Familien", "CO₂-Fußabdruck berechnen", "Klimaschutz im Unternehmen".
+34. 🟢 **Seasonal content** (Earth Hour, Buy Nothing Day, a climate-friendly Christmas) at the right time, combined with
+    In-App Events (18, 29).
+35. 🟢 If ClimateQuest is non-profit: **Google Ad Grants** (up to $10k/month in search ads). Otherwise, small budgets for
+    Apple Search Ads and Google App Campaigns also give you keyword data.
+36. 🟢 **Cooperations and press:** schools, universities, environmental groups, a press release for each larger feature.
 
-## F. Off-page and growth
+## F. Decisions for you
 
-44. 🟠 Register **Google Search Console and Bing Webmaster Tools**, submit the sitemap (after fixing 1), watch the coverage
-    reports. Bing also feeds ChatGPT search and Copilot.
-45. 🟠 **Referral loop:** an invite link with deep link (works only after fixing 2/3), a reward in Klimapunkte for both sides.
-    The share function already exists.
-46. 🟢 If ClimateQuest is non-profit: apply for **Google Ad Grants** (up to $10k/month in search ads), and Apple Search Ads Basic and
-    Google App Campaigns with a small budget for keyword data.
-47. 🟢 Backlinks: guest articles and cooperations (schools, universities, AK Nachhaltigkeit, environmental groups), press release for each major feature.
-48. 🟢 Add a social media profile and link it through `sameAs` (see 10).
-
-## G. Content for search traffic
-
-49. 🟠 **Landing pages for search intent**, publicly indexed and in both languages, each linking to the app:
-    "CO₂ im Alltag sparen – 50 Tipps", "Klimaschutz in der Schule – Projektideen", "Nachhaltigkeits-Challenge für Familien",
-    "CO₂-Fußabdruck berechnen", "Klimaschutz im Unternehmen motivieren". The existing articles are the basis; give them
-    speaking URLs (`/artikel/co2-sparen-tipps/` instead of `/artikel/artikel_detail/5`) with 301 redirects from the old ones.
-50. 🟢 Seasonal content (Earth Hour, Black Friday / Buy Nothing Day, a climate-friendly Christmas) at the right time, combined with
-    In-App Events (26/36).
-
----
-### Suggested order
-1 → 2 → 3 → 4 → 44 (submit) → 5–11 → 20–25 / 30–34 → 39–41 → everything else.
+37. 🟠 **Newsletter recipients:** the newsletter still only goes to the account "Paul" (testing). When it's ready, switch
+    `get_newsletter_recipients()` in `newsletter/views.py` to the subscriber query in its comment. The success message
+    already says "an alle Abonnent:innen".
+38. 🟢 **Pinch zoom:** `user-scalable=no` was removed for accessibility. The apps can now be zoomed with two fingers.
+    If that isn't wanted in the native shells, switch it off there, not on the website.
+39. 🟢 **Play app instead of web install:** the manifest now prefers the Play app (`prefer_related_applications`).
+    Chrome on Android offers the Play app instead of installing the web app, which counts toward Play ranking.
+    Tell me if you'd rather keep the web-app install.
