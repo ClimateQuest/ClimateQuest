@@ -525,3 +525,23 @@ def test_add_company_command_errors(worldwide, tmp_path):
     with pytest.raises(ValueError, match="Duplicate member names found: a"):
         call_command("add_company_without_user_family_relationship", str(source))
     assert not User.objects.filter(username="a").exists()
+
+
+def test_web_push_subscription_is_saved_at_its_fixed_address(make_user):
+    # register_sw.js POSTs to /webpush/save_information without a language prefix. A redirect would turn
+    # the POST into a GET, which the view rejects, so no subscription would ever be stored.
+    import json
+
+    from django.test import Client
+    from webpush.models import PushInformation
+
+    client = Client()
+    client.force_login(make_user("pushuser"))
+    data = {
+        "status_type": "subscribe",
+        "subscription": {"endpoint": "https://push.example/abc", "keys": {"auth": "a", "p256dh": "p"}},
+        "browser": "chrome",
+    }
+    response = client.post("/webpush/save_information", json.dumps(data), content_type="application/json")
+    assert response.status_code == 201
+    assert PushInformation.objects.filter(user__username="pushuser").exists()

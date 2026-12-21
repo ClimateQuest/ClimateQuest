@@ -14,15 +14,16 @@ logger = logging.getLogger(__name__)
 SUPPORTED_LANGUAGE_CODES: tuple[str, ...] = ("de", "en")
 DEFAULT_LANGUAGE_CODE: str = "en"
 LANGUAGE_PREFIX_PATTERN = re.compile(r"^/(de|en)(/.*|$)")
-# Files that crawlers, app stores and browsers fetch at a fixed address. They must answer directly:
-# Apple (AASA), Android (assetlinks) and service workers reject redirects, and robots.txt/sitemap.xml
-# are expected at the root.
+# Addresses that crawlers, app stores, browsers and scripts call without a language prefix. They must answer
+# directly: Apple (AASA), Android (assetlinks) and service workers reject redirects, robots.txt/sitemap.xml
+# are expected at the root, and a redirect turns the web-push POST into a GET that the view rejects.
 FIXED_ADDRESS_PATHS: tuple[str, ...] = (
     "/robots.txt",
     "/sitemap.xml",
     "/sw.js",
     "/apple-app-site-association",
     "/.well-known/",
+    "/webpush/",
 )
 EXCLUDED_PATH_PREFIXES: tuple[str, ...] = (
     *(prefix for prefix in (settings.STATIC_URL, settings.MEDIA_URL) if prefix),
