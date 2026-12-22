@@ -46,8 +46,6 @@ are escaped in notifications, the newsletter view checks `is_staff`).
   written from the code; the legal assessment (especially § 25 Abs. 2 Nr. 2 TDDDG for the service worker and
   `messages` cookie, the third-country statement for Mozilla, Art. 6 Abs. 1 lit. c for the consent record) needs
   review by a lawyer or data protection officer. <!-- needs legal sign-off -->
-- The consent stored in localStorage never expires; supervisory authorities expect asking again after a reasonable
-  time (often 6-12 months). <!-- needs product decision -->
 
 ## Fixed
 - [x] aktionen/templates/add.html, users/templates/action_detail.html - action picker broke on translated texts with
