@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 11:14+0100\n"
+"POT-Creation-Date: 2026-12-22 13:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: aktionen/templates/add.html:6
+#: aktionen/templates/add.html:7
 msgid ""
 "Erstelle eine neue Aktion bei ClimateQuest, um Klimapunkte zu sammeln und "
 "dich mit anderen Nutzern zu vergleichen."
@@ -25,30 +25,30 @@ msgstr ""
 "Create a new action on ClimateQuest to collect climate points and compare "
 "yourself with other users."
 
-#: aktionen/templates/add.html:11 aktionen/templates/add.html:17
+#: aktionen/templates/add.html:12 aktionen/templates/add.html:18
 msgid "Aktion hinzufügen"
 msgstr "Add Action"
 
-#: aktionen/templates/add.html:27
+#: aktionen/templates/add.html:30
 msgid "Tour starten"
 msgstr "Start tour"
 
-#: aktionen/templates/add.html:33
+#: aktionen/templates/add.html:36
 msgid ""
 "Bitte gib bei Aktionen, die länger als einen Tag gedauert haben, das "
 "Enddatum an."
 msgstr ""
 "Please provide the end date for actions that lasted longer than one day."
 
-#: aktionen/templates/add.html:53
+#: aktionen/templates/add.html:56
 msgid "Ausgewähltes Element:"
 msgstr "Selected Item:"
 
-#: aktionen/templates/add.html:58
+#: aktionen/templates/add.html:61
 msgid "Element auswählen"
 msgstr "Select Item"
 
-#: aktionen/templates/add.html:69
+#: aktionen/templates/add.html:72
 msgid ""
 "Öffne die Einstellungen, um anzugeben, wie oft (z.B. kannst du bei der "
 "Aktion <i>1 Kilometer Fahrrad statt Auto fahren</i> 5 Kilometer angeben, "
@@ -61,31 +61,31 @@ msgstr ""
 "kilometers) and when you performed this action (e.g., yesterday). You can "
 "also add a description (e.g., commute to school)."
 
-#: aktionen/templates/add.html:71
+#: aktionen/templates/add.html:74
 msgid "Erweiterte Einstellungen"
 msgstr "Advanced Settings"
 
-#: aktionen/templates/add.html:82
+#: aktionen/templates/add.html:85
 msgid "Beschreibung:"
 msgstr "Description:"
 
-#: aktionen/templates/add.html:84
+#: aktionen/templates/add.html:87
 msgid "Optional"
 msgstr "Optional"
 
-#: aktionen/templates/add.html:88
+#: aktionen/templates/add.html:91
 msgid "Menge:"
 msgstr "Quantity:"
 
-#: aktionen/templates/add.html:89
+#: aktionen/templates/add.html:92
 msgid "Bitte verwenden Sie keinen 1000-Seperator"
 msgstr "Please do not use a 1000 separator"
 
-#: aktionen/templates/add.html:94
+#: aktionen/templates/add.html:97
 msgid "Datum:"
 msgstr "Date:"
 
-#: aktionen/templates/add.html:104
+#: aktionen/templates/add.html:107
 #, python-format
 msgid ""
 "Ich\n"
@@ -98,38 +98,64 @@ msgstr ""
 "I confirm that all information is true and complies with the <a "
 "href=\"%(nutzungsbedingungen_url)s\">Terms of Use</a>."
 
-#: aktionen/templates/add.html:111
+#: aktionen/templates/add.html:114
 msgid "Hinzufügen"
 msgstr "Add"
 
-#: aktionen/templates/add.html:119
+#: aktionen/templates/add.html:122
 msgid "Kategorien"
 msgstr "Categories"
 
-#: aktionen/templates/add.html:134
+#: aktionen/templates/add.html:137
 msgid "Zurück"
 msgstr "Back"
 
-#: aktionen/templates/add.html:365
+#: aktionen/templates/add.html:368
 msgid "Wähle eine Aktion aus:"
 msgstr "Choose an action:"
 
-#: aktionen/templates/add.html:445
+#: aktionen/templates/add.html:448
 msgid "Quelle:"
 msgstr "Source:"
 
-#: aktionen/templates/add.html:446
+#: aktionen/templates/add.html:449
 msgid "Kategorie:"
 msgstr "Category:"
 
-#: aktionen/templates/add.html:449
+#: aktionen/templates/add.html:452
 #, python-format
 msgid "Klimapunkte pro %(unit)s: %(points)s"
 msgstr "Climate points per %(unit)s: %(points)s"
 
-#: aktionen/templates/add.html:486
+#: aktionen/templates/add.html:489
 msgid "Insgesamt durch diese Aktion gewonnene Klimapunkte:"
 msgstr "Total climate points earned through this action:"
+
+#: aktionen/templates/bonus_event_banner.html:5
+msgid "Noch verbleibende Zeit:"
+msgstr "Time remaining:"
+
+#: aktionen/templates/bonus_event_banner.html:7
+msgid "Tage"
+msgstr "days"
+
+#: aktionen/templates/bonus_event_banner.html:7
+msgid "Stunden"
+msgstr "hours"
+
+#: aktionen/templates/bonus_event_banner.html:7
+msgid "Minuten"
+msgstr "minutes"
+
+#: aktionen/templates/bonus_event_banner.html:7
+msgid "Sekunden"
+msgstr "seconds"
+
+#: aktionen/templates/bonus_event_banner.html:14
+msgid "Bis %(end)s zählt jede Aktion, die du hinzufügst, %(factor)s-fach!"
+msgstr ""
+"<strong>%(name)s:</strong> Until %(end)s, every action you add counts "
+"%(factor)s times!"
 
 #: aktionen/templates/track.html:5
 msgid "Tracke deine Aktionen automatisch!"
@@ -216,27 +242,3 @@ msgstr ""
 #: aktionen/views.py:18
 msgid "Eingetragen vom ClimateQuest Tracking Service"
 msgstr "Added by the ClimateQuest Tracking Service"
-
-#: aktionen/templates/bonus_event_banner.html:5
-msgid "<strong>%(name)s:</strong> Bis %(end)s zählt jede Aktion, die du hinzufügst, %(factor)s-fach!"
-msgstr "<strong>%(name)s:</strong> Until %(end)s, every action you add counts %(factor)s times!"
-
-#: home/templates/dashboard.html:1
-msgid "Noch verbleibende Zeit:"
-msgstr "Time remaining:"
-
-#: aktionen/templates/bonus_event_countdown.html:15
-msgid "Tage"
-msgstr "days"
-
-#: aktionen/templates/bonus_event_countdown.html:16
-msgid "Stunden"
-msgstr "hours"
-
-#: aktionen/templates/bonus_event_countdown.html:17
-msgid "Minuten"
-msgstr "minutes"
-
-#: aktionen/templates/bonus_event_countdown.html:18
-msgid "Sekunden"
-msgstr "seconds"

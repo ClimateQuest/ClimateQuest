@@ -29,6 +29,8 @@
 
     <p>{% blocktrans with username=user.username %}Willkommen, {{ username }}!{% endblocktrans %}</p>
 
+    {% include "bonus_event_banner.html" %}
+
     {% if user.usererweitert.mail_verified == False and user.email != '' %}
         <p>{% blocktrans %}Bitte bestätige deine E-Mail-Adresse, um alle Funktionen nutzen zu können. Falls du keine
             Verifizierungsmail erhalten hast,{% endblocktrans %} <a
@@ -432,8 +434,6 @@
     </div>
     <hr>
 
-    {% include "bonus_event_countdown.html" %}
-
     <h2>{% trans "Klimapunkte" %}</h2>
     <p data-tg-order="0"
        data-tg-tour="{% trans 'Die <b>Klimapunkte</b> geben an, wie viele Klimapunkte du insgesamt bereits gesammelt hast.' %}">
@@ -442,6 +442,16 @@
             gesammelt.{% endblocktrans %}</p>
     <a href="{% url 'klimapunkte_me' %}" class="redirect-link ">
         <span>{% trans "Zu den Klimapunkten" %}</span>
+        <span class="redirect-link-icon">→</span>
+    </a>
+    <hr>
+
+    <h2>{% trans "Level" %}</h2>
+    <p data-tg-order="0"
+       data-tg-tour="{% trans 'Je nachdem, wie viele Klimapunkte du bereits insgesamt gesammelt hast, besitzt du ein anderes <b>Level</b>.' %}">{% trans "Du bist im Level" %}
+        {{ level.description }}.</p>
+    <a href="{% url 'level_me' %}" class="redirect-link ">
+        <span>{% trans "Zu den Levels" %}</span>
         <span class="redirect-link-icon">→</span>
     </a>
     <hr>
@@ -470,14 +480,4 @@
                 });
         });
     </script>
-    <hr>
-
-    <h2>{% trans "Level" %}</h2>
-    <p data-tg-order="0"
-       data-tg-tour="{% trans 'Je nachdem, wie viele Klimapunkte du bereits insgesamt gesammelt hast, besitzt du ein anderes <b>Level</b>.' %}">{% trans "Du bist im Level" %}
-        {{ level.description }}.</p>
-    <a href="{% url 'level_me' %}" class="redirect-link ">
-        <span>{% trans "Zu den Levels" %}</span>
-        <span class="redirect-link-icon">→</span>
-    </a>
 {% endblock %}

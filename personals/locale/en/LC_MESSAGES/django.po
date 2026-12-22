@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 11:14+0100\n"
+"POT-Creation-Date: 2026-12-22 13:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: personals/referrals.py:19
+#, python-brace-format
+msgid ""
+"Dein Freund hat sich bei ClimateQuest registriert. Dafür erhältst du "
+"{points} Klimapunkte!"
+msgstr ""
+"Your friend has registered at ClimateQuest. You receive {points} climate "
+"points for it!"
 
 #: personals/templates/credit_view.html:4
 msgid "Sieh dir all deine Credits bei ClimateQuest an!"
@@ -598,11 +607,11 @@ msgstr "%(category)s: %(points)s pts"
 msgid "Summe: %(points)s Pkt."
 msgstr "Total: %(points)s pts"
 
-#: personals/views.py:61
+#: personals/views.py:62
 msgid "ClimateQuest - dein Aktivierungslink ist da!"
 msgstr "ClimateQuest - your activation link is here!"
 
-#: personals/views.py:64
+#: personals/views.py:65
 #, python-brace-format
 msgid ""
 "User {username}, mit dem / der du zusammen in einer Family warst, hat den "
@@ -612,7 +621,7 @@ msgstr ""
 "User {username}, who you were in a family with, has deleted their account. "
 "Messages sent by {username} will be deleted as well."
 
-#: personals/views.py:68
+#: personals/views.py:69
 #, python-brace-format
 msgid ""
 "User {username}, mit dem / der du zusammen in einer Community warst, hat den "
@@ -622,7 +631,7 @@ msgstr ""
 "User {username}, who you were in a community with, has deleted their "
 "account. Messages sent by {username} will be deleted as well."
 
-#: personals/views.py:92
+#: personals/views.py:93
 #, python-format
 msgid ""
 "Bitte klick auf den folgenden Link, um deine E-Mail-Adresse zu verifizieren: "
@@ -631,7 +640,7 @@ msgstr ""
 "Please click the following link to verify your email address: "
 "%(activation_link)s"
 
-#: personals/views.py:192
+#: personals/views.py:194
 msgid ""
 "Fehler beim E-Mail-Versand. Probiere die Registrierung ohne E-Mail und füge "
 "deine E-Mail-Adresse später in den Einstellungen hinzu."
@@ -639,15 +648,15 @@ msgstr ""
 "Error sending email. Try registering without email and add your email "
 "address later in the settings."
 
-#: personals/views.py:223
+#: personals/views.py:225
 msgid "Fehler beim E-Mail-Versand. Probiere es später erneut."
 msgstr "Error sending email. Please try again later."
 
-#: personals/views.py:419
+#: personals/views.py:421
 msgid "ClimateQuest - Passwort Reset"
 msgstr "ClimateQuest - Password reset"
 
-#: personals/views.py:421
+#: personals/views.py:423
 #, python-format
 msgid ""
 "Wir haben dir ein neues, zufällig generiertes Passwort erstellt: "
@@ -662,8 +671,3 @@ msgstr ""
 " Log in with it and your username <b>%(username)s</b> <a href=\"https://"
 "climate-quest.de/personals/login/\">here</a> and change your password as "
 "soon as possible under \"edit profile\" for security reasons."
-
-#: personals/referrals.py:16
-#, python-brace-format
-msgid "Dein Freund hat sich bei ClimateQuest registriert. Dafür erhältst du {points} Klimapunkte!"
-msgstr "Your friend has registered at ClimateQuest. You receive {points} climate points for it!"

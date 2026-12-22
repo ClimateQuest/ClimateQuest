@@ -1,8 +1,76 @@
 {% load i18n %}{% load l10n %}
 {% if bonus_event %}
-    <p class="bonus-event-banner">
-        {% blocktrans with name=bonus_event.name factor=bonus_event.multiplier|stringformat:"g" end=bonus_event.end|date:"DATETIME_FORMAT" %}Bis {{ end }} zählt jede Aktion, die du hinzufügst, {{ factor }}-fach!{% endblocktrans %}
-        <br>
-        {{ bonus_event.text }}
-    </p>
+    <section class="bonus-event-banner" aria-label="{{ bonus_event.name }}">
+        <div class="flip-clock" id="bonus-event-countdown" data-end="{{ bonus_event.end.isoformat }}" role="timer"
+             aria-label="{% trans 'Noch verbleibende Zeit:' %}">
+            {# Order matters: the script fills days, hours, minutes and seconds in this order. #}
+            {% trans "Tage" as days %}{% trans "Stunden" as hours %}{% trans "Minuten" as minutes %}{% trans "Sekunden" as seconds %}
+            <div class="flip-unit"><span class="flip-card" aria-hidden="true"></span><span class="flip-label">{{ days }}</span></div>
+            <div class="flip-unit"><span class="flip-card" aria-hidden="true"></span><span class="flip-label">{{ hours }}</span></div>
+            <div class="flip-unit"><span class="flip-card" aria-hidden="true"></span><span class="flip-label">{{ minutes }}</span></div>
+            <div class="flip-unit"><span class="flip-card" aria-hidden="true"></span><span class="flip-label">{{ seconds }}</span></div>
+        </div>
+        <p>
+            {% blocktrans with name=bonus_event.name factor=bonus_event.multiplier|stringformat:"g" end=bonus_event.end|date:"DATETIME_FORMAT" %}Bis {{ end }} zählt jede Aktion, die du hinzufügst, {{ factor }}-fach!{% endblocktrans %}
+            <br>
+            {{ bonus_event.text }}
+        </p>
+    </section>
+    <script nonce="{{ request.csp_script_nonce }}">
+        (function () {
+            const clock = document.getElementById('bonus-event-countdown');
+            const end = Date.parse(clock.dataset.end);
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const cards = Array.from(clock.querySelectorAll('.flip-card'), (card) => {
+                // Static top and bottom half, plus the two halves of the page that turns over.
+                const halves = ['top', 'bottom', 'top flip-fold', 'bottom flip-unfold'].map((names) => {
+                    const half = document.createElement('span');
+                    half.className = 'flip-half flip-' + names;
+                    half.appendChild(document.createElement('b'));
+                    card.appendChild(half);
+                    return half.firstChild;
+                });
+                card.addEventListener('animationend', (event) => {
+                    if (event.target.classList.contains('flip-unfold')) {
+                        halves[1].textContent = card.dataset.value;
+                        card.classList.remove('flipping');
+                    }
+                });
+                return {card, halves};
+            });
+
+            function show({card, halves}, number) {
+                const value = String(number).padStart(2, '0');
+                const previous = card.dataset.value;
+                if (value === previous) {
+                    return;
+                }
+                card.dataset.value = value;
+                card.classList.remove('flipping');
+                const [top, bottom, fold, unfold] = halves;
+                top.textContent = unfold.textContent = value;
+                fold.textContent = previous ?? value;
+                const animate = previous !== undefined && !reducedMotion.matches;
+                bottom.textContent = animate ? previous : value;
+                if (!animate) {
+                    return;
+                }
+                void card.offsetWidth; // restarts the animation
+                card.classList.add('flipping');
+            }
+
+            function tick() {
+                const left = Math.max(0, Math.floor((end - Date.now()) / 1000));
+                [left / 86400, left / 3600 % 24, left / 60 % 60, left % 60]
+                    .forEach((number, index) => show(cards[index], Math.floor(number)));
+                if (left === 0) {
+                    clock.closest('.bonus-event-banner').hidden = true;
+                    clearInterval(timer);
+                }
+            }
+
+            const timer = setInterval(tick, 1000);
+            tick();
+        })();
+    </script>
 {% endif %}

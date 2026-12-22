@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 11:14+0100\n"
+"POT-Creation-Date: 2026-12-22 13:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -136,7 +136,7 @@ msgstr ""
 "You have already reached the highest level: %(level)s <span "
 "class=\"emoji\">&#x1F973;</span>"
 
-#: utils/functions.py:516
+#: utils/functions.py:518
 msgid ""
 "Beim Erstellen einer Benachrichtigung an das Gerät ist ein Fehler "
 "aufgetreten."

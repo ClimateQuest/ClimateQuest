@@ -228,11 +228,116 @@ main {
 }
 
 .bonus-event-banner {
-    padding: 0.75rem 1rem;
+    padding: 1.25rem 1rem 0.25rem;
     border: 1px solid var(--color-primary);
-    border-radius: 8px;
+    border-radius: 12px;
     background: var(--color-primary-light);
     margin-bottom: 1rem;
+    text-align: center;
+}
+
+/* Flip countdown: every number is a calendar page whose top half turns over when it changes. */
+.flip-clock {
+    display: flex;
+    justify-content: center;
+    gap: clamp(0.4rem, 2vw, 1rem);
+}
+
+.flip-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.flip-card {
+    position: relative;
+    display: block;
+    width: clamp(3.4rem, 17vw, 4.8rem);
+    height: 4.4rem;
+    margin-top: 0.75rem;
+    perspective: 16rem;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+/* Binding strip of the calendar with its two rings */
+.flip-card::before {
+    content: "";
+    position: absolute;
+    inset: -0.75rem 0 auto;
+    height: 0.75rem;
+    border-radius: 8px 8px 0 0;
+    background: radial-gradient(circle at 25% 50%, var(--color-white) 0.16rem, transparent 0.2rem),
+    radial-gradient(circle at 75% 50%, var(--color-white) 0.16rem, transparent 0.2rem),
+    var(--color-primary);
+}
+
+.flip-half {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    overflow: hidden;
+    backface-visibility: hidden;
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.flip-half b {
+    display: block;
+    font-size: 2rem;
+    line-height: 4.4rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.flip-top {
+    top: 0;
+    border-bottom: 1px solid var(--color-divider);
+    transform-origin: bottom;
+}
+
+.flip-bottom {
+    bottom: 0;
+    border-radius: 0 0 8px 8px;
+    transform-origin: top;
+}
+
+.flip-bottom b {
+    margin-top: -2.2rem;
+}
+
+.flip-fold,
+.flip-unfold {
+    display: none;
+}
+
+.flipping .flip-fold {
+    display: block;
+    animation: flip-fold 0.3s ease-in both;
+}
+
+.flipping .flip-unfold {
+    display: block;
+    animation: flip-unfold 0.3s ease-out 0.3s both;
+}
+
+@keyframes flip-fold {
+    to {
+        transform: rotateX(-90deg);
+    }
+}
+
+@keyframes flip-unfold {
+    from {
+        transform: rotateX(90deg);
+    }
+}
+
+.flip-label {
+    font-size: 0.75rem;
+    color: var(--color-text-soft);
 }
 
 .me-btn {
