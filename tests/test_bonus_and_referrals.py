@@ -155,7 +155,7 @@ def test_referral_code_of_deleted_user(make_user):
 
 def test_register_via_invitation_rewards_the_inviter(client, user, worldwide, recaptcha_ok):
     client.get(referral_path(user))
-    assert client.session[REFERRAL_SESSION_KEY] == referral_code(user)
+    assert referrer_from_code(client.session[REFERRAL_SESSION_KEY]) == user
     client.post("/personals/register/", register_data())
     newbie = User.objects.get(username="newbie")
     user.usererweitert.refresh_from_db()
@@ -189,7 +189,7 @@ def test_forged_invitation_is_ignored(client, user, worldwide, recaptcha_ok):
 def test_failed_registration_keeps_the_invitation(client, user, worldwide, recaptcha_ok):
     client.get(referral_path(user))
     client.post("/personals/register/", register_data(username=""))
-    assert client.session[REFERRAL_SESSION_KEY] == referral_code(user)
+    assert referrer_from_code(client.session[REFERRAL_SESSION_KEY]) == user
 
 
 def test_deleted_inviter_between_visit_and_registration(client, make_user, worldwide, recaptcha_ok):

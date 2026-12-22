@@ -154,7 +154,7 @@ msgstr "seconds"
 #: aktionen/templates/bonus_event_banner.html:14
 msgid "Bis %(end)s zählt jede Aktion, die du hinzufügst, %(factor)s-fach!"
 msgstr ""
-"<strong>%(name)s:</strong> Until %(end)s, every action you add counts "
+"Until %(end)s, every action you add counts "
 "%(factor)s times!"
 
 #: aktionen/templates/track.html:5
