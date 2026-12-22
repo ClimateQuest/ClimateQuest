@@ -449,6 +449,84 @@
     document.addEventListener("DOMContentLoaded", removeHoverStyles);
 
     const quillEditors = new Map();
+    const quillHtmlModes = new Map();
+
+    // Must mirror ALLOWED_TAGS / ALLOWED_ATTRIBUTES of clean_html (utils/functions.py).
+    const ALLOWED_HTML_TAGS = ["p", "strong", "em", "u", "ol", "ul", "li", "a", "br", "h1", "h2"];
+    const ALLOWED_HTML_ATTRIBUTES = {a: ["href", "target", "rel"]};
+
+    function findDisallowedHtml(html) {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const found = new Set();
+        doc.body.querySelectorAll("*").forEach((node) => {
+            const tag = node.tagName.toLowerCase();
+            if (!ALLOWED_HTML_TAGS.includes(tag)) {
+                found.add("<" + tag + ">");
+                return;
+            }
+            const allowedAttrs = ALLOWED_HTML_ATTRIBUTES[tag] || [];
+            Array.from(node.attributes).forEach((attr) => {
+                if (!allowedAttrs.includes(attr.name)) found.add(tag + "[" + attr.name + "]");
+            });
+        });
+        // Scripts/styles also inside head are parsed out of body, so check the raw text as well.
+        doc.head.querySelectorAll("*").forEach((node) => found.add("<" + node.tagName.toLowerCase() + ">"));
+        return Array.from(found);
+    }
+
+    function setupHtmlToggle(el, quill) {
+        const toolbar = quill.getModule('toolbar').container;
+        const group = document.createElement("span");
+        group.className = "ql-formats";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "</>";
+        button.title = "{% trans 'HTML-Ansicht umschalten' as t %}{{ t|escapejs }}";
+        button.setAttribute("aria-label", button.title);
+        button.setAttribute("aria-pressed", "false");
+        group.appendChild(button);
+        toolbar.appendChild(group);
+
+        const textarea = document.createElement("textarea");
+        textarea.className = "quill-html-source";
+        textarea.hidden = true;
+        textarea.spellcheck = false;
+        textarea.setAttribute("aria-label", button.title);
+        const warning = document.createElement("div");
+        warning.className = "quill-html-warning";
+        warning.setAttribute("role", "alert");
+        warning.hidden = true;
+        // Inserted before the editor: the hidden input must stay its next sibling.
+        el.parentNode.insertBefore(textarea, el);
+        el.parentNode.insertBefore(warning, el);
+
+        const checkHtml = () => {
+            const bad = findDisallowedHtml(textarea.value);
+            warning.hidden = bad.length === 0;
+            warning.textContent = bad.length
+                ? "{% trans 'Warnung: Nicht erlaubte HTML-Elemente werden beim Speichern entfernt:' as t %}{{ t|escapejs }} " + bad.join(", ")
+                : "";
+        };
+        textarea.addEventListener("input", checkHtml);
+
+        button.addEventListener("click", () => {
+            const htmlMode = !quillHtmlModes.has(el);
+            if (htmlMode) {
+                textarea.value = quill.root.innerHTML;
+                quillHtmlModes.set(el, textarea);
+                el.hidden = true;
+                textarea.hidden = false;
+                checkHtml();
+            } else {
+                quill.clipboard.dangerouslyPasteHTML(textarea.value);
+                quillHtmlModes.delete(el);
+                el.hidden = false;
+                textarea.hidden = true;
+                warning.hidden = true;
+            }
+            button.setAttribute("aria-pressed", String(htmlMode));
+        });
+    }
 
     function initializeQuill() {
         const editors = document.querySelectorAll('.content_editor');
@@ -480,6 +558,7 @@
                 });
 
                 quillEditors.set(el, quill);
+                setupHtmlToggle(el, quill);
             });
         };
     }
@@ -1164,7 +1243,8 @@
                 return;
             }
 
-            const content = quill.root.innerHTML;
+            const htmlTextarea = quillHtmlModes.get(editorEl);
+            const content = htmlTextarea ? htmlTextarea.value : quill.root.innerHTML;
 
             // Hidden Input direkt NACH dem Editor finden
             const hiddenInput = editorEl.nextElementSibling;
