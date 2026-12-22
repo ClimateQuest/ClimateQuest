@@ -480,7 +480,11 @@
         group.className = "ql-formats";
         const button = document.createElement("button");
         button.type = "button";
-        button.textContent = "</>";
+        // Same SVG structure as Quill's own icons, so colour, hover and active styles apply.
+        button.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true">'
+            + '<polyline class="ql-even ql-stroke" points="5 7 3 9 5 11"></polyline>'
+            + '<polyline class="ql-even ql-stroke" points="13 7 15 9 13 11"></polyline>'
+            + '<line class="ql-stroke" x1="10" x2="8" y1="5" y2="13"></line></svg>';
         button.title = "{% trans 'HTML-Ansicht umschalten' as t %}{{ t|escapejs }}";
         button.setAttribute("aria-label", button.title);
         button.setAttribute("aria-pressed", "false");
@@ -525,6 +529,7 @@
                 warning.hidden = true;
             }
             button.setAttribute("aria-pressed", String(htmlMode));
+            button.classList.toggle("ql-active", htmlMode);
         });
     }
 
