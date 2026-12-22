@@ -1,6 +1,8 @@
 {% load i18n %}{% load l10n %}
 {% if bonus_event %}
-    <p class="info-message bonus-event-banner">
-        {% blocktrans with name=bonus_event.name factor=bonus_event.multiplier|unlocalize end=bonus_event.end|date:"DATETIME_FORMAT" %}<strong>{{ name }}:</strong> Bis {{ end }} zählt jede Aktion, die du hinzufügst, {{ factor }}-fach!{% endblocktrans %}
+    <p class="bonus-event-banner">
+        {% blocktrans with name=bonus_event.name factor=bonus_event.multiplier|stringformat:"g" end=bonus_event.end|date:"DATETIME_FORMAT" %}Bis {{ end }} zählt jede Aktion, die du hinzufügst, {{ factor }}-fach!{% endblocktrans %}
+        <br>
+        {{ bonus_event.text }}
     </p>
 {% endif %}
