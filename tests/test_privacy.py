@@ -24,6 +24,7 @@ DOCUMENTED_STORAGE = [
     "messages",
     TIME_ZONE_COOKIE,
     "cookieConsent",
+    "cookieConsentSavedAt",
     "cq-christmas",
     "push-subscription-synced",
 ]

@@ -14,27 +14,6 @@ class MySocialAccountAdapter(DefaultSocialAccountAdapter):
         email = sociallogin.account.extra_data.get("email")
         return email if email else ""
 
-    def _extract_name(self, sociallogin):
-        data = sociallogin.account.extra_data
-
-        # Apple: "name" kommt nur beim ersten Login
-        if "name" in data and isinstance(data["name"], dict):
-            full_name = f"{data['name'].get('firstName', '')} {data['name'].get('lastName', '')}".strip()
-            if full_name:
-                return full_name
-
-        # Google
-        given = data.get("given_name")
-        family = data.get("family_name")
-        if given or family:
-            return f"{given or ''} {family or ''}".strip()
-
-        # GitHub & andere
-        if isinstance(data.get("name"), str) and data["name"]:
-            return data["name"]
-
-        return None
-
     def _generate_uuid_username(self):
         return f"user-{uuid.uuid4().hex[:12]}"
 

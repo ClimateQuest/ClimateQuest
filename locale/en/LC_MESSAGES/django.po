@@ -541,9 +541,3 @@ msgstr "Register via your Google account."
 #: templates/socialaccount/signup.html:10
 msgid "Registrieren über Google"
 msgstr "Register via Google"
-
-#~ msgid "Mobile Apps"
-#~ msgstr "Mobile apps"
-
-#~ msgid "Für Schulen und Unternehmen"
-#~ msgstr "For schools and companies"

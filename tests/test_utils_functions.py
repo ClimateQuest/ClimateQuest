@@ -430,6 +430,8 @@ def test_send_push(user):
         send.assert_called_once()
     with mock.patch("utils.functions.send_user_notification", side_effect=TypeError):
         assert fn.send_push("hi", user) == 500
+    with mock.patch("utils.functions.send_user_notification", side_effect=AttributeError):
+        assert fn.send_push("hi", user) == 500
 
 
 def test_send_ios_push(settings, tmp_path):
