@@ -556,4 +556,9 @@ def send_push(benachrichtigung, user, url="/benachrichtigungen/", head=None):
         )
     except TypeError:
         return 500
+    except Exception:
+        # django-webpush crashes with AttributeError when the push service gives no HTTP response
+        # (network error, bad VAPID setup); a failed push must never break the calling request.
+        logger.warning("Web push to user %s failed", getattr(user, "pk", user), exc_info=True)
+        return 500
     return 200

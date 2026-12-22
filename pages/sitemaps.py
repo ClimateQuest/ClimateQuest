@@ -22,3 +22,14 @@ class AknachhaltigkeitSitemap(Sitemap):
 
     def location(self, item):
         return reverse(item)
+
+
+class FactsSitemap(Sitemap):
+    changefreq = "monthly"
+    priority = 0.8
+
+    def items(self):
+        return ["facts"]
+
+    def location(self, item):
+        return reverse(item)

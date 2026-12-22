@@ -1,10 +1,29 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block meta %}
-    <meta name="description"
-          content="{% blocktrans with name=event.name %}Details und Teilnahmeoptionen für das Event {{ name }} bei ClimateQuest ansehen. Stelle Fragen und werde Teil des Events.{% endblocktrans %}">
+    <meta name="description" content="{{ event.description|striptags|truncatechars:155 }}">
 {% endblock %}
 {% block title %}{% blocktrans with name=event.name %}Event {{ name }}{% endblocktrans %}{% endblock %}
+{% block social %}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ event.name }}">
+    <meta property="og:description" content="{{ event.description|striptags|truncatechars:155 }}">
+{% endblock %}
+{% block structured_data %}
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Event",
+          "name": "{{ event.name|escapejs }}",
+          "description": "{{ event.description|striptags|truncatechars:300|escapejs }}",
+          "startDate": "{{ event.date_time|date:'c' }}",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "location": {"@type": "Place", "name": "{{ event.adress|escapejs }}", "address": "{{ event.adress|escapejs }}"},
+          "organizer": {"@type": "Organization", "name": "ClimateQuest", "url": "https://climate-quest.de/"},
+          "url": "{{ canonical_url }}"
+        }
+    </script>
+{% endblock %}
 
 {% block content %}
 

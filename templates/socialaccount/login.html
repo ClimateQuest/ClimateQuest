@@ -6,7 +6,8 @@
     <meta name="description" content="{% trans 'Logge dich über deinen Google Account ein.' %}">
 {% endblock %}
 
-{% block title %}{% trans 'Login über Google' %} - ClimateQuest{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+{% block title %}{% trans 'Login über Google' %}{% endblock %}
 
 {% block content %}
     <h1>Login über {% if provider.id == "apple" %}Apple{% elif provider.id == "google" %}Google{% endif %}</h1>

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 15:37+0100\n"
+"POT-Creation-Date: 2026-12-22 11:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -83,93 +83,93 @@ msgstr ""
 "Log in to your ClimateQuest account to access personalized features and "
 "track your progress in the fight against climate change."
 
-#: personals/templates/login.html:12 personals/templates/login.html:24
-#: personals/templates/login.html:78
+#: personals/templates/login.html:13 personals/templates/login.html:25
+#: personals/templates/login.html:79
 msgid "Login"
 msgstr "Login"
 
-#: personals/templates/login.html:69
+#: personals/templates/login.html:70
 msgid "Refresh"
 msgstr "Refresh"
 
-#: personals/templates/login.html:74
-#: personals/templates/personal_settings.html:31
+#: personals/templates/login.html:75
+#: personals/templates/personal_settings.html:28
 #: personals/templates/register.html:83
 msgid "Benutzername:"
 msgstr "Username:"
 
-#: personals/templates/login.html:75 personals/templates/register.html:85
+#: personals/templates/login.html:76 personals/templates/register.html:85
 msgid "Benutzername"
 msgstr "Username"
 
-#: personals/templates/login.html:76 personals/templates/register.html:87
+#: personals/templates/login.html:77 personals/templates/register.html:87
 msgid "Passwort:"
 msgstr "Password:"
 
-#: personals/templates/login.html:77 personals/templates/register.html:89
+#: personals/templates/login.html:78 personals/templates/register.html:89
 msgid "Passwort"
 msgstr "Password"
 
-#: personals/templates/login.html:80
+#: personals/templates/login.html:81
 msgid "Du hast noch kein Konto?"
 msgstr "You don't have an account yet?"
 
-#: personals/templates/login.html:80
+#: personals/templates/login.html:81
 msgid "Jetzt registrieren"
 msgstr "Register now"
 
-#: personals/templates/login.html:82
+#: personals/templates/login.html:83
 msgid "Benutzername / Passwort vergessen?"
 msgstr "Forgot username / password?"
 
-#: personals/templates/login.html:83
+#: personals/templates/login.html:84
 msgid "Passwort resetten"
 msgstr "Reset password"
 
-#: personals/templates/personal_settings.html:9
-#: personals/templates/personal_settings.html:13
+#: personals/templates/personal_settings.html:6
+#: personals/templates/personal_settings.html:10
 msgid "Mein Profil"
 msgstr "My profile"
 
-#: personals/templates/personal_settings.html:27
+#: personals/templates/personal_settings.html:24
 #, python-format
 msgid "Willkommen, %(username)s"
 msgstr "Welcome, %(username)s"
 
-#: personals/templates/personal_settings.html:29
+#: personals/templates/personal_settings.html:26
 msgid "Aktuelle Daten:"
 msgstr "Actual data:"
 
-#: personals/templates/personal_settings.html:32
+#: personals/templates/personal_settings.html:29
 #: personals/templates/register.html:91
-#: personals/templates/reset_password.html:19
+#: personals/templates/reset_password.html:20
 msgid "E-Mail-Adresse:"
 msgstr "E-Mail address:"
 
-#: personals/templates/personal_settings.html:33
+#: personals/templates/personal_settings.html:30
 msgid "E-Mail-Adresse verifiziert:"
 msgstr "E-Mail address verified:"
 
-#: personals/templates/personal_settings.html:33
+#: personals/templates/personal_settings.html:30
 msgid "Ja,Nein"
 msgstr "Yes,No"
 
-#: personals/templates/personal_settings.html:36
+#: personals/templates/personal_settings.html:33
 #, python-format
 msgid ""
 "<a href=\"%(url)s\">Bestätigungs-E-Mail erneut senden</a>\n"
 "                "
 msgstr "<a href=\"%(url)s\">Resend confirmation email</a>"
 
-#: personals/templates/personal_settings.html:39
+#: personals/templates/personal_settings.html:36
 msgid "Account erstellt am:"
 msgstr "Account created at:"
 
-#: personals/templates/personal_settings.html:40
+#: personals/templates/personal_settings.html:37
 msgid "Letzter Login:"
 msgstr "Last login:"
 
-#: personals/templates/personal_settings.html:43
+#: personals/templates/personal_settings.html:40
 #, python-format
 msgid ""
 "\n"
@@ -178,70 +178,70 @@ msgstr ""
 "\n"
 "                <a href=\"%(url)s\">Go to public account page</a>"
 
-#: personals/templates/personal_settings.html:48
+#: personals/templates/personal_settings.html:45
 msgid "Benutzernamen ändern"
 msgstr "Username"
 
-#: personals/templates/personal_settings.html:51
+#: personals/templates/personal_settings.html:48
 msgid "Neuer Benutzername:"
 msgstr "Username:"
 
-#: personals/templates/personal_settings.html:53
+#: personals/templates/personal_settings.html:50
 msgid "Neuer Benutzername"
 msgstr "Username"
 
-#: personals/templates/personal_settings.html:55
+#: personals/templates/personal_settings.html:52
 msgid ""
 "Alle Mitglieder deiner Families und Communities werden darüber "
 "benachrichtigt werden."
 msgstr ""
 "All members of your families and communities will be notified about this."
 
-#: personals/templates/personal_settings.html:56
-#: personals/templates/personal_settings.html:219
-#: personals/templates/personal_settings.html:244
-#: personals/templates/personal_settings.html:269
-#: personals/templates/personal_settings.html:288
-#: personals/templates/personal_settings.html:303
-#: personals/templates/personal_settings.html:317
-#: personals/templates/personal_settings.html:332
-#: personals/templates/personal_settings.html:355
+#: personals/templates/personal_settings.html:53
+#: personals/templates/personal_settings.html:216
+#: personals/templates/personal_settings.html:241
+#: personals/templates/personal_settings.html:266
+#: personals/templates/personal_settings.html:285
+#: personals/templates/personal_settings.html:300
+#: personals/templates/personal_settings.html:314
+#: personals/templates/personal_settings.html:329
+#: personals/templates/personal_settings.html:352
 msgid "Speichern"
 msgstr "Save"
 
-#: personals/templates/personal_settings.html:65
+#: personals/templates/personal_settings.html:62
 #: personals/templates/register.html:210
 msgid "Überprüfe, ob Benutzername bereits existiert..."
 msgstr "Checking if username already exists..."
 
-#: personals/templates/personal_settings.html:71
+#: personals/templates/personal_settings.html:68
 #: personals/templates/register.html:216
 msgid "Benutzername bereits vorhanden"
 msgstr "Username already taken"
 
-#: personals/templates/personal_settings.html:74
+#: personals/templates/personal_settings.html:71
 #: personals/templates/register.html:219
 msgid "Name noch nicht vorhanden"
 msgstr "Name not found yet"
 
-#: personals/templates/personal_settings.html:85
+#: personals/templates/personal_settings.html:82
 msgid "Passwort ändern"
 msgstr "Reset password"
 
-#: personals/templates/personal_settings.html:88
+#: personals/templates/personal_settings.html:85
 msgid "Neues Passwort:"
 msgstr "New password:"
 
-#: personals/templates/personal_settings.html:89
+#: personals/templates/personal_settings.html:86
 #: personals/templates/register.html:88
 msgid "Passwort anzeigen"
 msgstr "Show password"
 
-#: personals/templates/personal_settings.html:90
+#: personals/templates/personal_settings.html:87
 msgid "Neues Passwort"
 msgstr "New password"
 
-#: personals/templates/personal_settings.html:93
+#: personals/templates/personal_settings.html:90
 #: personals/templates/register.html:97
 msgid ""
 "Unsere Empfehlungen für ein sicheres Passwort, um deinen Account vor "
@@ -250,98 +250,98 @@ msgstr ""
 "Our recommendations for a secure password to protect your account from "
 "hacking attacks and account takeovers:"
 
-#: personals/templates/personal_settings.html:95
+#: personals/templates/personal_settings.html:92
 #: personals/templates/register.html:99
 msgid "Mindestens acht Zeichen"
 msgstr "At least eight characters"
 
-#: personals/templates/personal_settings.html:96
+#: personals/templates/personal_settings.html:93
 #: personals/templates/register.html:100
 msgid "Mindestens ein Großbuchstabe"
 msgstr "At least one uppercase letter"
 
-#: personals/templates/personal_settings.html:97
+#: personals/templates/personal_settings.html:94
 #: personals/templates/register.html:101
 msgid "Mindestens ein Kleinbuchstabe"
 msgstr "At least one lowercase letter"
 
-#: personals/templates/personal_settings.html:98
+#: personals/templates/personal_settings.html:95
 #: personals/templates/register.html:102
 msgid "Mindestens eine Zahl"
 msgstr "At least one number"
 
-#: personals/templates/personal_settings.html:99
+#: personals/templates/personal_settings.html:96
 #: personals/templates/register.html:103
 msgid "Mindestens ein Sonderzeichen"
 msgstr "At least one special character"
 
-#: personals/templates/personal_settings.html:102
-#: personals/templates/personal_settings.html:185
+#: personals/templates/personal_settings.html:99
+#: personals/templates/personal_settings.html:182
 msgid "Ändern"
 msgstr "Change"
 
-#: personals/templates/personal_settings.html:134
+#: personals/templates/personal_settings.html:131
 #: personals/templates/register.html:149
 msgid "Das Passwort entspricht nicht den Empfehlungen. Trotzdem fortfahren?"
 msgstr ""
 "The password does not meet the recommendations. Do you still want to proceed?"
 
-#: personals/templates/personal_settings.html:177
+#: personals/templates/personal_settings.html:174
 msgid "E-Mail-Adresse ändern"
 msgstr "Change email address"
 
-#: personals/templates/personal_settings.html:180
+#: personals/templates/personal_settings.html:177
 msgid "Neue E-Mail-Adresse:"
 msgstr "New email address:"
 
-#: personals/templates/personal_settings.html:181
+#: personals/templates/personal_settings.html:178
 msgid ""
 "Leer lassen, um die E-Mail Adresse zu löschen und keine mehr hinterlegt zu "
 "haben"
 msgstr "Leave blank to delete the email address and have none stored"
 
-#: personals/templates/personal_settings.html:183
+#: personals/templates/personal_settings.html:180
 msgid "neue E-Mail-Adresse"
 msgstr "new email address"
 
-#: personals/templates/personal_settings.html:184
+#: personals/templates/personal_settings.html:181
 msgid ""
 "Dein Account wird so lange inaktiv sein, bis die neue E-Mail-Adresse "
 "verifiziert wurde."
 msgstr ""
 "Your account will be inactive until the new email address has been verified."
 
-#: personals/templates/personal_settings.html:197
+#: personals/templates/personal_settings.html:194
 #: personals/templates/register.html:243
 msgid "E-Mail-Adresse bereits vorhanden"
 msgstr "E-Mail address already exists"
 
-#: personals/templates/personal_settings.html:200
+#: personals/templates/personal_settings.html:197
 #: personals/templates/register.html:246
 msgid "E-Mail-Adresse noch nicht vorhanden"
 msgstr "E-Mail address not found yet"
 
-#: personals/templates/personal_settings.html:211
+#: personals/templates/personal_settings.html:208
 msgid "E-Mail Einstellungen"
 msgstr "E-Mail settings"
 
-#: personals/templates/personal_settings.html:217
+#: personals/templates/personal_settings.html:214
 msgid "Benachrichtigungen per E-Mail erhalten"
 msgstr "Receive notifications by email"
 
-#: personals/templates/personal_settings.html:236
+#: personals/templates/personal_settings.html:233
 msgid "Newsletter-Einstellungen"
 msgstr "Newsletter settings"
 
-#: personals/templates/personal_settings.html:242
+#: personals/templates/personal_settings.html:239
 msgid "Newsletter abonnieren"
 msgstr "Subscribe to the newsletter"
 
-#: personals/templates/personal_settings.html:261
+#: personals/templates/personal_settings.html:258
 msgid "Einsicht persönlicher Daten"
 msgstr "Personal data visibility"
 
-#: personals/templates/personal_settings.html:267
+#: personals/templates/personal_settings.html:264
 msgid ""
 "Einsicht der persönlichen Daten (Level, Klimapunkte, Aktionen, wöchentliches "
 "Ziel, Streak) für andere User erlauben"
@@ -349,43 +349,43 @@ msgstr ""
 "Permit other users to see personal data (level, climate points, actions, "
 "weekly goal, streak)"
 
-#: personals/templates/personal_settings.html:282
+#: personals/templates/personal_settings.html:279
 msgid "Statement ändern"
 msgstr "Change statement"
 
-#: personals/templates/personal_settings.html:285
+#: personals/templates/personal_settings.html:282
 msgid "Statement"
 msgstr "Statement"
 
-#: personals/templates/personal_settings.html:297
+#: personals/templates/personal_settings.html:294
 msgid "Wöchentliches Ziel ändern"
 msgstr "Change weekly goal"
 
-#: personals/templates/personal_settings.html:300
+#: personals/templates/personal_settings.html:297
 msgid "Wöchentliches Ziel"
 msgstr "Weekly goal"
 
-#: personals/templates/personal_settings.html:307
+#: personals/templates/personal_settings.html:304
 msgid "Sprache ändern"
 msgstr "Change language"
 
-#: personals/templates/personal_settings.html:310
+#: personals/templates/personal_settings.html:307
 msgid "Sprache"
 msgstr "Language"
 
-#: personals/templates/personal_settings.html:321
+#: personals/templates/personal_settings.html:318
 msgid "Zeitzone ändern"
 msgstr "Change time zone"
 
-#: personals/templates/personal_settings.html:324
+#: personals/templates/personal_settings.html:321
 msgid "Zeitzone"
 msgstr "Time zone"
 
-#: personals/templates/personal_settings.html:330
+#: personals/templates/personal_settings.html:327
 msgid "Zeitzone meines Browsers übernehmen"
 msgstr "Use my browser's time zone"
 
-#: personals/templates/personal_settings.html:331
+#: personals/templates/personal_settings.html:328
 msgid ""
 "Zeiten werden dir in dieser Zeitzone angezeigt. Die Zeitzone deines Browsers "
 "wird nur ausgelesen, wenn du hier klickst oder ihr in den Cookie-"
@@ -394,27 +394,27 @@ msgstr ""
 "Times are shown to you in this time zone. Your browser's time zone is only "
 "read when you click here or if you have agreed to it in the cookie settings."
 
-#: personals/templates/personal_settings.html:346
+#: personals/templates/personal_settings.html:343
 msgid "Tour-Banner anzeigen / ausblenden"
 msgstr "Show / Hide tour-banner"
 
-#: personals/templates/personal_settings.html:353
+#: personals/templates/personal_settings.html:350
 msgid "Tour-Banner anzeigen"
 msgstr "Show tour-banner"
 
-#: personals/templates/personal_settings.html:359
+#: personals/templates/personal_settings.html:356
 msgid "Account löschen"
 msgstr "Delete account"
 
-#: personals/templates/personal_settings.html:360
+#: personals/templates/personal_settings.html:357
 msgid "Willst du deinen Account wirklich löschen?"
 msgstr "Do you really want to delete your account?"
 
-#: personals/templates/personal_settings.html:362
+#: personals/templates/personal_settings.html:359
 msgid "Diesen Account löschen"
 msgstr "Delete this account"
 
-#: personals/templates/personal_settings.html:363
+#: personals/templates/personal_settings.html:360
 msgid ""
 "Dadurch werden alle mit deinem Konto verknüpften Daten wie Aktionen oder "
 "Chat-Nachrichten gelöscht. Alle Mitglieder deiner Families und Communities "
@@ -424,11 +424,11 @@ msgstr ""
 "deleted. All members of your families and communities will be notified about "
 "this."
 
-#: personals/templates/personal_settings.html:367
+#: personals/templates/personal_settings.html:364
 msgid "Löschen einzelner Daten"
 msgstr "Delete individual data"
 
-#: personals/templates/personal_settings.html:369
+#: personals/templates/personal_settings.html:366
 #, python-format
 msgid ""
 "Wenn du nur einige mit deinem Konto verknüpften Daten\n"
@@ -444,7 +444,7 @@ msgstr ""
 "you want to delete. If the data can already be deleted via the website, it "
 "will actually be deleted and stored as a backup for a maximum of 14 days."
 
-#: personals/templates/personal_settings.html:377
+#: personals/templates/personal_settings.html:374
 #, python-format
 msgid ""
 "<a href=\"%(url)s\">\n"
@@ -542,21 +542,21 @@ msgstr "Checking if email address already exists..."
 msgid "Setze dein Passwort oder Benutzernamen bei ClimateQuest zurück."
 msgstr "Reset your password or username on ClimateQuest."
 
-#: personals/templates/reset_password.html:7
-#: personals/templates/reset_password.html:10
+#: personals/templates/reset_password.html:8
+#: personals/templates/reset_password.html:11
 msgid "Passwort / Benutzername zurücksetzen"
 msgstr "Password / username reset"
 
-#: personals/templates/reset_password.html:16
+#: personals/templates/reset_password.html:17
 msgid ""
 "Diese Funktion ist nur verfügbar, wenn du eine E-Mail-Adresse angegeben hast."
 msgstr "This function is only available if you provided an email address."
 
-#: personals/templates/reset_password.html:21
+#: personals/templates/reset_password.html:22
 msgid "Senden"
 msgstr "Send"
 
-#: personals/templates/reset_password.html:23
+#: personals/templates/reset_password.html:24
 msgid "Wir werden dir eine E-Mail mit deinen neuen Anmeldedaten schicken."
 msgstr "We will send you an email with your new login details."
 
@@ -598,11 +598,11 @@ msgstr "%(category)s: %(points)s pts"
 msgid "Summe: %(points)s Pkt."
 msgstr "Total: %(points)s pts"
 
-#: personals/views.py:60
+#: personals/views.py:61
 msgid "ClimateQuest - dein Aktivierungslink ist da!"
 msgstr "ClimateQuest - your activation link is here!"
 
-#: personals/views.py:63
+#: personals/views.py:64
 #, python-brace-format
 msgid ""
 "User {username}, mit dem / der du zusammen in einer Family warst, hat den "
@@ -612,7 +612,7 @@ msgstr ""
 "User {username}, who you were in a family with, has deleted their account. "
 "Messages sent by {username} will be deleted as well."
 
-#: personals/views.py:67
+#: personals/views.py:68
 #, python-brace-format
 msgid ""
 "User {username}, mit dem / der du zusammen in einer Community warst, hat den "
@@ -622,7 +622,7 @@ msgstr ""
 "User {username}, who you were in a community with, has deleted their "
 "account. Messages sent by {username} will be deleted as well."
 
-#: personals/views.py:91
+#: personals/views.py:92
 #, python-format
 msgid ""
 "Bitte klick auf den folgenden Link, um deine E-Mail-Adresse zu verifizieren: "
@@ -631,7 +631,7 @@ msgstr ""
 "Please click the following link to verify your email address: "
 "%(activation_link)s"
 
-#: personals/views.py:194
+#: personals/views.py:192
 msgid ""
 "Fehler beim E-Mail-Versand. Probiere die Registrierung ohne E-Mail und füge "
 "deine E-Mail-Adresse später in den Einstellungen hinzu."
@@ -639,15 +639,15 @@ msgstr ""
 "Error sending email. Try registering without email and add your email "
 "address later in the settings."
 
-#: personals/views.py:225
+#: personals/views.py:223
 msgid "Fehler beim E-Mail-Versand. Probiere es später erneut."
 msgstr "Error sending email. Please try again later."
 
-#: personals/views.py:421
+#: personals/views.py:419
 msgid "ClimateQuest - Passwort Reset"
 msgstr "ClimateQuest - Password reset"
 
-#: personals/views.py:423
+#: personals/views.py:421
 #, python-format
 msgid ""
 "Wir haben dir ein neues, zufällig generiertes Passwort erstellt: "

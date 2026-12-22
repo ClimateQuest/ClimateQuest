@@ -1,10 +1,7 @@
 {% extends 'base.html' %}
 {% load i18n %}
 
-{% block meta %}
-    <meta name="robots" content="noindex, nofollow">
-{% endblock %}
-
+{% block robots %}noindex, nofollow{% endblock %}
 {% block title %}{% blocktrans with petition_name=petition.title %}Petition {{ petition_name }} bearbeiten{% endblocktrans %}{% endblock %}
 
 {% block content %}

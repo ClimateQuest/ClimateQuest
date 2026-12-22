@@ -28,7 +28,6 @@ from petitions.models import Category as PetitionCategory
 from petitions.models import Petition, Update
 from tests.conftest import LangClient, flash
 from tests.wizard_helpers import wizard_data
-from users.sitemaps import LevelViewSitemap
 from utils import functions as fn
 from utils.functions import create_internal_error, create_notification
 from utils.groups import MAX_FIELD_LENGTH
@@ -62,10 +61,6 @@ def assert_no_hostile_markup(notification: Benachrichtigung) -> None:
 
 
 # ---- sitemaps --------------------------------------------------------------------------------------
-
-
-def test_level_sitemap_links_to_the_level_page(user: User) -> None:
-    assert LevelViewSitemap().location(user) == f"/users/level/{user.id}/"
 
 
 # ---- secrets and malformed input ---------------------------------------------------------------------

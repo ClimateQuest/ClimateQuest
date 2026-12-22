@@ -5,6 +5,7 @@
     <meta name="description"
           content="{% trans 'Sieh dir deine Aktions-Historie bei ClimateQuest an.' %}">
 {% endblock %}
+{% block robots %}noindex, follow{% endblock %}
 {% block title %}{% trans "Aktions-Historie von" %} {% if user == request.user %}{% trans "mir" %}{% else %}{% endif %}
     {{ user }}{% endblock %}
 {% block content %}

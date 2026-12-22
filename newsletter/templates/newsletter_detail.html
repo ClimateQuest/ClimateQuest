@@ -6,6 +6,11 @@
 {% endblock %}
 
 {% block title %}{% blocktranslate with title=newsletter.title %}Newsletter {{ title }}{% endblocktranslate %}{% endblock %}
+{% block social %}
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{% blocktranslate with title=newsletter.title %}Newsletter {{ title }}{% endblocktranslate %}">
+    <meta property="og:description" content="{{ newsletter.content|striptags|truncatechars:155 }}">
+{% endblock %}
 
 {% block content %}
     <h1><a href="{% url 'newsletter_overview' %}">{% trans "Newsletter" %}</a>

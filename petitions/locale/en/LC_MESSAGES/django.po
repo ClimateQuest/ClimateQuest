@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 14:54+0100\n"
+"POT-Creation-Date: 2026-12-22 11:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -38,8 +38,8 @@ msgstr ""
 "I confirm that all information complies with the <a href=\"%(url)s\">Terms "
 "of Use</a>."
 
-#: petitions/forms.py:28 petitions/templates/edit_petition.html:34
-#: petitions/templates/petition_detail.html:51
+#: petitions/forms.py:28 petitions/templates/edit_petition.html:31
+#: petitions/templates/petition_detail.html:56
 msgid "Ziel"
 msgstr "Goal"
 
@@ -47,7 +47,7 @@ msgstr "Goal"
 msgid "Das Ziel kann im Nachhinein aktualisiert werden"
 msgstr "The goal can be updated afterwards"
 
-#: petitions/forms.py:43 petitions/templates/petition_detail.html:57
+#: petitions/forms.py:43 petitions/templates/petition_detail.html:62
 #: petitions/templates/petitions_overview.html:75
 #: petitions/templates/petitions_overview.html:97
 msgid "Kategorie"
@@ -64,72 +64,68 @@ msgid "Petition hinzufügen"
 msgstr "Add petition"
 
 #: petitions/templates/add_petition.html:13
-#: petitions/templates/edit_petition.html:15
-#: petitions/templates/edit_petition.html:36
+#: petitions/templates/edit_petition.html:12
+#: petitions/templates/edit_petition.html:33
 #: petitions/templates/petition_update.html:15
 msgid "Speichern"
 msgstr "Save"
 
-#: petitions/templates/edit_petition.html:8
+#: petitions/templates/edit_petition.html:5
 #, python-format
 msgid "Petition %(petition_name)s bearbeiten"
 msgstr "Edit petition %(petition_name)s"
 
-#: petitions/templates/edit_petition.html:12
+#: petitions/templates/edit_petition.html:9
 #, python-format
 msgid "Petition <a href=\"%(url)s\">%(petition)s</a> bearbeiten"
 msgstr "Edit <a href=\"%(url)s\">%(petition)s</a> petition"
 
-#: petitions/templates/edit_petition.html:19
-#: petitions/templates/petition_detail.html:82
+#: petitions/templates/edit_petition.html:16
+#: petitions/templates/petition_detail.html:87
 msgid "Updates"
 msgstr "Updates"
 
-#: petitions/templates/edit_petition.html:21
+#: petitions/templates/edit_petition.html:18
 #: petitions/templates/petition_update.html:8
 #: petitions/templates/petition_update.html:12
 msgid "Update hinzufügen"
 msgstr "Add update"
 
-#: petitions/templates/edit_petition.html:31
+#: petitions/templates/edit_petition.html:28
 msgid "Ziel ändern"
 msgstr "Change goal"
 
-#: petitions/templates/edit_petition.html:39
+#: petitions/templates/edit_petition.html:36
 msgid "Erfolg"
 msgstr "Success"
 
-#: petitions/templates/edit_petition.html:43
+#: petitions/templates/edit_petition.html:40
 msgid "Erfolg der Petition löschen"
 msgstr "Delete petition success"
 
-#: petitions/templates/edit_petition.html:44
+#: petitions/templates/edit_petition.html:41
 msgid "Petition zum Erfolg erklären"
 msgstr "Declare petition successful"
 
-#: petitions/templates/petition_detail.html:8
-#, python-format
-msgid "Sieh dir die Petition %(title)s an"
-msgstr "Take a look at the petition %(title)s"
-
 #: petitions/templates/petition_detail.html:11
+#: petitions/templates/petition_detail.html:14
 #, python-format
 msgid "Petition %(petition_title)s"
 msgstr "Petition %(petition_title)s"
 
-#: petitions/templates/petition_detail.html:27
+#: petitions/templates/petition_detail.html:32
 msgid "Petition"
 msgstr "Petition"
 
-#: petitions/templates/petition_detail.html:35
+#: petitions/templates/petition_detail.html:40
 msgid "Die Petition hatte Erfolg!"
 msgstr "The petition was successful!"
 
-#: petitions/templates/petition_detail.html:50
+#: petitions/templates/petition_detail.html:55
 msgid "Unterschriften gesammelt"
 msgstr "Signatures collected"
 
-#: petitions/templates/petition_detail.html:53
+#: petitions/templates/petition_detail.html:58
 msgid ""
 "Obwohl das Unterschriftenziel bereits erreicht wurde, heißt das nicht, dass "
 "die Petition auch erfolgreich ist. Deine Stimme ist immer noch wichtig!"
@@ -137,20 +133,20 @@ msgstr ""
 "Although the signature goal has already been reached, that does not mean "
 "that the petition is also successful. Your voice is still important!"
 
-#: petitions/templates/petition_detail.html:58 petitions/views.py:24
+#: petitions/templates/petition_detail.html:63 petitions/views.py:24
 msgid "Erstellt am"
 msgstr "Created on"
 
-#: petitions/templates/petition_detail.html:59
+#: petitions/templates/petition_detail.html:64
 msgid "Erstellt von"
 msgstr "Created by"
 
-#: petitions/templates/petition_detail.html:62
-#: petitions/templates/petition_detail.html:70
+#: petitions/templates/petition_detail.html:67
+#: petitions/templates/petition_detail.html:75
 msgid "Unterschreiben"
 msgstr "Sign"
 
-#: petitions/templates/petition_detail.html:64
+#: petitions/templates/petition_detail.html:69
 msgid ""
 "Du kannst auch unterschreiben, obwohl die Petition bereits Erfolg hatte, um "
 "zu verdeutlichen, dass auch dir das Thema wichtig ist!"
@@ -158,83 +154,83 @@ msgstr ""
 "You can also sign, even though the petition has already been successful, to "
 "emphasize that the topic is important to you too!"
 
-#: petitions/templates/petition_detail.html:72
+#: petitions/templates/petition_detail.html:77
 msgid "Registriere dich"
 msgstr "Register"
 
-#: petitions/templates/petition_detail.html:72
+#: petitions/templates/petition_detail.html:77
 msgid ", um zu unterschreiben"
 msgstr "to sign"
 
-#: petitions/templates/petition_detail.html:75
+#: petitions/templates/petition_detail.html:80
 msgid "Du hast bereits unterschrieben"
 msgstr "You have already signed"
 
-#: petitions/templates/petition_detail.html:76
+#: petitions/templates/petition_detail.html:81
 msgid "Unterschrift zurücknehmen"
 msgstr "Withdraw signature"
 
-#: petitions/templates/petition_detail.html:105
+#: petitions/templates/petition_detail.html:110
 msgid "Noch keine Updates vorhanden."
 msgstr "No updates available yet."
 
-#: petitions/templates/petition_detail.html:111
+#: petitions/templates/petition_detail.html:116
 msgid "Kommentare"
 msgstr "Comments"
 
-#: petitions/templates/petition_detail.html:132
+#: petitions/templates/petition_detail.html:137
 msgid "Noch keine Antworten."
 msgstr "No replies yet."
 
-#: petitions/templates/petition_detail.html:135
-#: petitions/templates/petition_detail.html:184
+#: petitions/templates/petition_detail.html:140
+#: petitions/templates/petition_detail.html:189
 msgid "Mehr anzeigen"
 msgstr "Show more"
 
-#: petitions/templates/petition_detail.html:137
+#: petitions/templates/petition_detail.html:142
 msgid "selbst antworten"
 msgstr "reply yourself"
 
-#: petitions/templates/petition_detail.html:142
-#: petitions/templates/petition_detail.html:143
+#: petitions/templates/petition_detail.html:147
+#: petitions/templates/petition_detail.html:148
 msgid "Antwort"
 msgstr "Reply"
 
-#: petitions/templates/petition_detail.html:144
+#: petitions/templates/petition_detail.html:149
 msgid "Antworten"
 msgstr "Replies"
 
-#: petitions/templates/petition_detail.html:147
-#: petitions/templates/petition_detail.html:200
+#: petitions/templates/petition_detail.html:152
+#: petitions/templates/petition_detail.html:205
 msgid "Logge dich ein"
 msgstr "Log in"
 
-#: petitions/templates/petition_detail.html:147
+#: petitions/templates/petition_detail.html:152
 msgid "um den Kommentar zu beantworten"
 msgstr "to reply to the comment"
 
-#: petitions/templates/petition_detail.html:155
+#: petitions/templates/petition_detail.html:160
 msgid "Noch keine Kommentare vorhanden"
 msgstr "No comments available yet"
 
-#: petitions/templates/petition_detail.html:184
+#: petitions/templates/petition_detail.html:189
 msgid "Weniger anzeigen"
 msgstr "Show less"
 
-#: petitions/templates/petition_detail.html:195
+#: petitions/templates/petition_detail.html:200
 msgid "Neuen Kommentar hinzufügen:"
 msgstr "Add new comment:"
 
-#: petitions/templates/petition_detail.html:196
-#: petitions/templates/petition_detail.html:197
+#: petitions/templates/petition_detail.html:201
+#: petitions/templates/petition_detail.html:202
 msgid "Kommentar hinzufügen"
 msgstr "Add comment"
 
-#: petitions/templates/petition_detail.html:200
+#: petitions/templates/petition_detail.html:205
 msgid "um einen Kommentar zu verfassen"
 msgstr "to write a comment"
 
-#: petitions/templates/petition_detail.html:206
+#: petitions/templates/petition_detail.html:211
 msgid "Bearbeiten"
 msgstr "Edit"
 

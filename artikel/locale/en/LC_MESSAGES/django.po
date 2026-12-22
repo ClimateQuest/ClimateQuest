@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 14:54+0100\n"
+"POT-Creation-Date: 2026-12-22 11:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -53,7 +53,7 @@ msgstr ""
 msgid "Artikel hinzufügen"
 msgstr "Add Article"
 
-#: artikel/templates/add_artikel.html:12 artikel/templates/edit_artikel.html:13
+#: artikel/templates/add_artikel.html:12 artikel/templates/edit_artikel.html:10
 msgid "Speichern"
 msgstr "Save"
 
@@ -67,21 +67,21 @@ msgstr ""
 "share constructive criticism, questions or remarks."
 
 #: artikel/templates/artikel_detail.html:9
-#: artikel/templates/artikel_detail.html:60
+#: artikel/templates/artikel_detail.html:82
 msgid "Artikel"
 msgstr "Article"
 
-#: artikel/templates/artikel_detail.html:148
+#: artikel/templates/artikel_detail.html:170
 msgid "Gesperrt"
 msgstr "Blocked"
 
-#: artikel/templates/artikel_detail.html:149
-#: artikel/templates/artikel_detail.html:164
+#: artikel/templates/artikel_detail.html:171
+#: artikel/templates/artikel_detail.html:186
 #: artikel/templates/artikel_overview.html:84
 msgid "Dieser Artikel enthält Fake News"
 msgstr "This article contains fake news"
 
-#: artikel/templates/artikel_detail.html:157
+#: artikel/templates/artikel_detail.html:179
 #, python-format
 msgid ""
 "Erstellt von\n"
@@ -90,16 +90,16 @@ msgstr ""
 "Created by\n"
 "        <a href=\"%(url)s\">%(creator)s</a>"
 
-#: artikel/templates/artikel_detail.html:161
+#: artikel/templates/artikel_detail.html:183
 msgid "Ein offizieller Artikel von ClimateQuest"
 msgstr "An official article from ClimateQuest"
 
-#: artikel/templates/artikel_detail.html:166
+#: artikel/templates/artikel_detail.html:188
 #: artikel/templates/artikel_overview.html:86
 msgid "Geprüfte und verifizierte Informationen"
 msgstr "Checked and verified information"
 
-#: artikel/templates/artikel_detail.html:169
+#: artikel/templates/artikel_detail.html:191
 #, python-format
 msgid ""
 "Zuletzt bearbeitet:\n"
@@ -108,48 +108,48 @@ msgstr ""
 "Last edited:\n"
 "        %(date)s"
 
-#: artikel/templates/artikel_detail.html:172
+#: artikel/templates/artikel_detail.html:194
 #: artikel/templates/artikel_overview.html:63
 #: artikel/templates/artikel_overview.html:82
 #, python-format
 msgid "Kategorie: %(cat)s"
 msgstr "Category: %(cat)s"
 
-#: artikel/templates/artikel_detail.html:187
+#: artikel/templates/artikel_detail.html:209
 #, python-format
 msgid "<a href=\"%(url)s\">Artikel bearbeiten</a>"
 msgstr "<a href=\"%(url)s\">Edit Article</a>"
 
-#: artikel/templates/artikel_detail.html:193
+#: artikel/templates/artikel_detail.html:215
 msgid "Kommentare"
 msgstr "Comments"
 
-#: artikel/templates/artikel_detail.html:214
+#: artikel/templates/artikel_detail.html:236
 msgid "Noch keine Antworten."
 msgstr "No replies yet."
 
-#: artikel/templates/artikel_detail.html:217
-#: artikel/templates/artikel_detail.html:267
+#: artikel/templates/artikel_detail.html:239
+#: artikel/templates/artikel_detail.html:289
 msgid "Mehr anzeigen"
 msgstr "Show more"
 
-#: artikel/templates/artikel_detail.html:219
+#: artikel/templates/artikel_detail.html:241
 msgid "selbst antworten"
 msgstr "reply yourself"
 
-#: artikel/templates/artikel_detail.html:224
+#: artikel/templates/artikel_detail.html:246
 msgid "Antwort:"
 msgstr "Reply:"
 
-#: artikel/templates/artikel_detail.html:225
+#: artikel/templates/artikel_detail.html:247
 msgid "Antwort"
 msgstr "Reply"
 
-#: artikel/templates/artikel_detail.html:226
+#: artikel/templates/artikel_detail.html:248
 msgid "Antworten"
 msgstr "Reply"
 
-#: artikel/templates/artikel_detail.html:230
+#: artikel/templates/artikel_detail.html:252
 #, python-format
 msgid ""
 "<a href=\"%(url)s\">Logge dich ein</a>, um den\n"
@@ -158,24 +158,24 @@ msgstr ""
 "<a href=\"%(url)s\">Log in</a> to\n"
 "                                    answer the comment"
 
-#: artikel/templates/artikel_detail.html:238
+#: artikel/templates/artikel_detail.html:260
 msgid "Noch keine Kommentare vorhanden"
 msgstr "No comments yet"
 
-#: artikel/templates/artikel_detail.html:267
+#: artikel/templates/artikel_detail.html:289
 msgid "Weniger anzeigen"
 msgstr "Show less"
 
-#: artikel/templates/artikel_detail.html:278
+#: artikel/templates/artikel_detail.html:300
 msgid "Neuen Kommentar hinzufügen:"
 msgstr "Add new comment:"
 
-#: artikel/templates/artikel_detail.html:279
-#: artikel/templates/artikel_detail.html:280
+#: artikel/templates/artikel_detail.html:301
+#: artikel/templates/artikel_detail.html:302
 msgid "Kommentar hinzufügen"
 msgstr "Add comment"
 
-#: artikel/templates/artikel_detail.html:284
+#: artikel/templates/artikel_detail.html:306
 #, python-format
 msgid ""
 "<a href=\"%(url)s\">Logge dich ein</a>, um einen Kommentar zu\n"
@@ -184,23 +184,23 @@ msgstr ""
 "<a href=\"%(url)s\">Log in</a> \n"
 "            to write a comment"
 
-#: artikel/templates/artikel_detail.html:293
+#: artikel/templates/artikel_detail.html:315
 msgid "Verifizierung löschen"
 msgstr "Delete verification"
 
-#: artikel/templates/artikel_detail.html:294
+#: artikel/templates/artikel_detail.html:316
 msgid "Verifizieren"
 msgstr "Verify"
 
-#: artikel/templates/artikel_detail.html:300
+#: artikel/templates/artikel_detail.html:322
 msgid "Nachricht"
 msgstr "Message"
 
-#: artikel/templates/artikel_detail.html:302
+#: artikel/templates/artikel_detail.html:324
 msgid "Sperren"
 msgstr "Block"
 
-#: artikel/templates/artikel_detail.html:304
+#: artikel/templates/artikel_detail.html:326
 msgid "Sperrung aufheben"
 msgstr "Unblock"
 
@@ -311,21 +311,21 @@ msgstr "View details"
 msgid "Es gibt derzeit keine Artikel mit diesem Filter."
 msgstr "There are currently no articles with this filter."
 
-#: artikel/templates/edit_artikel.html:7
+#: artikel/templates/edit_artikel.html:4
 #, python-format
 msgid "Artikel %(name)s bearbeiten"
 msgstr "Edit article %(name)s"
 
-#: artikel/templates/edit_artikel.html:11
+#: artikel/templates/edit_artikel.html:8
 #, python-format
 msgid "Artikel <a href=\"%(detail_url)s\">%(name)s</a> bearbeiten"
 msgstr "Edit article <a href=\"%(detail_url)s\">%(name)s</a>"
 
-#: artikel/templates/edit_artikel.html:16
+#: artikel/templates/edit_artikel.html:13
 msgid "Willst du diesen Artikel wirklich löschen?"
 msgstr "Do you really want to delete this article?"
 
-#: artikel/templates/edit_artikel.html:18
+#: artikel/templates/edit_artikel.html:15
 msgid "Diesen Artikel löschen"
 msgstr "Delete this article"
 

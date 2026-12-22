@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 14:54+0100\n"
+"POT-Creation-Date: 2026-12-22 11:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,7 +22,7 @@ msgid "Du hast nicht die Berechtigung, diese Seite zu besuchen"
 msgstr "You are not allowed to visit this page."
 
 #: core/all_messages.py:9
-msgid "Es fehlen Pflichfelder"
+msgid "Es fehlen Pflichtfelder"
 msgstr "Required input fields are missing"
 
 #: core/all_messages.py:10

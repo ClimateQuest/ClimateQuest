@@ -149,18 +149,54 @@ def test_csrf_failure_renders_error_page(db, worldwide, settings, tmp_path):
 # ---- public url configuration -------------------------------------------------------------------------
 
 
-def test_robots_and_service_worker(client, db):
-    assert b"User-agent" in client.get("/robots.txt").content
-    assert client.get("/robots.txt")["Content-Type"].startswith("text/plain")
-    assert client.get("/sw.js").status_code == 200
-    assert client.get("/.well-known/assetlinks.json").status_code == 200
-    assert client.get("/apple-app-site-association").status_code == 200
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/robots.txt",
+        "/sitemap.xml",
+        "/sw.js",
+        "/.well-known/assetlinks.json",
+        "/.well-known/apple-app-site-association",
+        "/apple-app-site-association",
+    ],
+)
+def test_fixed_address_files_answer_without_redirect(db, user, worldwide, path):
+    # A plain client: crawlers, Apple, Android and browsers request these exact addresses without a language
+    # prefix, and AASA, assetlinks and service workers are rejected when they redirect.
+    from django.test import Client
+
+    response = Client().get(path)
+    assert response.status_code == 200
 
 
-def test_sitemap(client, db, user, worldwide):
-    response = client.get("/sitemap.xml")
+def test_robots_txt_rules_cover_language_prefixed_urls():
+    from django.test import Client
+
+    response = Client().get("/robots.txt")
+    assert response["Content-Type"].startswith("text/plain")
+    assert b"Disallow: /*/personals/settings/" in response.content
+    assert b"Sitemap: https://climate-quest.de/sitemap.xml" in response.content
+
+
+def test_apple_app_site_association_matches_paths():
+    import json
+
+    from django.test import Client
+
+    response = Client().get("/.well-known/apple-app-site-association")
+    assert response["Content-Type"] == "application/json"
+    details = json.loads(response.content)["applinks"]["details"][0]
+    assert details["appIDs"] == ["B7BTC4NDP8.de.climate-quest"]
+    assert {"/": "*"} in details["components"]
+
+
+def test_sitemap(db, user, worldwide):
+    from django.test import Client
+
+    response = Client().get("/sitemap.xml")
     assert response.status_code == 200
     assert b"<urlset" in response.content or b"<sitemapindex" in response.content
+    assert b"/newsletter/newsletter_overview/" in response.content
 
 
 def test_all_sitemap_classes_produce_localized_urls(db, user, worldwide):
@@ -492,3 +528,23 @@ def test_add_company_command_errors(worldwide, tmp_path):
     with pytest.raises(ValueError, match="Duplicate member names found: a"):
         call_command("add_company_without_user_family_relationship", str(source))
     assert not User.objects.filter(username="a").exists()
+
+
+def test_web_push_subscription_is_saved_at_its_fixed_address(make_user):
+    # register_sw.js POSTs to /webpush/save_information without a language prefix. A redirect would turn
+    # the POST into a GET, which the view rejects, so no subscription would ever be stored.
+    import json
+
+    from django.test import Client
+    from webpush.models import PushInformation
+
+    client = Client()
+    client.force_login(make_user("pushuser"))
+    data = {
+        "status_type": "subscribe",
+        "subscription": {"endpoint": "https://push.example/abc", "keys": {"auth": "a", "p256dh": "p"}},
+        "browser": "chrome",
+    }
+    response = client.post("/webpush/save_information", json.dumps(data), content_type="application/json")
+    assert response.status_code == 201
+    assert PushInformation.objects.filter(user__username="pushuser").exists()

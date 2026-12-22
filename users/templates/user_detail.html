@@ -6,6 +6,7 @@
     <meta name="description" content="{% trans 'Suchen Sie nach bestimmten Usern von ClimateQuest' %}">
 {% endblock %}
 
+{% block robots %}noindex, follow{% endblock %}
 {% block title %}{% trans "User" %} {{ user_expanded.user.username }}{% endblock %}
 
 {% block content %}

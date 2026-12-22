@@ -1,0 +1,38 @@
+# ClimateQuest
+
+> ClimateQuest is a free app that turns climate action into a game. Users log what they do for the climate,
+> collect climate points (one point stands for about 1 kg of CO₂ saved), level up, keep streaks and compare
+> themselves with friends, families and communities. Available in German and English on the web, iPhone/iPad and Android.
+
+ClimateQuest (German: "die App, die Klimaschutz zum Spiel macht") motivates people to do more for the climate
+and spreads knowledge about climate change.
+
+## Features
+
+- Climate points: log everyday actions, from taking the train instead of a plane to a meal without meat.
+- Motivation: levels, streaks and weekly goals.
+- Trees: users plant trees in the app through their activity.
+- Together: families, communities, a ranking and a Hall of Fame.
+- Knowledge and action: articles, a forum, events and petitions written by the community.
+- For schools and companies: ClimateQuest can be used as a climate project for classes and teams.
+- Price: free.
+
+## Get the app
+
+- [Web app](https://climate-quest.de/)
+- [iPhone and iPad (App Store)](https://apps.apple.com/de/app/climatequest/id6759392266)
+- [Android (Google Play)](https://play.google.com/store/apps/details?id=de.climate_quest.climatequest)
+- [All apps](https://climate-quest.de/de/pages/mobile-apps/)
+
+## Important pages
+
+- [Home (German)](https://climate-quest.de/de/) / [Home (English)](https://climate-quest.de/en/)
+- [Climate change in numbers](https://climate-quest.de/de/pages/facts/)
+- [For schools and companies](https://climate-quest.de/de/companies-schools)
+- [Articles](https://climate-quest.de/de/artikel/artikel_overview/)
+- [Forum](https://climate-quest.de/de/forum/forum_overview/)
+- [Events](https://climate-quest.de/de/events/overview/)
+- [Petitions](https://climate-quest.de/de/petitions/petitions_overview/)
+- [Hall of Fame](https://climate-quest.de/de/hall_of_fame/hall_of_fame/)
+- [Support](https://climate-quest.de/de/support/)
+- [Sitemap](https://climate-quest.de/sitemap.xml)

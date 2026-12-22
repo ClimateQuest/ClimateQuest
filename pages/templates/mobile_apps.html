@@ -4,10 +4,11 @@
 {% load i18n %}
 
 {% block meta %}
-    <meta name="description" content="{% trans 'Lade dir die mobilen App von ClimateQuest herunter' %}">
+    <meta name="description" content="{% trans 'Lade dir die kostenlose ClimateQuest-App für iPhone, iPad und Android herunter.' %}">
 {% endblock %}
 
 {% block title %}{% trans "Mobile Apps" %}{% endblock %}
+{% block structured_data %}{% include "seo/app_structured_data.html" %}{% endblock %}
 
 {% block content %}
     <h1>{% trans "Mobile Apps" %}</h1>

@@ -657,18 +657,7 @@ def FakeSocialLogin(extra_data):  # noqa: N802 - behaves like a class in the tes
 def test_adapter_username(db, extra, expected):
     from personals.adapters import MySocialAccountAdapter
 
-    username = MySocialAccountAdapter()._build_username(FakeSocialLogin(extra))
-    if expected is None:
-        assert username.startswith("user-")
-    else:
-        assert username == expected
-
-
-def test_adapter_falls_back_when_name_or_email_taken(db):
-    from personals.adapters import MySocialAccountAdapter
-
-    User.objects.create_user("Ada", email="a@x.de")
-    username = MySocialAccountAdapter()._build_username(FakeSocialLogin({"given_name": "Ada", "email": "a@x.de"}))
+    username = MySocialAccountAdapter()._build_username()
     assert username.startswith("user-")
 
 
@@ -680,7 +669,8 @@ def test_adapter_populate_and_pre_login(rf, db):
     adapter = MySocialAccountAdapter()
     login = FakeSocialLogin({"given_name": "Zoe", "email": "z@x.de"})
     user = adapter.populate_user(rf.get("/"), login, {})
-    assert (user.username, user.email) == ("Zoe", "z@x.de")
+    assert user.username.startswith("user-")
+    assert user.email == "z@x.de"
     User.objects.create_user("taken", email="z@x.de")
     user = adapter.populate_user(rf.get("/"), login, {})
     assert user.email == ""

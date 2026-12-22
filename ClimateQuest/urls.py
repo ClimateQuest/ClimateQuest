@@ -26,74 +26,45 @@ from django.views.decorators.cache import cache_control, cache_page
 from django.views.generic import RedirectView, TemplateView
 from django.views.i18n import JavaScriptCatalog
 
-from aktionen.sitemaps import AddAktionenSitemap
-from artikel.sitemaps import (
-    AddArtikelSitemap,
-    ArtikelDetailSitemap,
-    ArtikelOverviewSitemap,
-)
-from community.sitemaps import (
-    AddCommunitySitemap,
-    CommunityOverviewSitemap,
-    JoinCommunitySitemap,
-)
+from artikel.sitemaps import ArtikelDetailSitemap, ArtikelOverviewSitemap
 from core.localized_sitemap_helper import build_localized_sitemaps
-from events.sitemaps import AddEventSitemap, EventDetailSitemap, EventsOverviewSitemap
-from family.sitemaps import AddFamilySitemap, FamilyOverviewSitemap, JoinFamilySitemap
-from forum.sitemaps import (
-    AddForumPostSitemap,
-    ForumOverviewSitemap,
-    ForumPostDetailSitemap,
-)
+from events.sitemaps import EventDetailSitemap, EventsOverviewSitemap
+from forum.sitemaps import ForumOverviewSitemap, ForumPostDetailSitemap
 from hall_of_fame.sitemaps import HallOfFameDetailSitemap
 from home.sitemaps import (
+    CompaniesAndSchoolsSitemap,
     FeedbackSitemap,
     HomeSitemap,
     NutzungsbedingungenSitemap,
     SupportSitemap,
 )
-from newsletter.sitemaps import NewsletterSitemap
-from pages.sitemaps import AknachhaltigkeitSitemap, MobileAppsSitemap
-from personals.sitemaps import (
-    LoginSitemap,
-    PersonalSettingsSitemap,
-    RegisterSitemap,
-    ResetPasswordSitemap,
-)
-from users.sitemaps import HistorySitemap, KlimapunkteViewSitemap, LevelViewSitemap
+from newsletter.sitemaps import NewsletterDetailSitemap, NewsletterSitemap
+from pages.sitemaps import AknachhaltigkeitSitemap, FactsSitemap, MobileAppsSitemap
+from personals.sitemaps import RegisterSitemap
+from petitions.sitemaps import PetitionDetailSitemap, PetitionsOverviewSitemap
 
+# Only public pages: pages behind a login, forms and personal user pages are not offered to search engines.
 raw_sitemap_classes: dict[str, type[Sitemap]] = {
     "home": HomeSitemap,
+    "companies_and_schools": CompaniesAndSchoolsSitemap,
+    "facts": FactsSitemap,
     "nutzungsbedingungen": NutzungsbedingungenSitemap,
     "support": SupportSitemap,
     "feedback": FeedbackSitemap,
-    "family_overview": FamilyOverviewSitemap,
-    "add_family": AddFamilySitemap,
-    "join_family": JoinFamilySitemap,
-    "community_overview": CommunityOverviewSitemap,
-    "add_community": AddCommunitySitemap,
-    "join_community": JoinCommunitySitemap,
-    "login": LoginSitemap,
     "register": RegisterSitemap,
-    "personal_settings": PersonalSettingsSitemap,
-    "reset_password": ResetPasswordSitemap,
-    "klimapunkte_view": KlimapunkteViewSitemap,
-    "level_view": LevelViewSitemap,
-    "history": HistorySitemap,
-    "add_aktionen": AddAktionenSitemap,
     "artikel_detail": ArtikelDetailSitemap,
     "artikel_overview": ArtikelOverviewSitemap,
-    "add_artikel": AddArtikelSitemap,
     "event_detail": EventDetailSitemap,
     "events_overview": EventsOverviewSitemap,
-    "add_event": AddEventSitemap,
     "forum_post_detail": ForumPostDetailSitemap,
     "forum_overview": ForumOverviewSitemap,
-    "add_forum_post": AddForumPostSitemap,
     "mobile_apps": MobileAppsSitemap,
     "aknachhaltigkeit": AknachhaltigkeitSitemap,
     "hall_of_fame_detail": HallOfFameDetailSitemap,
     "newsletter": NewsletterSitemap,
+    "newsletter_detail": NewsletterDetailSitemap,
+    "petitions_overview": PetitionsOverviewSitemap,
+    "petition_detail": PetitionDetailSitemap,
 }
 
 sitemaps = build_localized_sitemaps(raw_sitemap_classes)
@@ -108,6 +79,12 @@ urlpatterns = [
         cache_page(SECONDS_PER_DAY)(sitemap),
         {"sitemaps": sitemaps},
         name="django.contrib.sitemaps.views.sitemap",
+    ),
+    path(
+        "llms.txt",
+        cache_control(public=True, max_age=SECONDS_PER_DAY)(
+            TemplateView.as_view(template_name="llms.txt", content_type="text/plain; charset=utf-8"),
+        ),
     ),
     path(
         "robots.txt",
@@ -151,6 +128,11 @@ urlpatterns = [
             template_name="assetlinks.json",
             content_type="application/json",
         ),
+    ),
+    # Apple checks /.well-known/ first and falls back to the root address.
+    path(
+        ".well-known/apple-app-site-association",
+        TemplateView.as_view(template_name="aasa.json", content_type="application/json"),
     ),
     path(
         "apple-app-site-association",

@@ -4,6 +4,7 @@
 {% block meta %}
     <meta name="description" content="{% trans 'Sieh dir dein Level bei ClimateQuest an.' %}">
 {% endblock %}
+{% block robots %}noindex, follow{% endblock %}
 {% block title %}{% if user == request.user %}{% trans "Mein Level" %}{% else %}{% trans "Level von" %} {{ user }}
 {% endif %}{% endblock %}
 {% block content %}

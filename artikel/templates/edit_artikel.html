@@ -1,9 +1,6 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% block meta %}
-    <meta name="robots" content="noindex, nofollow">
-{% endblock %}
-
+{% block robots %}noindex, nofollow{% endblock %}
 {% block title %}{% blocktranslate with name=artikel.name %}Artikel {{ name }} bearbeiten{% endblocktranslate %}{% endblock %}
 
 {% block content %}

@@ -318,6 +318,29 @@ def test_notification_mail_links_to_the_target_and_escapes_it() -> None:
     assert "Hier abmelden" in body and "Impressum" in body
 
 
+def test_mail_links_relative_targets_to_the_site_and_keeps_absolute_ones(user: User) -> None:
+    fn.send_mail_function(
+        request=make_request(user),
+        subject="s",
+        message="m",
+        user=user,
+        recipient_list="a@x.de",
+        mailinglist_needless=True,
+    )
+    fn.send_mail_function(
+        request=make_request(user),
+        subject="s",
+        message="m",
+        user=user,
+        recipient_list="a@x.de",
+        url="https://x.de/y",
+        mailinglist_needless=True,
+    )
+    bodies = [m.alternatives[0][0] for m in mail.outbox]
+    assert 'href="https://climate-quest.de/de/dashboard/"' in bodies[0]
+    assert 'href="https://x.de/y"' in bodies[1]
+
+
 def test_mail_without_message_is_not_sent(user: User) -> None:
     assert fn.send_mail_function(request=make_request(user), subject="s", user=user) is False
     assert mail.outbox == []

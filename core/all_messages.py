@@ -6,7 +6,7 @@ all_messages = {
     # Allgemein
     # --------
     "not_authorized_to_visit": _("Du hast nicht die Berechtigung, diese Seite zu besuchen"),
-    "missing_required_inputs": _("Es fehlen Pflichfelder"),
+    "missing_required_inputs": _("Es fehlen Pflichtfelder"),
     "invalid_admin_password": _("Ungültiges Admin-Passwort"),
     "invalid_action": _("Ungültige Aktion"),
     "notification_deleted": _("Benachrichtigung erfolgreich gelöscht"),

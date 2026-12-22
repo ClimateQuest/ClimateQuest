@@ -120,6 +120,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "core.context_processors.vapid_key",
                 "core.context_processors.notification_count",
+                "core.context_processors.seo",
                 "core.context_processors.i18n",
             ],
         },

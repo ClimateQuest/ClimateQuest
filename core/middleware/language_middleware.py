@@ -9,15 +9,25 @@ from django.contrib.auth.models import AbstractBaseUser, AnonymousUser
 from django.core.exceptions import ObjectDoesNotExist
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.utils import translation
+from django.utils.cache import patch_vary_headers
 from django.utils.translation.trans_real import parse_accept_lang_header
 
 from core.i18n import is_supported_language, language_codes
 
 logger = logging.getLogger(__name__)
 
-# Files that browsers and app stores fetch at a fixed address and never through a redirect: a service worker
-# script behind a redirect is refused, and Apple/Google do not follow redirects for app links.
-LANGUAGE_NEUTRAL_PATHS: tuple[str, ...] = ("/sw.js", "/.well-known/", "/apple-app-site-association")
+# Addresses that crawlers, app stores, browsers and scripts call without a language prefix. They must answer
+# directly: Apple (AASA), Android (assetlinks) and service workers reject redirects, robots.txt/sitemap.xml
+# are expected at the root, and a redirect turns the web-push POST into a GET that the view rejects.
+LANGUAGE_NEUTRAL_PATHS: tuple[str, ...] = (
+    "/robots.txt",
+    "/llms.txt",
+    "/sitemap.xml",
+    "/sw.js",
+    "/apple-app-site-association",
+    "/.well-known/",
+    "/webpush/",
+)
 EXCLUDED_PATH_PREFIXES: tuple[str, ...] = (
     *(prefix for prefix in (settings.STATIC_URL, settings.MEDIA_URL) if prefix),
     *LANGUAGE_NEUTRAL_PATHS,
@@ -75,7 +85,10 @@ def strip_language_prefix(path_info: str, language_code: str) -> str:
 def build_redirect_with_language_prefix(request: HttpRequest, language_code: str) -> HttpResponseRedirect:
     query_string = request.META.get("QUERY_STRING", "")
     query_suffix = f"?{query_string}" if query_string else ""
-    return HttpResponseRedirect(f"/{language_code}{request.path_info}{query_suffix}")
+    response = HttpResponseRedirect(f"/{language_code}{request.path_info}{query_suffix}")
+    # The target depends on the browser language and the logged-in user: caches must not share it.
+    patch_vary_headers(response, ("Accept-Language", "Cookie"))
+    return response
 
 
 def resolve_target_language_code(request: HttpRequest) -> str:
