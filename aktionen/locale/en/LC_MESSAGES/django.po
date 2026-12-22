@@ -216,3 +216,7 @@ msgstr ""
 #: aktionen/views.py:18
 msgid "Eingetragen vom ClimateQuest Tracking Service"
 msgstr "Added by the ClimateQuest Tracking Service"
+
+#: aktionen/templates/bonus_event_banner.html:5
+msgid "<strong>%(name)s:</strong> Bis %(end)s zählt jede Aktion, die du hinzufügst, %(factor)s-fach!"
+msgstr "<strong>%(name)s:</strong> Until %(end)s, every action you add counts %(factor)s times!"

@@ -1,7 +1,7 @@
 from django.contrib import admin
 from modeltranslation.admin import TranslationAdmin
 
-from .models import Aktion, AktionenListe, Category, TrackedActions
+from .models import Aktion, AktionenListe, BonusEvent, Category, TrackedActions
 
 admin.site.register(Aktion)
 admin.site.register(TrackedActions)
@@ -19,4 +19,11 @@ class AktionenListeAdmin(TranslationAdmin):
 @admin.register(Category)
 class CategoryAdmin(TranslationAdmin):
     list_display = ("name",)
+    search_fields = ("name",)
+
+
+@admin.register(BonusEvent)
+class BonusEventAdmin(admin.ModelAdmin):
+    list_display = ("name", "multiplier", "start", "end")
+    list_filter = ("multiplier",)
     search_fields = ("name",)

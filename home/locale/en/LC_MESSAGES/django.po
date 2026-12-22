@@ -2382,3 +2382,15 @@ msgid ""
 msgstr ""
 "Do you have questions or need support? Just send an email to <a "
 "href=\"mailto:info@climate-quest.de\">info@climate-quest.de</a>!"
+
+#: home/templates/dashboard.html:445
+msgid "Freunde einladen"
+msgstr "Invite friends"
+
+#: home/templates/dashboard.html:446
+msgid "Lade Freunde zu ClimateQuest ein: Für jeden Freund, der sich über deinen persönlichen Link registriert, erhältst du %(referral_bonus)s Klimapunkte."
+msgstr "Invite friends to ClimateQuest: for every friend who registers via your personal link, you receive %(referral_bonus)s climate points."
+
+#: home/templates/dashboard.html:448
+msgid "Dein persönlicher Einladungslink"
+msgstr "Your personal invitation link"

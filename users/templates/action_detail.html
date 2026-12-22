@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% load i18n %}
+{% load l10n %}
 
 {% block robots %}noindex, nofollow{% endblock %}
 {% block title %}{% trans "Aktion" %}
@@ -49,7 +50,8 @@
             {% endif %}
 
             <p class="action-list-description">{% trans "Klimapunkte:" %}</p>
-            <p class="action-list-value">{{ current_action.impact|floatformat:4 }}</p>
+            <p class="action-list-value">{{ current_action.impact|floatformat:4 }}{% if current_action.multiplier != 1 %}
+                ({% blocktrans with factor=current_action.multiplier|unlocalize %}Bonus-Event: {{ factor }}-fach{% endblocktrans %}){% endif %}</p>
 
             <p class="action-list-description">{{ current_action.aktion.mengeBeschreibung }}</p>
             <p class="action-list-value">{{ current_action.quantity }} {{ current_action.einheit }}</p>
@@ -505,7 +507,7 @@
                     return;
                 }
 
-                let impact = klimapunkte * quantity;
+                let impact = klimapunkte * quantity * {{ current_action.multiplier|unlocalize }};
 
                 if (isNaN(impact)) {
                     impact_anzeige.textContent = '';

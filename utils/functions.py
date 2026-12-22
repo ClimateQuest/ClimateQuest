@@ -200,7 +200,7 @@ def send_mail_function(**kwargs):
 def get_klimapunkte(aktionen):
     """Sum of climate points of the given actions (a queryset is summed in the database)."""
     if isinstance(aktionen, QuerySet):
-        return aktionen.aggregate(total=Sum(F("quantity") * F("aktion__klimapunkte")))["total"] or 0
+        return aktionen.aggregate(total=Sum(F("quantity") * F("aktion__klimapunkte") * F("multiplier")))["total"] or 0
     return sum(aktion.impact for aktion in aktionen)
 
 
@@ -275,7 +275,7 @@ def get_streak_from_user(user):
         Aktion.objects.filter(user=user)
         .annotate(week=TruncWeek("date"))
         .values("week")
-        .annotate(total_impact=Sum(F("aktion__klimapunkte") * F("quantity")))
+        .annotate(total_impact=Sum(F("aktion__klimapunkte") * F("quantity") * F("multiplier")))
         .order_by("-week")
     )
 
@@ -349,7 +349,9 @@ def get_klimapunkte_by_user(user_ids, start=None, end=None, include_additional=T
         actions = actions.filter(date__gte=start)
     if end is not None:
         actions = actions.filter(date__lte=end)
-    for row in actions.values("user_id").annotate(total=Sum(F("quantity") * F("aktion__klimapunkte"))):
+    for row in actions.values("user_id").annotate(
+        total=Sum(F("quantity") * F("aktion__klimapunkte") * F("multiplier"))
+    ):
         totals[row["user_id"]] += row["total"]
     if include_additional:
         for user_id, additional in UserErweitert.objects.filter(user__in=totals).values_list(
