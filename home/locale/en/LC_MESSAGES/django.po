@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 11:33+0100\n"
+"POT-Creation-Date: 2026-12-22 11:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -375,57 +375,58 @@ msgstr "1. Responsible Parties"
 #: home/templates/datenschutz.html:18
 msgid ""
 "Verantwortlich für die Verarbeitung personenbezogener Daten im Sinne der "
-"Datenschutz-Grundverordnung (DSGVO)\n"
+"Datenschutz-Grundverordnung\n"
+"        (DSGVO)\n"
 "        ist:"
 msgstr ""
 "Responsible for the processing of personal data within the meaning of the "
 "General Data Protection Regulation (GDPR)\n"
 "        is:"
 
-#: home/templates/datenschutz.html:20
+#: home/templates/datenschutz.html:21
 msgid "Fraqment Film"
 msgstr "Fraqment Film"
 
-#: home/templates/datenschutz.html:21
+#: home/templates/datenschutz.html:22
 msgid "Kuckucksblumenstr. 23"
 msgstr "Kuckucksblumenstr. 23"
 
-#: home/templates/datenschutz.html:22
+#: home/templates/datenschutz.html:23
 msgid "80995 München"
 msgstr "80995 München"
 
-#: home/templates/datenschutz.html:24
+#: home/templates/datenschutz.html:25
 msgid "Telefon: +49 89 99954892"
 msgstr "Phone: +49 89 99954892"
 
-#: home/templates/datenschutz.html:26
+#: home/templates/datenschutz.html:27
 msgid "E-Mail: <a href=\"mailto:info@fraqment.com\">info@fraqment.com</a>"
 msgstr "Email: <a href=\"mailto:info@fraqment.com\">info@fraqment.com</a>"
 
-#: home/templates/datenschutz.html:28 home/templates/impressum.html:34
+#: home/templates/datenschutz.html:29 home/templates/impressum.html:34
 msgid "Vertreten durch"
 msgstr "Represented by"
 
-#: home/templates/datenschutz.html:29
+#: home/templates/datenschutz.html:30
 msgid "Götz Hudelmaier"
 msgstr "Götz Hudelmaier"
 
-#: home/templates/datenschutz.html:30
+#: home/templates/datenschutz.html:31
 msgid "David Purviance"
 msgstr "David Purviance"
 
-#: home/templates/datenschutz.html:32 home/templates/impressum.html:38
+#: home/templates/datenschutz.html:33 home/templates/impressum.html:38
 msgid "Kontakt"
 msgstr "Contact"
 
-#: home/templates/datenschutz.html:33
+#: home/templates/datenschutz.html:34
 msgid ""
 "E-Mail: <a href=\"mailto:info@climate-quest.de\">info@climate-quest.de</a>"
 msgstr ""
 "Do you have questions or need support? Just send an email to <a "
 "href=\"mailto:info@climate-quest.de\">info@climate-quest.de</a>!"
 
-#: home/templates/datenschutz.html:34
+#: home/templates/datenschutz.html:35
 msgid ""
 "Die datenschutzrechtliche Verantwortung liegt ausschließlich bei den oben "
 "genannten volljährigen\n"
@@ -435,24 +436,27 @@ msgstr ""
 "adult\n"
 "        responsible parties."
 
-#: home/templates/datenschutz.html:36
+#: home/templates/datenschutz.html:37
 msgid ""
 "Diese Datenschutzerklärung bezieht sich sowohl auf die Webseite als auch auf "
-"die mobile App."
+"die mobile App.\n"
+"    "
 msgstr "This privacy policy applies to both the website and the mobile app."
 
-#: home/templates/datenschutz.html:38
+#: home/templates/datenschutz.html:40
 msgid "2. Allgemeine Hinweise zur Datenverarbeitung"
 msgstr "2. General Notes on Data Processing"
 
-#: home/templates/datenschutz.html:39
+#: home/templates/datenschutz.html:41
 msgid ""
 "Wir verarbeiten personenbezogene Daten der Nutzer nur, soweit dies zur "
-"Bereitstellung einer funktionsfähigen App\n"
+"Bereitstellung einer\n"
+"        funktionsfähigen App\n"
 "        sowie unserer Inhalte und Leistungen erforderlich ist. Die "
 "Verarbeitung erfolgt auf Grundlage der\n"
 "        Datenschutz-Grundverordnung (DSGVO) und des Telekommunikation-"
-"Digitale-Dienste-Datenschutz-Gesetzes (TDDDG)."
+"Digitale-Dienste-Datenschutz-Gesetzes (TDDDG).\n"
+"    "
 msgstr ""
 "We process users' personal data only to the extent necessary for providing a "
 "functional app\n"
@@ -460,31 +464,25 @@ msgstr ""
 "        General Data Protection Regulation (GDPR) and the German "
 "Telecommunications Digital Services Data Protection Act (TDDDG)."
 
-#: home/templates/datenschutz.html:43
+#: home/templates/datenschutz.html:47
 msgid "3. Rechtsgrundlagen der Datenverarbeitung"
 msgstr "3. Legal Bases for Data Processing"
 
-#: home/templates/datenschutz.html:44
+#: home/templates/datenschutz.html:48
 msgid ""
 "Die Verarbeitung personenbezogener Daten erfolgt ausschließlich im Einklang "
-"mit der DSGVO auf folgenden\n"
+"mit der DSGVO auf\n"
+"        folgenden\n"
 "        Rechtsgrundlagen:"
 msgstr ""
 "The processing of personal data is carried out exclusively in accordance "
 "with the GDPR on the following\n"
 "        legal bases:"
 
-#: home/templates/datenschutz.html:47
-#| msgid ""
-#| "<strong>Art. 6 Abs. 1 lit. a DSGVO (Einwilligung):</strong> für alle "
-#| "einwilligungspflichtigen Dienste,\n"
-#| "            insbesondere externe Inhalte wie YouTube, Google reCAPTCHA, "
-#| "Push-Benachrichtigungen, das Auslesen Ihrer\n"
-#| "            Zeitzone sowie vergleichbare Drittanbieterdienste.\n"
-#| "        "
+#: home/templates/datenschutz.html:52
 msgid ""
-"<strong>Art. 6 Abs. 1 lit. a DSGVO (Einwilligung):</strong> für alle "
-"einwilligungspflichtigen Dienste,\n"
+"<strong>Art. 6 Abs. 1 lit. a DSGVO (Einwilligung):</strong> für alle\n"
+"            einwilligungspflichtigen Dienste,\n"
 "            insbesondere externe Inhalte wie Google reCAPTCHA, Push-"
 "Benachrichtigungen, das Auslesen Ihrer\n"
 "            Zeitzone sowie vergleichbare Drittanbieterdienste.\n"
@@ -492,15 +490,16 @@ msgid ""
 msgstr ""
 "<strong>Art. 6 para. 1 lit. a GDPR (Consent):</strong> for all services "
 "requiring consent,\n"
-"            in particular external content such as Google "
-"reCAPTCHA, push notifications, reading your\n"
+"            in particular external content such as Google reCAPTCHA, push "
+"notifications, reading your\n"
 "            time zone and comparable third-party services.\n"
 "        "
 
-#: home/templates/datenschutz.html:51
+#: home/templates/datenschutz.html:57
 msgid ""
 "<strong>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung):</strong> für die "
-"Registrierung, Bereitstellung von\n"
+"Registrierung,\n"
+"            Bereitstellung von\n"
 "            Nutzerkonten und\n"
 "            Durchführung des Nutzungsvertrags.\n"
 "        "
@@ -511,10 +510,11 @@ msgstr ""
 "            execution of the user agreement.\n"
 "        "
 
-#: home/templates/datenschutz.html:55
+#: home/templates/datenschutz.html:62
 msgid ""
 "<strong>Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse):</strong> für "
-"technisch notwendige Maßnahmen zur\n"
+"technisch\n"
+"            notwendige Maßnahmen zur\n"
 "            Sicherstellung des Betriebs, zur IT-Sicherheit sowie zur "
 "Missbrauchs- und Fehlerprävention.\n"
 "        "
@@ -525,28 +525,30 @@ msgstr ""
 "prevention.\n"
 "        "
 
-#: home/templates/datenschutz.html:59
+#: home/templates/datenschutz.html:67
 msgid ""
 "Eine Verarbeitung auf Grundlage berechtigter Interessen erfolgt nur, sofern "
-"keine überwiegenden Interessen oder\n"
+"keine überwiegenden\n"
+"        Interessen oder\n"
 "        Grundrechte der betroffenen Personen entgegenstehen."
 msgstr ""
 "Processing based on legitimate interests is only carried out if no "
 "overriding interests or\n"
 "        fundamental rights of the affected persons oppose it."
 
-#: home/templates/datenschutz.html:63
+#: home/templates/datenschutz.html:72
 msgid "4. Eingesetzte Dienste und Drittanbieter"
 msgstr "4. Services and Third Parties Used"
 
-#: home/templates/datenschutz.html:65
+#: home/templates/datenschutz.html:74
 msgid "4.1 Google reCAPTCHA (Google LLC)"
 msgstr "4.1 Google reCAPTCHA (Google LLC)"
 
-#: home/templates/datenschutz.html:66
+#: home/templates/datenschutz.html:75
 msgid ""
 "Zur Absicherung gegen automatisierte Zugriffe verwenden wir Google "
-"reCAPTCHA. Dabei werden Nutzerdaten wie\n"
+"reCAPTCHA. Dabei werden\n"
+"        Nutzerdaten wie\n"
 "        IP-Adresse, Mausbewegungen und ggf. weitere technische Merkmale an "
 "Google übermittelt."
 msgstr ""
@@ -555,15 +557,15 @@ msgstr ""
 "        IP address, mouse movements and possibly other technical features "
 "are transmitted to Google."
 
-#: home/templates/datenschutz.html:68
+#: home/templates/datenschutz.html:78
 msgid "Die Einbindung erfolgt erst nach aktiver Zustimmung des Nutzers."
 msgstr "Integration only takes place after active user consent."
 
-#: home/templates/datenschutz.html:70
+#: home/templates/datenschutz.html:80
 msgid "4.2 Cookies und ähnliche Technologien"
 msgstr "4.2 Cookies and Similar Technologies"
 
-#: home/templates/datenschutz.html:71
+#: home/templates/datenschutz.html:81
 msgid ""
 "Wir speichern Informationen auf Ihrem Endgerät oder lesen sie dort aus "
 "(Cookies, localStorage, Cache des Service Workers). Das Speichern und "
@@ -582,7 +584,7 @@ msgstr ""
 "(Section 25 para. 1 TDDDG). Any further processing of personal data is based "
 "on the GDPR legal bases listed in the table."
 
-#: home/templates/datenschutz.html:76
+#: home/templates/datenschutz.html:90
 msgid ""
 "Ihre Einwilligungen können Sie jederzeit mit Wirkung für die Zukunft ändern "
 "oder widerrufen: über das Keks-Symbol unten auf jeder Seite oder <a "
@@ -592,36 +594,36 @@ msgstr ""
 "future: via the cookie icon at the bottom of every page or <a href=\"#\" "
 "data-open-cookie-settings>here in the cookie settings</a>."
 
-#: home/templates/datenschutz.html:81
+#: home/templates/datenschutz.html:97
 msgid "Auf Ihrem Endgerät gespeicherte Informationen"
 msgstr "Information stored on your device"
 
-#: home/templates/datenschutz.html:84
+#: home/templates/datenschutz.html:100
 msgid "Name"
 msgstr "Name"
 
-#: home/templates/datenschutz.html:85
+#: home/templates/datenschutz.html:101
 msgid "Art"
 msgstr "Type"
 
-#: home/templates/datenschutz.html:86
+#: home/templates/datenschutz.html:102
 msgid "Zweck"
 msgstr "Purpose"
 
-#: home/templates/datenschutz.html:87
+#: home/templates/datenschutz.html:103
 msgid "Speicherdauer"
 msgstr "Storage Duration"
 
-#: home/templates/datenschutz.html:88
+#: home/templates/datenschutz.html:104
 msgid "Rechtsgrundlage"
 msgstr "Legal basis"
 
-#: home/templates/datenschutz.html:94 home/templates/datenschutz.html:103
-#: home/templates/datenschutz.html:111 home/templates/datenschutz.html:119
+#: home/templates/datenschutz.html:110 home/templates/datenschutz.html:120
+#: home/templates/datenschutz.html:128 home/templates/datenschutz.html:136
 msgid "Cookie (eigenes)"
 msgstr "Cookie (first-party)"
 
-#: home/templates/datenschutz.html:95
+#: home/templates/datenschutz.html:111
 msgid ""
 "Hält Sie angemeldet und verbindet Ihre Anfragen mit Ihrer Sitzung auf "
 "unserem Server (auch während einer Anmeldung mit Google oder Apple). Enthält "
@@ -631,15 +633,15 @@ msgstr ""
 "(also while signing in with Google or Apple). Contains only a random "
 "identifier."
 
-#: home/templates/datenschutz.html:98
+#: home/templates/datenschutz.html:115
 msgid "2 Wochen oder bis zur Abmeldung"
 msgstr "2 weeks or until you sign out"
 
-#: home/templates/datenschutz.html:99
+#: home/templates/datenschutz.html:116
 msgid "§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. b DSGVO"
 msgstr "Section 25 para. 2 no. 2 TDDDG; Art. 6 para. 1 lit. b GDPR"
 
-#: home/templates/datenschutz.html:104
+#: home/templates/datenschutz.html:121
 msgid ""
 "Schützt Formulare vor gefälschten Anfragen fremder Webseiten (Cross-Site-"
 "Request-Forgery)."
@@ -647,25 +649,25 @@ msgstr ""
 "Protects forms against forged requests from other websites (cross-site "
 "request forgery)."
 
-#: home/templates/datenschutz.html:106
+#: home/templates/datenschutz.html:123
 msgid "1 Jahr"
 msgstr "1 year"
 
-#: home/templates/datenschutz.html:107 home/templates/datenschutz.html:115
+#: home/templates/datenschutz.html:124 home/templates/datenschutz.html:132
 msgid "§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. f DSGVO"
 msgstr "Section 25 para. 2 no. 2 TDDDG; Art. 6 para. 1 lit. f GDPR"
 
-#: home/templates/datenschutz.html:112
+#: home/templates/datenschutz.html:129
 msgid ""
 "Überbringt kurze Hinweise wie „Gespeichert“ an die nächste aufgerufene Seite."
 msgstr ""
 "Carries short notices such as \"Saved\" over to the next page you open."
 
-#: home/templates/datenschutz.html:114
+#: home/templates/datenschutz.html:131
 msgid "Bis zur Anzeige des Hinweises, höchstens bis zum Schließen des Browsers"
 msgstr "Until the notice is shown, at most until you close the browser"
 
-#: home/templates/datenschutz.html:120
+#: home/templates/datenschutz.html:137
 msgid ""
 "Enthält die Zeitzone Ihres Browsers (z. B. „Europe/Berlin“), damit wir Ihnen "
 "Zeiten in Ihrer Ortszeit anzeigen (siehe <a href=\"#zeitzone\">4.3</a>). "
@@ -675,22 +677,22 @@ msgstr ""
 "show you times in your local time (see <a href=\"#zeitzone\">4.3</a>). Only "
 "set with your consent (category \"Time zone\")."
 
-#: home/templates/datenschutz.html:123
+#: home/templates/datenschutz.html:142
 msgid "180 Tage; bei Widerruf wird es beim nächsten Seitenaufruf gelöscht"
 msgstr ""
 "180 days; if you withdraw consent, it is deleted the next time you open a "
 "page"
 
-#: home/templates/datenschutz.html:124 home/templates/datenschutz.html:166
+#: home/templates/datenschutz.html:143 home/templates/datenschutz.html:198
 msgid "§ 25 Abs. 1 TDDDG; Art. 6 Abs. 1 lit. a DSGVO"
 msgstr "Section 25 para. 1 TDDDG; Art. 6 para. 1 lit. a GDPR"
 
-#: home/templates/datenschutz.html:128 home/templates/datenschutz.html:136
-#: home/templates/datenschutz.html:144
+#: home/templates/datenschutz.html:147 home/templates/datenschutz.html:156
+#: home/templates/datenschutz.html:164 home/templates/datenschutz.html:173
 msgid "localStorage"
 msgstr "localStorage"
 
-#: home/templates/datenschutz.html:129
+#: home/templates/datenschutz.html:148
 msgid ""
 "Speichert Ihre Auswahl im Cookie-Banner, damit wir Sie nicht bei jedem "
 "Besuch erneut fragen und Ihre Entscheidung beachten können."
@@ -698,12 +700,15 @@ msgstr ""
 "Stores your choice in the cookie banner so that we don't ask you again on "
 "every visit and can respect your decision."
 
-#: home/templates/datenschutz.html:131
+#: home/templates/datenschutz.html:151 home/templates/datenschutz.html:159
 msgid ""
-"Bis Sie Ihre Auswahl ändern oder die Website-Daten in Ihrem Browser löschen"
-msgstr "Until you change your choice or delete the site data in your browser"
+"6 Monate, danach fragen wir erneut; oder bis Sie Ihre Auswahl ändern bzw. "
+"die Website-Daten in Ihrem Browser löschen"
+msgstr ""
+"6 months, after which we will ask again; or until you change your choice or "
+"delete the site data in your browser"
 
-#: home/templates/datenschutz.html:132
+#: home/templates/datenschutz.html:152 home/templates/datenschutz.html:160
 msgid ""
 "§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. c DSGVO i. V. m. Art. 7 Abs. 1 "
 "DSGVO"
@@ -711,7 +716,15 @@ msgstr ""
 "Section 25 para. 2 no. 2 TDDDG; Art. 6 para. 1 lit. c GDPR in conjunction "
 "with Art. 7 para. 1 GDPR"
 
-#: home/templates/datenschutz.html:137
+#: home/templates/datenschutz.html:157
+msgid ""
+"Speichert den Zeitpunkt Ihrer Auswahl im Cookie-Banner, damit wir Sie nach "
+"sechs Monaten erneut um Ihre Einwilligung bitten können."
+msgstr ""
+"Stores the time of your choice in the cookie banner so that we can ask for "
+"your consent again after six months."
+
+#: home/templates/datenschutz.html:165
 msgid ""
 "Merkt sich, ob Sie das Weihnachtsdesign ein- oder ausgeschaltet haben. Wird "
 "nur gespeichert, wenn Sie den Schalter selbst betätigen."
@@ -719,17 +732,17 @@ msgstr ""
 "Remembers whether you turned the Christmas design on or off. Only stored "
 "when you use the switch yourself."
 
-#: home/templates/datenschutz.html:139 home/templates/datenschutz.html:148
-#: home/templates/datenschutz.html:157
+#: home/templates/datenschutz.html:168 home/templates/datenschutz.html:178
+#: home/templates/datenschutz.html:188
 msgid "Bis Sie die Website-Daten in Ihrem Browser löschen"
 msgstr "Until you delete the site data in your browser"
 
-#: home/templates/datenschutz.html:140 home/templates/datenschutz.html:149
-#: home/templates/datenschutz.html:158
+#: home/templates/datenschutz.html:169 home/templates/datenschutz.html:179
+#: home/templates/datenschutz.html:189
 msgid "§ 25 Abs. 2 Nr. 2 TDDDG"
 msgstr "Section 25 para. 2 no. 2 TDDDG"
 
-#: home/templates/datenschutz.html:145
+#: home/templates/datenschutz.html:174
 msgid ""
 "Nur bei aktivierten Push-Benachrichtigungen: Merkt sich, dass Ihr Push-"
 "Abonnement (Ihre Nutzer-ID und die Adresse beim Push-Dienst) bereits an "
@@ -741,15 +754,15 @@ msgstr ""
 "been sent to our server, so that this doesn't happen again on every page "
 "view."
 
-#: home/templates/datenschutz.html:152
+#: home/templates/datenschutz.html:182
 msgid "Service Worker und Cache"
 msgstr "Service worker and cache"
 
-#: home/templates/datenschutz.html:153
+#: home/templates/datenschutz.html:183
 msgid "Service Worker, Cache Storage"
 msgstr "Service worker, Cache Storage"
 
-#: home/templates/datenschutz.html:154
+#: home/templates/datenschutz.html:184
 msgid ""
 "Ermöglicht die Nutzung als App, den Empfang von Push-Benachrichtigungen und "
 "zeigt ohne Internetverbindung eine Offline-Seite. Im Cache liegt nur diese "
@@ -759,15 +772,15 @@ msgstr ""
 "page when there is no internet connection. The cache holds only this offline "
 "page, no personal data."
 
-#: home/templates/datenschutz.html:161
+#: home/templates/datenschutz.html:192
 msgid "Cookies von Google reCAPTCHA"
 msgstr "Google reCAPTCHA cookies"
 
-#: home/templates/datenschutz.html:162
+#: home/templates/datenschutz.html:193
 msgid "Cookie (Drittanbieter)"
 msgstr "Cookie (third-party)"
 
-#: home/templates/datenschutz.html:163
+#: home/templates/datenschutz.html:194
 msgid ""
 "Schutz der Registrierung vor automatisierten Zugriffen (siehe 4.1). Wird nur "
 "mit Ihrer Einwilligung (Kategorie „reCAPTCHA“) geladen."
@@ -775,11 +788,11 @@ msgstr ""
 "Protects registration against automated access (see 4.1). Only loaded with "
 "your consent (category \"reCAPTCHA\")."
 
-#: home/templates/datenschutz.html:165
+#: home/templates/datenschutz.html:197
 msgid "Nach Angaben von Google bis zu 6 Monate"
 msgstr "According to Google, up to 6 months"
 
-#: home/templates/datenschutz.html:171
+#: home/templates/datenschutz.html:203
 msgid ""
 "Informationen im localStorage verbleiben auf Ihrem Endgerät und werden nicht "
 "automatisch an uns übertragen. Cookies sendet Ihr Browser bei jedem Aufruf "
@@ -789,11 +802,11 @@ msgstr ""
 "sent to us. Cookies are sent by your browser to our server every time you "
 "open one of our pages."
 
-#: home/templates/datenschutz.html:174
+#: home/templates/datenschutz.html:208
 msgid "4.3 Anzeige von Zeiten in Ihrer Zeitzone"
 msgstr "4.3 Showing Times in Your Time Zone"
 
-#: home/templates/datenschutz.html:175
+#: home/templates/datenschutz.html:209
 msgid ""
 "Wir speichern alle Zeitpunkte in koordinierter Weltzeit (UTC) und zeigen sie "
 "Ihnen in Ihrer Zeitzone an. Ohne weitere Angaben verwenden wir deutsche Zeit "
@@ -803,7 +816,7 @@ msgstr ""
 "them to you in your time zone. Without further information, we use German "
 "time (Europe/Berlin)."
 
-#: home/templates/datenschutz.html:178
+#: home/templates/datenschutz.html:213
 msgid ""
 "<strong>Mit Ihrer Einwilligung</strong> (Kategorie „Zeitzone“ im Cookie-"
 "Banner) liest ein Skript die in Ihrem Browser eingestellte Zeitzone aus und "
@@ -815,7 +828,7 @@ msgstr ""
 "the cookie <code>cq_time_zone</code>. No other characteristics of your "
 "device are read."
 
-#: home/templates/datenschutz.html:181
+#: home/templates/datenschutz.html:218
 msgid ""
 "<strong>Mit Nutzerkonto:</strong> Haben Sie in Ihrem Profil noch keine "
 "Zeitzone gespeichert und eingewilligt, übernehmen wir die Zeitzone aus dem "
@@ -830,7 +843,7 @@ msgstr ""
 "yourself in the settings or take it over from your browser there with a "
 "click. We also use it for times in emails and notifications to you."
 
-#: home/templates/datenschutz.html:186
+#: home/templates/datenschutz.html:224
 msgid ""
 "Rechtsgrundlage für das Auslesen und Speichern im Browser ist Ihre "
 "Einwilligung (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Die Zeitzone "
@@ -843,7 +856,7 @@ msgstr ""
 "zone in your profile as an account setting to perform the terms of use (Art. "
 "6 para. 1 lit. b GDPR) until you change it or delete your user account."
 
-#: home/templates/datenschutz.html:189
+#: home/templates/datenschutz.html:229
 msgid ""
 "Widerrufen Sie Ihre Einwilligung, löschen wir das Cookie beim nächsten "
 "Seitenaufruf. Eine bereits in Ihrem Profil gespeicherte Zeitzone bleibt als "
@@ -854,11 +867,11 @@ msgstr ""
 "page. A time zone already saved in your profile remains as a setting; you "
 "can change it in the settings at any time or ask us to delete it."
 
-#: home/templates/datenschutz.html:193
+#: home/templates/datenschutz.html:235
 msgid "4.4 Anmeldung mit Google oder Apple"
 msgstr "4.4 Signing In with Google or Apple"
 
-#: home/templates/datenschutz.html:194
+#: home/templates/datenschutz.html:236
 msgid ""
 "Sie können sich statt mit Benutzername und Passwort auch mit Ihrem Google- "
 "oder Apple-Konto registrieren und anmelden. Dafür leiten wir Sie zu Google "
@@ -869,7 +882,7 @@ msgstr ""
 "your Google or Apple account. To do so, we redirect you to Google or Apple, "
 "where you sign in and decide which data is shared."
 
-#: home/templates/datenschutz.html:198
+#: home/templates/datenschutz.html:241
 msgid ""
 "<strong>Google</strong> (Google Ireland Limited, Gordon House, Barrow "
 "Street, Dublin 4, Irland, und Google LLC, USA) übermittelt uns Ihre Google-"
@@ -882,7 +895,7 @@ msgstr ""
 "ID, your email address, your name and other details of your basic Google "
 "profile (e.g. the address of your profile picture and your language setting)."
 
-#: home/templates/datenschutz.html:202
+#: home/templates/datenschutz.html:247
 msgid ""
 "<strong>Apple</strong> (Apple Distribution International Ltd., Hollyhill "
 "Industrial Estate, Cork, Irland, und Apple Inc., USA) übermittelt uns Ihre "
@@ -895,7 +908,7 @@ msgstr ""
 "ID, your email address (or, if you choose, an anonymous relay address from "
 "Apple) and – only when you first sign in – your name."
 
-#: home/templates/datenschutz.html:207
+#: home/templates/datenschutz.html:254
 msgid ""
 "Wir speichern diese Angaben zusammen mit Ihrem Nutzerkonto. Aus Ihrem Namen "
 "bilden wir Ihren Benutzernamen, sofern er noch frei ist, sonst aus Ihrer E-"
@@ -909,7 +922,7 @@ msgstr ""
 "rankings, families and on your profile); you can change it in the settings "
 "at any time."
 
-#: home/templates/datenschutz.html:211
+#: home/templates/datenschutz.html:259
 msgid ""
 "Rechtsgrundlage ist die Durchführung des Nutzungsvertrags (Art. 6 Abs. 1 "
 "lit. b DSGVO). Die Daten speichern wir bis zur Löschung Ihres Nutzerkontos. "
@@ -923,11 +936,11 @@ msgstr ""
 "policies for details. For transfers to the USA, see the section \"Transfer "
 "of Data to Third Countries\"."
 
-#: home/templates/datenschutz.html:216
+#: home/templates/datenschutz.html:266
 msgid "4.5 Push-Benachrichtigungen"
 msgstr "4.5 Push Notifications"
 
-#: home/templates/datenschutz.html:217
+#: home/templates/datenschutz.html:267
 msgid ""
 "Wenn Sie angemeldet sind und Benachrichtigungen in Ihrem Browser oder Ihrem "
 "Gerät erlauben, senden wir Ihnen Hinweise zu Ihren Aktivitäten (z. B. neue "
@@ -937,7 +950,7 @@ msgstr ""
 "device, we send you updates on your activities (e.g. new messages in your "
 "family) as push notifications."
 
-#: home/templates/datenschutz.html:221
+#: home/templates/datenschutz.html:272
 msgid ""
 "<strong>Im Browser (Web-Push):</strong> Wir speichern die Adresse Ihres "
 "Abonnements beim Push-Dienst Ihres Browsers, die zugehörigen Schlüssel, den "
@@ -955,7 +968,7 @@ msgstr ""
 "end-to-end encrypted, but the service sees the time, size and recipient "
 "address."
 
-#: home/templates/datenschutz.html:226
+#: home/templates/datenschutz.html:280
 msgid ""
 "<strong>In der iOS-App:</strong> Wir speichern das Geräte-Token des Apple "
 "Push Notification Service, die App-Kennung, die App-Version sowie Zeitpunkte "
@@ -967,7 +980,7 @@ msgstr ""
 "registration and last use. Messages, including their content, are delivered "
 "through Apple (Apple Inc., USA)."
 
-#: home/templates/datenschutz.html:231
+#: home/templates/datenschutz.html:285
 msgid ""
 "Rechtsgrundlage ist Ihre Einwilligung, die Sie durch das Erlauben der "
 "Benachrichtigungen erteilen (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). "
@@ -981,27 +994,22 @@ msgstr ""
 "information at the latest together with your user account. For transfers to "
 "third countries, see the following section."
 
-#: home/templates/datenschutz.html:236
+#: home/templates/datenschutz.html:292
 msgid "Übermittlung von Daten in Drittländer"
 msgstr "Transmission of Data to Third Countries"
 
-#: home/templates/datenschutz.html:237
-#| msgid ""
-#| "Bei der Nutzung bestimmter Dienste (z. B. YouTube oder Google reCAPTCHA) "
-#| "kann es zu einer Übermittlung\n"
-#| "        personenbezogener Daten an Server der Google LLC mit Sitz in den "
-#| "USA kommen."
+#: home/templates/datenschutz.html:293
 msgid ""
 "Bei der Nutzung bestimmter Dienste (z. B. Google reCAPTCHA) kann es zu einer "
 "Übermittlung\n"
 "        personenbezogener Daten an Server der Google LLC mit Sitz in den USA "
 "kommen."
 msgstr ""
-"When using certain services (e.g. Google reCAPTCHA), personal "
-"data may be transmitted\n"
+"When using certain services (e.g. Google reCAPTCHA), personal data may be "
+"transmitted\n"
 "        to servers of Google LLC located in the USA."
 
-#: home/templates/datenschutz.html:239
+#: home/templates/datenschutz.html:295
 msgid ""
 "Bei der Anmeldung mit Google oder Apple und bei Push-Benachrichtigungen "
 "können Daten an Google, Apple, Microsoft oder Mozilla in den USA übermittelt "
@@ -1012,10 +1020,11 @@ msgstr ""
 "be transferred to Google, Apple, Microsoft or Mozilla in the USA. Google, "
 "Apple and Microsoft are certified under the EU-U.S. Data Privacy Framework."
 
-#: home/templates/datenschutz.html:242
+#: home/templates/datenschutz.html:300
 msgid ""
 "Google ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Dennoch "
-"besteht bei Datenübermittlungen in die\n"
+"besteht bei\n"
+"        Datenübermittlungen in die\n"
 "        USA ein Restrisiko, dass US-Behörden auf personenbezogene Daten "
 "zugreifen können, ohne dass Betroffenen\n"
 "        hiergegen effektive Rechtsbehelfe zur Verfügung stehen."
@@ -1026,38 +1035,34 @@ msgstr ""
 "persons having\n"
 "        effective legal remedies available against this."
 
-#: home/templates/datenschutz.html:245
-#| msgid ""
-#| "Die Nutzung von YouTube, reCAPTCHA und Push-Benachrichtigungen erfolgt "
-#| "nur nach Ihrer Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO, die "
-#| "Anmeldung mit Google oder Apple nur, wenn Sie diese Anmeldeart selbst "
-#| "wählen."
+#: home/templates/datenschutz.html:304
 msgid ""
 "Die Nutzung von reCAPTCHA und Push-Benachrichtigungen erfolgt nur nach Ihrer "
 "Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO, die Anmeldung mit Google oder "
 "Apple nur, wenn Sie diese Anmeldeart selbst wählen."
 msgstr ""
-"reCAPTCHA and push notifications are only used with your consent "
-"pursuant to Art. 6 para. 1 lit. a GDPR; signing in with Google or Apple only "
-"happens if you choose this sign-in method yourself."
+"reCAPTCHA and push notifications are only used with your consent pursuant to "
+"Art. 6 para. 1 lit. a GDPR; signing in with Google or Apple only happens if "
+"you choose this sign-in method yourself."
 
-#: home/templates/datenschutz.html:250
+#: home/templates/datenschutz.html:310
 msgid "5. Speicherdauer"
 msgstr "5. Storage Duration"
 
-#: home/templates/datenschutz.html:251
+#: home/templates/datenschutz.html:311
 msgid ""
 "Personenbezogene Daten werden nur so lange gespeichert, wie dies für die "
-"jeweiligen Zwecke erforderlich ist."
+"jeweiligen Zwecke\n"
+"        erforderlich ist."
 msgstr ""
 "Personal data is only stored for as long as necessary for the respective "
 "purposes."
 
-#: home/templates/datenschutz.html:254
+#: home/templates/datenschutz.html:315
 msgid "Accountdaten: bis zur Löschung des Nutzerkontos."
 msgstr "Account data: until deletion of the user account."
 
-#: home/templates/datenschutz.html:255
+#: home/templates/datenschutz.html:316
 msgid ""
 "Inhalte (Artikel, Kommentare etc.): bis zur Löschung durch den Nutzer oder "
 "Beendigung des\n"
@@ -1071,10 +1076,11 @@ msgstr ""
 "            unless legal retention obligations exist.\n"
 "        "
 
-#: home/templates/datenschutz.html:259
+#: home/templates/datenschutz.html:320
 msgid ""
 "Server-Logfiles: Server-Logfiles werden zunächst mit IP-Adresse erhoben und "
-"unmittelbar anonymisiert. Die\n"
+"unmittelbar\n"
+"            anonymisiert. Die\n"
 "            anonymisierten Protokolldaten werden für maximal 14 Tage "
 "gespeichert.\n"
 "        "
@@ -1084,7 +1090,7 @@ msgstr ""
 "            anonymized log data is stored for a maximum of 14 days.\n"
 "        "
 
-#: home/templates/datenschutz.html:262
+#: home/templates/datenschutz.html:324
 msgid ""
 "Fehlerprotokolle: maximal 14 Tage, sofern keine sicherheitsrelevanten "
 "Vorfälle eine längere\n"
@@ -1098,61 +1104,62 @@ msgstr ""
 "            .\n"
 "        "
 
-#: home/templates/datenschutz.html:266
+#: home/templates/datenschutz.html:328
 msgid ""
 "Sicherungskopien (Backups): werden regelmäßig überschrieben und spätestens "
 "nach 30 Tagen gelöscht."
 msgstr ""
 "Backups: are regularly overwritten and deleted at the latest after 30 days."
 
-#: home/templates/datenschutz.html:268
+#: home/templates/datenschutz.html:330
 msgid "Gesetzliche Aufbewahrungspflichten bleiben unberührt."
 msgstr "Legal retention obligations remain unaffected."
 
-#: home/templates/datenschutz.html:270
+#: home/templates/datenschutz.html:332
 msgid "6. Betroffenenrechte"
 msgstr "6. Data Subject Rights"
 
-#: home/templates/datenschutz.html:271
+#: home/templates/datenschutz.html:333
 msgid "Nutzer haben das Recht auf:"
 msgstr "Users have the right to:"
 
-#: home/templates/datenschutz.html:273
+#: home/templates/datenschutz.html:335
 msgid "Auskunft über die gespeicherten Daten (Art. 15 DSGVO)"
 msgstr "Information about stored data (Art. 15 GDPR)"
 
-#: home/templates/datenschutz.html:274
+#: home/templates/datenschutz.html:336
 msgid "Berichtigung unrichtiger Daten (Art. 16 DSGVO)"
 msgstr "Correction of incorrect data (Art. 16 GDPR)"
 
-#: home/templates/datenschutz.html:275
+#: home/templates/datenschutz.html:337
 msgid "Löschung der Daten (Art. 17 DSGVO)"
 msgstr "Deletion of data (Art. 17 GDPR)"
 
-#: home/templates/datenschutz.html:276
+#: home/templates/datenschutz.html:338
 msgid "Einschränkung der Verarbeitung (Art. 18 DSGVO)"
 msgstr "Restriction of processing (Art. 18 GDPR)"
 
-#: home/templates/datenschutz.html:277
+#: home/templates/datenschutz.html:339
 msgid "Datenübertragbarkeit (Art. 20 DSGVO)"
 msgstr "Data portability (Art. 20 GDPR)"
 
-#: home/templates/datenschutz.html:278
+#: home/templates/datenschutz.html:340
 msgid "Widerruf erteilter Einwilligungen (Art. 7 Abs. 3 DSGVO)"
 msgstr "Revocation of granted consents (Art. 7 para. 3 GDPR)"
 
-#: home/templates/datenschutz.html:279
+#: home/templates/datenschutz.html:341
 msgid "Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)"
 msgstr "Objection to processing (Art. 21 GDPR)"
 
-#: home/templates/datenschutz.html:282
+#: home/templates/datenschutz.html:344
 msgid "7. Datenspeicherung"
 msgstr "7. Data Storage"
 
-#: home/templates/datenschutz.html:283
+#: home/templates/datenschutz.html:345
 msgid ""
 "Wir speichern personenbezogene Daten auf einem eigenen, passwortgeschützten "
-"Server in Nürnberg, Deutschland. Die\n"
+"Server in Nürnberg,\n"
+"        Deutschland. Die\n"
 "        Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO "
 "zur Durchführung des Nutzungsvertrags sowie\n"
 "        Art. 6 Abs. 1 lit. f DSGVO zur Sicherstellung der IT-Sicherheit. Um\n"
@@ -1176,10 +1183,11 @@ msgstr ""
 "        excluded. Google is certified under the EU-U.S. Data Privacy "
 "Framework."
 
-#: home/templates/datenschutz.html:290
+#: home/templates/datenschutz.html:353
 msgid ""
 "Der Zugriff auf diese Daten ist auf berechtigte Personen beschränkt. Die "
-"Daten werden gelöscht, sobald der Zweck\n"
+"Daten werden gelöscht,\n"
+"        sobald der Zweck\n"
 "        der Speicherung entfällt und keine gesetzlichen "
 "Aufbewahrungspflichten bestehen."
 msgstr ""
@@ -1187,15 +1195,16 @@ msgstr ""
 "as soon as the purpose\n"
 "        of storage ceases and no legal retention obligations exist."
 
-#: home/templates/datenschutz.html:293
+#: home/templates/datenschutz.html:357
 msgid "8. Hinweise zur Nutzung des Standorts"
 msgstr "8. Notes on Location Usage"
 
-#: home/templates/datenschutz.html:295
+#: home/templates/datenschutz.html:359
 #, python-format
 msgid ""
-"Zur Bereitstellung der <a href=\"%(track_actions)s\">Tracking-Funktion</a> "
-"ist der Zugriff auf\n"
+"Zur Bereitstellung der\n"
+"        <a href=\"%(track_actions)s\">Tracking-Funktion</a> ist der Zugriff "
+"auf\n"
 "        Standortdaten Ihres Endgeräts erforderlich. Die\n"
 "        Verarbeitung der Standortdaten erfolgt ausschließlich lokal auf "
 "Ihrem Endgerät (Frontend) und dient\n"
@@ -1208,10 +1217,11 @@ msgstr ""
 "end device (frontend) and serves\n"
 "        exclusively the calculation of the distance traveled."
 
-#: home/templates/datenschutz.html:300
+#: home/templates/datenschutz.html:365
 msgid ""
 "Eine Übermittlung konkreter Standortdaten an unsere Server oder an Dritte "
-"findet nicht statt. Die Standortdaten\n"
+"findet nicht statt. Die\n"
+"        Standortdaten\n"
 "        werden ausschließlich temporär im Arbeitsspeicher Ihres Endgeräts "
 "verarbeitet und nicht dauerhaft\n"
 "        gespeichert."
@@ -1222,14 +1232,16 @@ msgstr ""
 "device and not permanently\n"
 "        stored."
 
-#: home/templates/datenschutz.html:304
+#: home/templates/datenschutz.html:370
 msgid ""
 "Die im Rahmen der lokalen Verarbeitung berechnete zurückgelegte Distanz wird "
-"an unsere Server übermittelt und\n"
+"an unsere Server\n"
+"        übermittelt und\n"
 "        dort personenbezogen gespeichert, um Ihnen die Nutzung der Tracking-"
 "Funktion sowie die Anzeige Ihrer\n"
 "        zurückgelegten Distanz zu ermöglichen. Eine Speicherung konkreter "
-"Standortdaten erfolgt zu keinem Zeitpunkt."
+"Standortdaten erfolgt zu keinem Zeitpunkt.\n"
+"    "
 msgstr ""
 "The distance traveled calculated as part of the local processing is "
 "transmitted to our servers and\n"
@@ -1238,20 +1250,22 @@ msgstr ""
 "        distance traveled. Storage of specific location data does not take "
 "place at any time."
 
-#: home/templates/datenschutz.html:308
+#: home/templates/datenschutz.html:376
 msgid ""
 "Die Speicherung der personenbezogenen Distanzdaten erfolgt bis zur manuellen "
-"Löschung durch Sie oder bis zur\n"
+"Löschung durch Sie oder\n"
+"        bis zur\n"
 "        Löschung Ihres Nutzerkontos."
 msgstr ""
 "The storage of the personalized distance data takes place until manual "
 "deletion by you or until the\n"
 "        deletion of your user account."
 
-#: home/templates/datenschutz.html:311
+#: home/templates/datenschutz.html:380
 msgid ""
 "Rechtsgrundlage für die Verarbeitung der Standortdaten ist Ihre Einwilligung "
-"gemäß Art. 6 Abs. 1 lit. a DSGVO.\n"
+"gemäß Art. 6 Abs. 1\n"
+"        lit. a DSGVO.\n"
 "        Die Speicherung der Distanzdaten erfolgt auf Grundlage von Art. 6 "
 "Abs. 1 lit. b DSGVO, soweit dies zur\n"
 "        Bereitstellung der Tracking-Funktion erforderlich ist."
@@ -1262,22 +1276,24 @@ msgstr ""
 "to the extent that this is necessary for\n"
 "        providing the tracking function."
 
-#: home/templates/datenschutz.html:315
+#: home/templates/datenschutz.html:385
 msgid ""
 "Sie können Ihre Einwilligung jederzeit über die Einstellungen Ihres "
-"Endgeräts oder Browsers widerrufen."
+"Endgeräts oder Browsers\n"
+"        widerrufen."
 msgstr ""
 "You can revoke your consent at any time via the settings of your end device "
 "or browser."
 
-#: home/templates/datenschutz.html:318
+#: home/templates/datenschutz.html:389
 msgid "9. Datenverarbeitung bei Nutzung der App"
 msgstr "9. Data Processing When Using the App"
 
-#: home/templates/datenschutz.html:319
+#: home/templates/datenschutz.html:390
 msgid ""
 "Beim Aufruf der App werden technisch notwendige Zugriffsdaten verarbeitet. "
-"Dazu gehören Datum und Uhrzeit des\n"
+"Dazu gehören Datum und\n"
+"        Uhrzeit des\n"
 "        Zugriffs, aufgerufene Seiten, Browsertyp, Betriebssystem sowie "
 "anonymisierte IP-Adressen."
 msgstr ""
@@ -1286,20 +1302,22 @@ msgstr ""
 "        access, pages called up, browser type, operating system as well as "
 "anonymized IP addresses."
 
-#: home/templates/datenschutz.html:321
+#: home/templates/datenschutz.html:393
 msgid ""
 "Die IP-Adresse wird unmittelbar nach Erhebung anonymisiert, sodass ein "
-"Personenbezug nicht mehr hergestellt\n"
+"Personenbezug nicht mehr\n"
+"        hergestellt\n"
 "        werden kann."
 msgstr ""
 "The IP address is anonymized immediately after collection, so that a "
 "personal reference can no longer be established\n"
 "        ."
 
-#: home/templates/datenschutz.html:323
+#: home/templates/datenschutz.html:396
 msgid ""
 "Zur Fehleranalyse und Sicherstellung der Funktionsfähigkeit der App werden "
-"zusätzlich technische Protokolldaten\n"
+"zusätzlich technische\n"
+"        Protokolldaten\n"
 "        (z. B. Zeitpunkt, ausgeführte Aktion, Fehlermeldungen) gespeichert. "
 "Diese Fehlerprotokolle enthalten keine\n"
 "        IP-Adressen und keine unmittelbar identifizierenden "
@@ -1311,24 +1329,26 @@ msgstr ""
 "logs do not contain any\n"
 "        IP addresses and no directly identifying personal data."
 
-#: home/templates/datenschutz.html:326
+#: home/templates/datenschutz.html:400
 msgid ""
 "Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO "
-"(berechtigtes Interesse an IT-Sicherheit\n"
+"(berechtigtes Interesse an\n"
+"        IT-Sicherheit\n"
 "        und Stabilität der Plattform)."
 msgstr ""
 "The processing is based on Art. 6 para. 1 lit. f GDPR (legitimate interest "
 "in IT security\n"
 "        and stability of the platform)."
 
-#: home/templates/datenschutz.html:330
+#: home/templates/datenschutz.html:405
 msgid "10. Beschwerderecht bei der Aufsichtsbehörde"
 msgstr "10. Right to Complain to the Supervisory Authority"
 
-#: home/templates/datenschutz.html:331
+#: home/templates/datenschutz.html:406
 msgid ""
 "Betroffene Personen haben das Recht, sich bei einer "
-"Datenschutzaufsichtsbehörde zu beschweren, wenn sie der\n"
+"Datenschutzaufsichtsbehörde zu beschweren, wenn\n"
+"        sie der\n"
 "        Ansicht sind, dass die Verarbeitung ihrer personenbezogenen Daten "
 "gegen die DSGVO verstößt."
 msgstr ""
@@ -1336,22 +1356,24 @@ msgstr ""
 "authority if they\n"
 "        believe that the processing of their personal data violates the GDPR."
 
-#: home/templates/datenschutz.html:333
+#: home/templates/datenschutz.html:409
 msgid ""
 "Zuständig ist in der Regel die Datenschutzaufsichtsbehörde des Bundeslandes "
-"Ihres Wohnsitzes."
+"Ihres Wohnsitzes.\n"
+"    "
 msgstr ""
 "The competent authority is usually the data protection supervisory authority "
 "of the federal state of your place of residence."
 
-#: home/templates/datenschutz.html:335
+#: home/templates/datenschutz.html:412
 msgid "Besondere Hinweise zum Schutz von Kindern und Jugendlichen"
 msgstr "Special Notes on the Protection of Children and Young People"
 
-#: home/templates/datenschutz.html:336
+#: home/templates/datenschutz.html:413
 msgid ""
 "Diese App richtet sich auch an junge Nutzerinnen und Nutzer. Der Schutz "
-"personenbezogener Daten von Kindern und\n"
+"personenbezogener Daten von\n"
+"        Kindern und\n"
 "        Jugendlichen hat\n"
 "        für uns besondere Bedeutung."
 msgstr ""
@@ -1360,10 +1382,11 @@ msgstr ""
 "        young people has\n"
 "        special importance for us."
 
-#: home/templates/datenschutz.html:339
+#: home/templates/datenschutz.html:417
 msgid ""
 "Sofern für bestimmte Funktionen oder Dienste eine Einwilligung erforderlich "
-"ist, darf diese nur durch eine\n"
+"ist, darf diese nur\n"
+"        durch eine\n"
 "        volljährige oder erziehungsberechtigte Person erteilt werden. Nutzer "
 "bestätigen im Rahmen der Einwilligung,\n"
 "        hierzu berechtigt zu sein."
@@ -1374,43 +1397,44 @@ msgstr ""
 "of consent,\n"
 "        to be authorized to do so."
 
-#: home/templates/datenschutz.html:342
+#: home/templates/datenschutz.html:421
 msgid ""
 "Die datenschutzrechtliche Verantwortung für die App liegt bei einer "
-"volljährigen Person. Minderjährige handeln\n"
+"volljährigen Person.\n"
+"        Minderjährige handeln\n"
 "        nicht als Verantwortliche im Sinne der DSGVO."
 msgstr ""
 "The data protection responsibility for the app lies with an adult person. "
 "Minors do not act\n"
 "        as responsible parties within the meaning of the GDPR."
 
-#: home/templates/datenschutz.html:345
+#: home/templates/datenschutz.html:425
 msgid "Kontakt für Datenschutzfragen"
 msgstr "Contact for Data Protection Questions"
 
-#: home/templates/datenschutz.html:347
+#: home/templates/datenschutz.html:427
 #, python-format
 msgid ""
-"Für Datenschutzanliegen wenden Sie sich bitte an den oben angegebenen "
-"Kontakt (siehe auch <a\n"
+"Für Datenschutzanliegen wenden Sie sich bitte an den oben angegebenen\n"
+"        Kontakt (siehe auch <a\n"
 "            href=\"%(impressum)s\">Impressum</a>)"
 msgstr ""
 "For data protection concerns, please contact the contact details given above "
 "(see also <a\n"
 "            href=\"%(impressum)s\">Imprint</a>)"
 
-#: home/templates/datenschutz.html:350
+#: home/templates/datenschutz.html:431
 msgid "Änderungen dieser Datenschutzerklärung"
 msgstr "Changes to this Legal Notice"
 
-#: home/templates/datenschutz.html:352
+#: home/templates/datenschutz.html:433
 #, python-format
 msgid ""
-"Wir behalten uns vor, diese Datenschutzerklärung anzupassen, um sie an "
-"geänderte rechtliche Rahmenbedingungen\n"
+"Wir behalten uns vor, diese Datenschutzerklärung anzupassen, um sie an\n"
+"        geänderte rechtliche Rahmenbedingungen\n"
 "        oder bei Änderungen der Dienstleistung anzupassen. Die aktuelle "
 "Version ist stets unter <a\n"
-"                href=\"%(datenschutz)s\">dieser URL</a> zu finden."
+"            href=\"%(datenschutz)s\">dieser URL</a> zu finden."
 msgstr ""
 "We reserve the right to update this privacy policy to reflect changes in "
 "legal requirements or modifications to our services. The current version can "

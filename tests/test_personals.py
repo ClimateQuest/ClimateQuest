@@ -646,15 +646,18 @@ def FakeSocialLogin(extra_data):  # noqa: N802 - behaves like a class in the tes
 @pytest.mark.parametrize(
     "extra, expected",
     [
-        ({"name": {"firstName": "Ada", "lastName": "Lovelace"}, "email": "a@x.de"}, "Ada Lovelace"),
-        ({"given_name": "Ada", "email": "a@x.de"}, "Ada"),
-        ({"family_name": "Lovelace"}, "Lovelace"),
-        ({"name": "Plain Name"}, "Plain Name"),
-        ({"name": {"firstName": "", "lastName": ""}, "email": "only@x.de"}, "only@x.de"),
-        ({}, None),
+        ({"given_name": "Ada", "email": "a@x.de"}, "a@x.de"),
+        ({"email": ""}, ""),
+        ({"name": "Plain Name"}, ""),
     ],
 )
-def test_adapter_username(db, extra, expected):
+def test_adapter_extracts_email(extra, expected):
+    from personals.adapters import MySocialAccountAdapter
+
+    assert MySocialAccountAdapter()._extract_email(FakeSocialLogin(extra)) == expected
+
+
+def test_adapter_username(db):
     from personals.adapters import MySocialAccountAdapter
 
     username = MySocialAccountAdapter()._build_username()
