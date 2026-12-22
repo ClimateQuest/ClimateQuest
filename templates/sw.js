@@ -1,6 +1,15 @@
 const CACHE = "pwabuilder-page";
 
-const offlineFallbackPage = "/static/pwa/offline.html";
+// The offline page in every configured language; a failed navigation gets the one of its URL language prefix.
+const offlineFallbackPages = {{% for language in language_choices %}
+    "{{ language.code }}": "/{{ language.code }}{% url 'offline' %}",{% endfor %}
+};
+const defaultOfflineFallbackPage = offlineFallbackPages["{{ LANGUAGE_CODE }}"];
+
+function offlineFallbackPageFor(url) {
+    const languageCode = new URL(url).pathname.split("/")[1];
+    return offlineFallbackPages[languageCode] || defaultOfflineFallbackPage;
+}
 
 self.addEventListener("message", (event) => {
     if (event.data && event.data.type === "SKIP_WAITING") {
@@ -10,7 +19,7 @@ self.addEventListener("message", (event) => {
 
 self.addEventListener('install', async (event) => {
     event.waitUntil(caches.open(CACHE)
-        .then((cache) => cache.add(offlineFallbackPage)));
+        .then((cache) => cache.addAll(Object.values(offlineFallbackPages))));
 });
 
 // Native navigation preload (no Workbox runtime needed: saves several script downloads and start-up work).
@@ -35,7 +44,7 @@ self.addEventListener('fetch', (event) => {
             } catch (error) {
 
                 const cache = await caches.open(CACHE);
-                const cachedResp = await cache.match(offlineFallbackPage);
+                const cachedResp = await cache.match(offlineFallbackPageFor(event.request.url));
                 return cachedResp;
             }
         })());

@@ -15,16 +15,21 @@ from django.db.models import F, Sum
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 from django.utils.encoding import force_bytes
 from django.utils.html import escape
 from django.utils.http import url_has_allowed_host_and_scheme, urlsafe_base64_decode, urlsafe_base64_encode
+from django.utils.text import format_lazy
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 from django.views.decorators.csrf import csrf_exempt
 
 from aktionen.models import Aktion, Category
 from core.all_messages import all_messages
+from core.i18n import available_time_zones, is_supported_language, parse_time_zone
+from core.middleware.time_zone_middleware import remember_time_zone
 from family.models import Family
+from personals.ios_devices import user_for_registration_token
 from personals.models import UserErweitert
 from utils.functions import (
     WORLDWIDE_RANKING_NAME,
@@ -50,12 +55,19 @@ RECAPTCHA_MIN_SCORE = 0.5
 RECAPTCHA_TIMEOUT_SECONDS = 10
 RELOGIN_AFTER_DAYS = 2
 MAX_WEEKLY_GOAL = 100_000
-SUPPORTED_LANGUAGES = ("de", "en")
 STATISTICS_DEFAULT_DAYS = 30
 STATISTICS_MAX_DAYS = 3650
 STATISTICS_DAY_OPTIONS = [7, 30, 365]
-ACTIVATION_MAIL_SUBJECT = "ClimateQuest - dein Aktivierungslink ist da!"
+ACTIVATION_MAIL_SUBJECT = gettext_lazy("ClimateQuest - dein Aktivierungslink ist da!")
 USERNAME_MAX_LENGTH = User._meta.get_field("username").max_length
+FAMILY_MEMBER_DELETED = gettext_lazy(
+    "User {username}, mit dem / der du zusammen in einer Family warst, hat den eigenen Account gelöscht. "
+    "Von {username} gesendete Nachrichten werden auch gelöscht."
+)
+COMMUNITY_MEMBER_DELETED = gettext_lazy(
+    "User {username}, mit dem / der du zusammen in einer Community warst, hat den eigenen Account gelöscht. "
+    "Von {username} gesendete Nachrichten werden auch gelöscht."
+)
 
 
 def generate_verification_link(request):
@@ -76,7 +88,7 @@ def send_activation_mail(request, user, recipient, error_message=None):
     options = {"fehlermeldung": error_message} if error_message else {}
     return send_mail_function(
         request=request,
-        subject=ACTIVATION_MAIL_SUBJECT,
+        subject=str(ACTIVATION_MAIL_SUBJECT),
         message=_("Bitte klick auf den folgenden Link, um deine E-Mail-Adresse zu verifizieren: %(activation_link)s")
         % {"activation_link": link},
         recipient_list=recipient,
@@ -96,7 +108,6 @@ def login_view(request):
                 next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
             ):
                 next_url = "dashboard"
-            messages.info(request, "logged-in")
             return redirect(next_url)
         messages.error(request, all_messages["invalid_login_data"])
         return redirect("login_view")
@@ -170,11 +181,9 @@ def register_view(request):
 
     if not email:
         messages.success(request, all_messages["successfully_signed_up"])
-        messages.info(request, "logged-in")
         return redirect("dashboard")
 
     messages.success(request, all_messages["successfully_signed_up_email_not_verified"])
-    messages.info(request, "logged-in")
     send_activation_mail(
         request,
         user,
@@ -292,11 +301,22 @@ def _change_weekly_goal(request):
 
 def _change_language(request):
     lang = request.POST.get("lang")
-    if lang not in SUPPORTED_LANGUAGES:
+    if not is_supported_language(lang):
         messages.error(request, all_messages["internal_error"])
         return
     UserErweitert.objects.filter(user=request.user).update(lang=lang)
-    messages.success(request, "Sprache erfolgreich geändert" if lang == "de" else "Language successfully changed")
+    with translation.override(lang):  # the next page is shown in the new language
+        messages.success(request, str(all_messages["language_changed"]))
+
+
+def _change_time_zone(request):
+    time_zone = request.POST.get("time_zone")
+    if parse_time_zone(time_zone) is None:
+        messages.error(request, all_messages["invalid_time_zone"])
+        return
+    UserErweitert.objects.filter(user=request.user).update(time_zone=time_zone)
+    remember_time_zone(request, time_zone)
+    messages.success(request, all_messages["time_zone_changed"])
 
 
 def _change_boolean_setting(request, field, form_field, enabled_message, disabled_message):
@@ -316,24 +336,11 @@ def _delete_account(request):
     community_members = other_members.filter(families__communities__in=get_communities_of_user(user)).distinct()
     community_members = community_members.exclude(id__in=family_members.values("id"))
 
+    username = escaped(user.username)
     for member in family_members:
-        create_notification(
-            request,
-            f"User {escaped(user.username)}, mit dem / der du zusammen in einer Family warst, hat den eigenen Account "
-            f"gelöscht. Von {escaped(user.username)} gesendete Nachrichten werden auch gelöscht.",
-            f"User {escaped(user.username)}, who you were in a family with, has deleted their account. "
-            "Their messages will also be deleted.",
-            member,
-        )
+        create_notification(request, format_lazy(FAMILY_MEMBER_DELETED, username=username), member)
     for member in community_members:
-        create_notification(
-            request,
-            f"User {escaped(user.username)}, mit dem / der du zusammen in einer Community warst, hat den eigenen "
-            f"Account gelöscht. Von {escaped(user.username)} gesendete Nachrichten werden auch gelöscht.",
-            f"User {escaped(user.username)}, who you were in a community with, has deleted their account. "
-            "Their messages will also be deleted.",
-            member,
-        )
+        create_notification(request, format_lazy(COMMUNITY_MEMBER_DELETED, username=username), member)
     user.delete()
     logout(request)
     messages.error(request, all_messages["account_deleted"])
@@ -362,6 +369,7 @@ SETTINGS_ACTIONS = {
     "change_statement": _change_statement,
     "change_weekly_goal": _change_weekly_goal,
     "change_lang": _change_language,
+    "change_time_zone": _change_time_zone,
     "change_tour_banner": lambda request: _change_boolean_setting(
         request, "show_tour_banner", "show_tour_banner", "activated_tour_banner", "deactivated_tour_banner"
     ),
@@ -385,7 +393,10 @@ def settings_view(request):
     return render(
         request,
         "./personal_settings.html",
-        {"is_social_account": SocialAccount.objects.filter(user=request.user).exists()},
+        {
+            "is_social_account": SocialAccount.objects.filter(user=request.user).exists(),
+            "time_zones": available_time_zones(),
+        },
     )
 
 
@@ -405,7 +416,7 @@ def reset_password(request):
     new_password = generate_random_password()
     sent = send_mail_function(
         request=request,
-        subject="ClimateQuest - Passwort Reset",
+        subject=_("ClimateQuest - Passwort Reset"),
         message=_(
             "Wir haben dir ein neues, zufällig generiertes Passwort erstellt: <b>%(new_password)s</b> \n"
             "Melde dich damit und mit deinem Usernamen <b>%(username)s</b> "
@@ -499,28 +510,32 @@ def _fits_device_column(field, value):
     return isinstance(value, str) and len(value) <= IOSDevice._meta.get_field(field).max_length
 
 
+# No CSRF check: the iOS app has no CSRF token. That is only safe because the user comes from the signed
+# registration token in the body, never from the session cookie a foreign site could send along.
 @csrf_exempt
 def register_ios_device(request):
     if request.method != "POST":
         return JsonResponse({"error": "POST required"}, status=405)
     try:
         data = json.loads(request.body.decode("utf-8"))
-        user_id = data.get("user_id")
         apns_token = data.get("apns_token")
         bundle_id = data.get("bundle_id", "")
         app_version = data.get("app_version", "")
+        claimed_user_id = data.get("user_id")
+        token = data.get("registration_token")
     except (ValueError, AttributeError):
         return JsonResponse({"error": "invalid json"}, status=400)
 
-    if not user_id or not apns_token:
-        return JsonResponse({"error": "user_id and apns_token required"}, status=400)
+    if not apns_token:
+        return JsonResponse({"error": "apns_token required"}, status=400)
     fields = {"apns_token": apns_token, "bundle_id": bundle_id, "app_version": app_version}
     if not all(_fits_device_column(field, value) for field, value in fields.items()):
         return JsonResponse({"error": "invalid device data"}, status=400)
 
-    user = User.objects.filter(pk=user_id).first() if str(user_id).isdecimal() else None
-    if user is None:
-        return JsonResponse({"error": "user not found"}, status=404)
+    user = user_for_registration_token(token)
+    if user is None or (claimed_user_id is not None and str(claimed_user_id) != str(user.pk)):
+        logger.warning("iOS device registration rejected: missing, invalid or expired registration token")
+        return JsonResponse({"error": "invalid registration_token"}, status=403)
 
     device, _created = IOSDevice.objects.update_or_create(
         apns_token=apns_token, defaults={"user": user, "bundle_id": bundle_id, "app_version": app_version}
@@ -540,27 +555,24 @@ def _statistics_days(request):
 def statistics_view(request):
     days = _statistics_days(request)
     since = timezone.localdate() - timedelta(days=days)
-    name_field = "name" if request.LANGUAGE_CODE == "de" else "name_en"
-
     rows = (
         Aktion.objects.filter(user=request.user, date__gte=since)
-        .annotate(category_name=F(f"aktion__category__{name_field}"))
-        .values("date", "category_name")
+        .values("date", "aktion__category_id")
         .annotate(points=Sum(F("quantity") * F("aktion__klimapunkte")))
         .order_by("date")
     )
-    categories = list(Category.objects.values_list(name_field, flat=True))
+    categories = list(Category.objects.order_by("pk"))
     dates = sorted({str(row["date"]) for row in rows})
 
-    points = {category: dict.fromkeys(dates, 0) for category in categories}
+    points = {category.id: dict.fromkeys(dates, 0) for category in categories}
     for row in rows:
-        if row["category_name"] in points:
-            points[row["category_name"]][str(row["date"])] = round(row["points"], 2)
+        if row["aktion__category_id"] in points:
+            points[row["aktion__category_id"]][str(row["date"])] = round(row["points"], 2)
 
     chart_data = {
         "labels": dates,
-        "categories": categories,
-        "series": [list(points[category].values()) for category in categories],
+        "categories": [category.name for category in categories],  # active language, with fallback
+        "series": [list(points[category.id].values()) for category in categories],
     }
     return render(
         request,

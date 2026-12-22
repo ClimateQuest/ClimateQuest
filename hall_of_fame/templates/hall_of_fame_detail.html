@@ -202,8 +202,7 @@
             die es
             sogar mehrfach in die Hall of Fame schaffen, werden höher gelistet.{% endblocktrans %}</p>
         <p>{% trans 'Um in die Hall of Fame zu kommen, musst du nächste Woche folgendes machen: ' %}
-                {% if request.LANGUAGE_CODE == "de" %}{{ to_to_next_week.de }}{% else %}
-                    {{ to_to_next_week.en }}{% endif %}</p>
+                {{ next_challenge }}</p>
 
         <div class="hof-divider">
             <span class="hof-divider-star">★</span>
@@ -221,14 +220,13 @@
             {{ forloop.counter }}{% endif %}
       </span>
                     <span class="hof-name">{{ user.username }}</span>
-                    <span class="hof-count">{{ entries|length }} Eintr{% if entries|length == 1 %}ag{% else %}äge{% endif %}</span>
+                    <span class="hof-count">{% blocktranslate count counter=entries|length %}{{ counter }} Eintrag{% plural %}{{ counter }} Einträge{% endblocktranslate %}</span>
                 </summary>
                 <div class="hof-body">
                     <ul class="hof-items">
                         {% for entry in entries %}
                             <li class="hof-item">
-                                <span class="hof-item-text">{% if request.LANGUAGE_CODE == "de" %}
-                                    {{ entry.description_de }}{% else %}{{ entry.description_en }}{% endif %}</span>
+                                <span class="hof-item-text">{{ entry.description }}</span>
                                 <span class="hof-item-meta">{{ entry.created_at|date:"SHORT_DATE_FORMAT" }}</span>
                             </li>
                         {% empty %}

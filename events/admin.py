@@ -1,9 +1,10 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationAdmin
 
 from .models import Answer, Event, Question
 
 
-class EventAdmin(admin.ModelAdmin):
+class EventAdmin(TranslationAdmin):
     list_display = ("name", "date_time", "creator")
     filter_horizontal = ("participants", "questions")
 

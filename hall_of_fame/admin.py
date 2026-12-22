@@ -1,7 +1,7 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationAdmin
 
 from hall_of_fame.models import HallOfFameData, HallOfFameEntry
 
-# Register your models here.
-admin.site.register(HallOfFameEntry)
-admin.site.register(HallOfFameData)
+admin.site.register(HallOfFameEntry, TranslationAdmin)
+admin.site.register(HallOfFameData, TranslationAdmin)

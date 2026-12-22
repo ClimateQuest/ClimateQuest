@@ -15,8 +15,6 @@
             <p class="{{ message.level_tag }}-message">{{ message|safe_html }}</p>
         {% endfor %}
     {% endif %}
-    {% if request.LANGUAGE_CODE == "en" %}
-        <p>Petitions are currently only available in German. Thanks for your understanding!</p>{% endif %}
     <a href="{% url 'add_petition' %}" class="redirect-link ">
         <span>{% trans "Petition hinzufügen" %}</span>
         <span class="redirect-link-icon">→</span>
@@ -35,22 +33,17 @@
         </div>
         <label for="order_by">{% trans "Sortieren nach:" %}</label>
         <select name="order_by" id="order_by" required>
-            <option value="Titel" selected>{% trans "Titel" %}</option>
-            <option value="Ersteller">{% trans "Ersteller" %}</option>
-            <option value="Erstellt am">{% trans "Erstellt am" %}</option>
-            <option value="Unterschriften">{% trans "Unterschriften" %}</option>
-            {% if user.is_authenticated %}
-                <option value="von mir erstellte Petitionen">{% trans "von mir erstellte Petitionen" %}</option>
-                <option value="von mir unterschriebene Petitionen">{% trans "von mir unterschriebene Petitionen" %}</option>
-            {% endif %}
+            {% for value, label in order_options.items %}
+                <option value="{{ value }}"{% if value == ordered_by %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
         </select>
 
 
         <label for="category">{% trans "Kategorie:" %}</label>
-        <select name="category" id="category" required>
-            <option value="Alle" selected>{% trans "Alle" %}</option>
-            {% for category in all_categories %}
-                <option value="{{ category.title }}">{{ category.title }}</option>
+        <select name="category" id="category">
+            <option value="">{% trans "Alle" %}</option>
+            {% for option in all_categories %}
+                <option value="{{ option.pk }}"{% if option == category %} selected{% endif %}>{{ option.title }}</option>
             {% endfor %}
         </select>
 
@@ -75,15 +68,15 @@
             }
         });
     </script>
-    <p>{% trans "Sortiert nach" %}: {{ ordered_by }}</p>
+    <p>{% trans "Sortiert nach" %}: {{ ordered_by_label }}</p>
     {% if search_keyword %}
         <p>{% trans "Suchwort" %}: {{ search_keyword }}</p>
     {% endif %}
-    <p>{% trans "Kategorie" %}: {{ category }}</p>
+    <p>{% trans "Kategorie" %}: {% if category %}{{ category.title }}{% else %}{% trans "Alle" %}{% endif %}</p>
     {% if success_visible %}
         <p>{% trans "Erfolgreiche Petitionen eingeblendet" %}</p>
     {% endif %}
-    <p>{{ petitions.count }} {% trans "Suchergebnisse" %}</p>
+    <p>{% blocktranslate count count=petitions.count %}{{ count }} Suchergebnis{% plural %}{{ count }} Suchergebnisse{% endblocktranslate %}</p>
 
     {% if request.user.is_authenticated %}
         <details>
@@ -100,7 +93,7 @@
             <section
                     class="event-card{% if request.user == single_petition.creator %} event-card-creator{% elif request.user in single_petition.signs.all %} event-card-participant{% endif %}">
                 <div class="event-main">
-                    <h2 class="event-title">{{ single_petition.title }}</h2>
+                    <h2 class="event-title" lang="{{ single_petition|shown_language:'title' }}">{{ single_petition.title }}</h2>
                     <p>{% trans "Kategorie" %}: {{ single_petition.category.title }}</p>
                     {% if single_petition.success %}
                         <p><span class="emoji">&#x1F389;</span><strong

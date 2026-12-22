@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 18:51+0100\n"
+"POT-Creation-Date: 2026-12-22 11:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -57,8 +57,8 @@ msgid ""
 "Schulweg)."
 msgstr ""
 "Open the settings to specify how often (e.g., for the action <i>Cycle 1 "
-"kilometer instead of driving</i>, you can enter 5 kilometers if you cycled 5"
-" kilometers) and when you performed this action (e.g., yesterday). You can "
+"kilometer instead of driving</i>, you can enter 5 kilometers if you cycled 5 "
+"kilometers) and when you performed this action (e.g., yesterday). You can "
 "also add a description (e.g., commute to school)."
 
 #: aktionen/templates/add.html:71
@@ -91,7 +91,8 @@ msgid ""
 "Ich\n"
 "                bestätige,\n"
 "                dass alle Angaben der Wahrheit entsprechen und mit den\n"
-"                <a href=\"%(nutzungsbedingungen_url)s\">Nutzungsbedingungen</a>\n"
+"                <a href=\"%(nutzungsbedingungen_url)s\">Nutzungsbedingungen</"
+"a>\n"
 "                übereinstimmen."
 msgstr ""
 "I confirm that all information is true and complies with the <a "
@@ -105,27 +106,28 @@ msgstr "Add"
 msgid "Kategorien"
 msgstr "Categories"
 
-#: aktionen/templates/add.html:135
+#: aktionen/templates/add.html:134
 msgid "Zurück"
 msgstr "Back"
 
-#: aktionen/templates/add.html:367
+#: aktionen/templates/add.html:365
 msgid "Wähle eine Aktion aus:"
 msgstr "Choose an action:"
 
-#: aktionen/templates/add.html:464
+#: aktionen/templates/add.html:445
 msgid "Quelle:"
 msgstr "Source:"
 
-#: aktionen/templates/add.html:465
+#: aktionen/templates/add.html:446
 msgid "Kategorie:"
 msgstr "Category:"
 
-#: aktionen/templates/add.html:468
-msgid "Klimapunkte pro"
-msgstr "Climate points per"
+#: aktionen/templates/add.html:449
+#, python-format
+msgid "Klimapunkte pro %(unit)s: %(points)s"
+msgstr "Climate points per %(unit)s: %(points)s"
 
-#: aktionen/templates/add.html:514
+#: aktionen/templates/add.html:486
 msgid "Insgesamt durch diese Aktion gewonnene Klimapunkte:"
 msgstr "Total climate points earned through this action:"
 
@@ -137,7 +139,7 @@ msgstr "Track your actions automatically!"
 msgid "Tracken"
 msgstr "Tracking"
 
-#: aktionen/templates/track.html:63 aktionen/templates/track.html:233
+#: aktionen/templates/track.html:63 aktionen/templates/track.html:231
 msgid "Stoppen"
 msgstr "Stop"
 
@@ -153,50 +155,64 @@ msgstr "If you want to track your bicycle, public transport, or train routes"
 msgid "Wir speichern keine Standortdaten auf unserem Server!"
 msgstr "We do not store location data on our server!"
 
-#: aktionen/templates/track.html:114
+#: aktionen/templates/track.html:113
 msgid ""
-"Bitte Seite nicht aktualisieren oder verlassen, während die Distanz getrackt"
-" wird!!!"
+"Bitte Seite nicht aktualisieren oder verlassen, während die Distanz getrackt "
+"wird!!!"
 msgstr ""
 "Please do not refresh or leave the page while the distance is being "
 "tracked!!!"
 
-#: aktionen/templates/track.html:117 aktionen/templates/track.html:131
+#: aktionen/templates/track.html:116 aktionen/templates/track.html:130
 msgid "Insgesamt getrackte Distanz (Aktion: "
 msgstr "Total tracked distance (action: "
 
-#: aktionen/templates/track.html:117 aktionen/templates/track.html:131
+#: aktionen/templates/track.html:116 aktionen/templates/track.html:130
 msgid "Meter"
 msgstr "Meters"
 
-#: aktionen/templates/track.html:154
+#: aktionen/templates/track.html:153
 msgid "Da du dich nicht bewegt hast, wurde nichts eingetragen."
 msgstr "Since you did not move, nothing was entered."
 
-#: aktionen/templates/track.html:169
+#: aktionen/templates/track.html:168
 msgid "Distanz erfolgreich getrackt!"
 msgstr "Distance successfully tracked!"
 
-#: aktionen/templates/track.html:172
+#: aktionen/templates/track.html:171
 msgid "Fehler beim Eintragen der Aktion:"
 msgstr "Error entering the action:"
 
-#: aktionen/templates/track.html:178
+#: aktionen/templates/track.html:177
 msgid "Fehler beim Eintragen der Aktion."
 msgstr "Error entering the action."
 
-#: aktionen/templates/track.html:215
+#: aktionen/templates/track.html:214
 msgid "Wöchentliche Aktionen"
 msgstr "Weekly Actions"
 
-#: aktionen/templates/track.html:216
+#: aktionen/templates/track.html:215
 msgid ""
 "Wenn du wöchentliche Aktionen immer durchführst und sie nicht jede Woche "
 "eintragen willst"
 msgstr ""
-"If you always perform weekly actions and do not want to enter them every "
-"week"
+"If you always perform weekly actions and do not want to enter them every week"
 
-#: aktionen/templates/track.html:231
+#: aktionen/templates/track.html:227
+#, python-format
+msgid "Bist du sicher, dass du das Tracken der Aktion %(name)s beenden willst?"
+msgstr "Are you sure you want to stop tracking the action %(name)s?"
+
+#: aktionen/templates/track.html:229
 msgid "wird getrackt seit"
 msgstr "has been tracked since"
+
+#: aktionen/views.py:17
+msgid ""
+"Diese Aktion wurde vom ClimateQuest Tracking Service automatisch getrackt."
+msgstr ""
+"This action was automatically tracked by the ClimateQuest Tracking Service."
+
+#: aktionen/views.py:18
+msgid "Eingetragen vom ClimateQuest Tracking Service"
+msgstr "Added by the ClimateQuest Tracking Service"

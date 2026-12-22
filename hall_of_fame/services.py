@@ -9,7 +9,11 @@ from django.db.models.functions import Rank
 from django.test import RequestFactory
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.functional import Promise
+from django.utils.text import format_lazy
+from django.utils.translation import gettext_lazy as _
 
+from core.i18n import LocalizedText, assign_translations, localized_short_date
 from family.models import Family
 from hall_of_fame.models import HallOfFameData, HallOfFameEntry
 from utils.functions import WORLDWIDE_RANKING_NAME, create_notification
@@ -75,98 +79,41 @@ def _qualified_users_petition(week_start: date, today: date) -> QuerySet[User]:
     return User.objects.filter(created_petitions__created_at__range=(week_start, today)).distinct()
 
 
-# Description of the achievement with {start} and {end} placeholders: (german, english).
+# Description of the achievement with {start} and {end} placeholders.
 DESCRIPTIONS = {
-    _qualified_users_50_points: (
-        "Hat zwischen dem {start} und dem {end} 50 oder mehr Klimapunkte gesammelt.",
-        "Has collected 50 or more climate points between {start} and {end}.",
-    ),
-    _qualified_users_top_5: (
-        "War zwischen dem {start} und dem {end} einer der Top-5 Klimapunkt-Sammler.",
-        "Was one of the top 5 climate point collectors between {start} and {end}.",
-    ),
-    _qualified_users_bike: (
-        "Ist zwischen dem {start} und dem {end} mindestens 50 Kilometer Fahrrad gefahren.",
-        "Rode at least 50 kilometers by bike between {start} and {end}.",
-    ),
-    _qualified_users_vegetarian: (
-        "Hat sich zwischen dem {start} und dem {end} vegetarisch ernährt.",
-        "Lived as a vegetarian between {start} and {end}.",
-    ),
-    _qualified_users_vegan: (
-        "Hat sich zwischen dem {start} und dem {end} vegan ernährt.",
-        "Lived vegan between {start} and {end}.",
-    ),
-    _qualified_users_article: (
-        "Hat zwischen dem {start} und dem {end} einen Artikel veröffentlicht.",
-        "Published an article between {start} and {end}.",
-    ),
-    _qualified_users_event: (
-        "Hat zwischen dem {start} und dem {end} ein Event veröffentlicht.",
-        "Published an event between {start} and {end}.",
-    ),
-    _qualified_users_petition: (
-        "Hat zwischen dem {start} und dem {end} eine Petition erstellt.",
-        "Created a petition between {start} and {end}.",
-    ),
+    _qualified_users_50_points: _("Hat zwischen dem {start} und dem {end} 50 oder mehr Klimapunkte gesammelt."),
+    _qualified_users_top_5: _("War zwischen dem {start} und dem {end} einer der Top-5 Klimapunkt-Sammler."),
+    _qualified_users_bike: _("Ist zwischen dem {start} und dem {end} mindestens 50 Kilometer Fahrrad gefahren."),
+    _qualified_users_vegetarian: _("Hat sich zwischen dem {start} und dem {end} vegetarisch ernährt."),
+    _qualified_users_vegan: _("Hat sich zwischen dem {start} und dem {end} vegan ernährt."),
+    _qualified_users_article: _("Hat zwischen dem {start} und dem {end} einen Artikel veröffentlicht."),
+    _qualified_users_event: _("Hat zwischen dem {start} und dem {end} ein Event veröffentlicht."),
+    _qualified_users_petition: _("Hat zwischen dem {start} und dem {end} eine Petition erstellt."),
 }
 
-# (evaluation of the finished week, number of the following step, next week's challenge in German and English)
-WEEKLY_STEPS: list[tuple[Callable[[date, date], QuerySet[User]], int, str, str]] = [
-    (
-        _qualified_users_50_points,
-        1,
-        "Sei in der nächsten Woche einer der Top-5 Klimapunkte-Sammler",
-        "Be one of the top 5 climate point collectors next week",
-    ),
-    (
-        _qualified_users_top_5,
-        2,
-        "Fahre nächste Woche mindestens 50 Kilometer mit dem Fahrrad",
-        "Ride at least 50 kilometers by bike next week",
-    ),
-    (_qualified_users_bike, 3, "Ernähre dich nächste Woche vegetarisch", "Eat vegetarian next week"),
-    (_qualified_users_vegetarian, 4, "Ernähre dich nächste Woche vegan", "Eat vegan next week"),
-    (
-        _qualified_users_vegan,
-        5,
-        "Erstelle nächste Woche mindestens einen Artikel",
-        "Create at least one article next week",
-    ),
-    (
-        _qualified_users_article,
-        6,
-        "Erstelle nächste Woche mindestens ein Event",
-        "Create at least one event next week",
-    ),
-    (
-        _qualified_users_event,
-        7,
-        "Erstelle nächste Woche mindestens eine Petition",
-        "Create at least one petition next week",
-    ),
-    (
-        _qualified_users_petition,
-        0,
-        "Sammle nächste Woche mindestens 50 Klimapunkte",
-        "Collect at least 50 climate points next week",
-    ),
+# (evaluation of the finished week, number of the following step, next week's challenge)
+WEEKLY_STEPS: list[tuple[Callable[[date, date], QuerySet[User]], int, Promise]] = [
+    (_qualified_users_50_points, 1, _("Sei in der nächsten Woche einer der Top-5 Klimapunkte-Sammler")),
+    (_qualified_users_top_5, 2, _("Fahre nächste Woche mindestens 50 Kilometer mit dem Fahrrad")),
+    (_qualified_users_bike, 3, _("Ernähre dich nächste Woche vegetarisch")),
+    (_qualified_users_vegetarian, 4, _("Ernähre dich nächste Woche vegan")),
+    (_qualified_users_vegan, 5, _("Erstelle nächste Woche mindestens einen Artikel")),
+    (_qualified_users_article, 6, _("Erstelle nächste Woche mindestens ein Event")),
+    (_qualified_users_event, 7, _("Erstelle nächste Woche mindestens eine Petition")),
+    (_qualified_users_petition, 0, _("Sammle nächste Woche mindestens 50 Klimapunkte")),
 ]
+INDUCTED = _("Du wurdest in die Hall of Fame aufgenommen")
+NEW_CHALLENGE = _("Es ist eine neue Challenge verfügbar, um nächste Woche in die Hall of Fame zu kommen: {challenge}")
 
 
-def induct_into_hall_of_fame(request, users, description_de: str, description_en: str) -> None:
+def induct_into_hall_of_fame(request, users, description: LocalizedText) -> None:
     users = list(users)
-    HallOfFameEntry.objects.bulk_create(
-        [HallOfFameEntry(user=user, description_de=description_de, description_en=description_en) for user in users]
-    )
+    entries = [HallOfFameEntry(user=user) for user in users]
+    for entry in entries:
+        assign_translations(entry, "description", description)
+    HallOfFameEntry.objects.bulk_create(entries)
     for user in users:
-        create_notification(
-            request,
-            notification_de="Du wurdest in die Hall of Fame aufgenommen",
-            notification_en="You have been inducted into the hall of fame",
-            user=user,
-            url=reverse("hall_of_fame_detail"),
-        )
+        create_notification(request, INDUCTED, user=user, url=reverse("hall_of_fame_detail"))
 
 
 def run_weekly_hall_of_fame(today: date | None = None) -> None:
@@ -175,31 +122,22 @@ def run_weekly_hall_of_fame(today: date | None = None) -> None:
     week_start = today - timedelta(days=today.weekday())
     request = RequestFactory().get("/")
 
-    data, _ = HallOfFameData.objects.get_or_create(id=1)
+    data, _created = HallOfFameData.objects.get_or_create(id=1)
     if not 0 <= data.weeks_count < len(WEEKLY_STEPS):
         data.weeks_count = 0
         data.save()
         return
 
-    evaluate, next_step, to_do_de, to_do_en = WEEKLY_STEPS[data.weeks_count]
-    description_de, description_en = DESCRIPTIONS[evaluate]
-    induct_into_hall_of_fame(
-        request,
-        evaluate(week_start, today),
-        description_de.format(start=week_start.strftime("%d.%m.%Y"), end=today.strftime("%d.%m.%Y")),
-        description_en.format(start=week_start.strftime("%m/%d/%Y"), end=today.strftime("%m/%d/%Y")),
+    evaluate, next_step, challenge = WEEKLY_STEPS[data.weeks_count]
+    description = format_lazy(
+        DESCRIPTIONS[evaluate], start=localized_short_date(week_start), end=localized_short_date(today)
     )
+    induct_into_hall_of_fame(request, evaluate(week_start, today), description)
 
     data.weeks_count = next_step
-    data.to_do_de = to_do_de
-    data.to_do_en = to_do_en
+    assign_translations(data, "to_do", challenge)
     data.save()
-    for user in User.objects.all():
+    announcement = format_lazy(NEW_CHALLENGE, challenge=challenge)
+    for user in User.objects.select_related("usererweitert"):
         request.user = user
-        create_notification(
-            request,
-            notification_de=f"Es ist eine neue Challenge verfügbar, um nächste Woche in die Hall of Fame zu kommen: {to_do_de}",
-            notification_en=f"A new challenge is available to become a member of the hall of fame: {to_do_en}",
-            user=user,
-            url=reverse("hall_of_fame_detail"),
-        )
+        create_notification(request, announcement, user=user, url=reverse("hall_of_fame_detail"))

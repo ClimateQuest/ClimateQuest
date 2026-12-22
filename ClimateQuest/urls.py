@@ -24,6 +24,7 @@ from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path
 from django.views.decorators.cache import cache_control, cache_page
 from django.views.generic import RedirectView, TemplateView
+from django.views.i18n import JavaScriptCatalog
 
 from artikel.sitemaps import ArtikelDetailSitemap, ArtikelOverviewSitemap
 from core.localized_sitemap_helper import build_localized_sitemaps
@@ -67,7 +68,8 @@ raw_sitemap_classes: dict[str, type[Sitemap]] = {
 }
 
 sitemaps = build_localized_sitemaps(raw_sitemap_classes)
-SECONDS_PER_DAY = 24 * 60 * 60
+SECONDS_PER_HOUR = 60 * 60
+SECONDS_PER_DAY = 24 * SECONDS_PER_HOUR
 
 urlpatterns = [
     # Crawler endpoints change rarely: render once a day instead of on every crawler
@@ -90,6 +92,12 @@ urlpatterns = [
             TemplateView.as_view(template_name="robots.txt", content_type="text/plain"),
         ),
     ),
+    # Translations for JavaScript (gettext, ngettext, interpolate, get_format) in the active language.
+    path(
+        "jsi18n/",
+        cache_control(public=True, max_age=SECONDS_PER_HOUR)(JavaScriptCatalog.as_view()),
+        name="javascript_catalog",
+    ),
     path("ClimateQuestAdmin/", admin.site.urls),
     path("", include("home.urls")),
     path("personals/", include("personals.urls")),
@@ -104,6 +112,8 @@ urlpatterns = [
     path("hall_of_fame/", include("hall_of_fame.urls")),
     path("newsletter/", include("newsletter.urls")),
     path("pages/", include("pages.urls")),
+    # Shown by the service worker when there is no connection (cached in every language).
+    path("offline/", TemplateView.as_view(template_name="offline.html"), name="offline"),
     # Notifications
     path(
         "sw.js",

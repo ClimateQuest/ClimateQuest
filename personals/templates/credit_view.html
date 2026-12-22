@@ -37,8 +37,8 @@
         <small>{% trans "Das kostet einen Credit" %}</small>
     </form>
     {% if request.user.usererweitert.planted_trees.all.count > 0 %}
-        <p>{% blocktrans with tree_count=request.user.usererweitert.planted_trees.all.count %}Du hast
-            bereits {{ tree_count }} Bäume gepflanzt:{% endblocktrans %}</p>
+        <p>{% blocktranslate trimmed count tree_count=request.user.usererweitert.planted_trees.all.count %}Du hast
+            bereits {{ tree_count }} Baum gepflanzt:{% plural %}Du hast bereits {{ tree_count }} Bäume gepflanzt:{% endblocktranslate %}</p>
         <ul>
             {% for tree in request.user.usererweitert.planted_trees.all %}
                 <li>{% blocktrans with sponsor=tree.sponsor url=tree.redeemURL %}1 gepflanzter Baum (Sponsor:

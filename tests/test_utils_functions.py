@@ -6,7 +6,7 @@ import pytest
 from django.core import mail
 from django.test import RequestFactory
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 
 from aktionen.models import Aktion
 from artikel.models import Artikel
@@ -163,9 +163,10 @@ def test_perfect_week_progress(user, category, action_type, make_aktion):
 
     Category.objects.create(name="Essen", name_en="Food")
     make_aktion(user, action_type, 1, date=timezone.localdate())
-    de, en = fn.get_perfect_week_progress(user, timezone.localdate())
-    assert de == {"Mobilität": True, "Essen": False}
-    assert en == {"Mobility": True, "Food": False}
+    progress = fn.get_perfect_week_progress(user, timezone.localdate())
+    assert {category.name: done for category, done in progress.items()} == {"Mobilität": True, "Essen": False}
+    with translation.override("en"):
+        assert {category.name: done for category, done in progress.items()} == {"Mobility": True, "Food": False}
 
 
 def test_date_range_and_member_points(user, action_type, make_aktion):
@@ -390,23 +391,24 @@ def test_create_notification_german_and_english(make_user):
     en_user = make_user("en_user", lang="en", email="e@x.de", mail_verified=True)
     request = make_request(de_user)
     with mock.patch("utils.functions.send_push", return_value=200) as push:
-        fn.create_notification(request, "deutsch <span>x</span>", "english <span>x</span>", user=de_user)
-        fn.create_notification(request, "deutsch", "english", user=en_user, url="/somewhere/")
+        fn.create_notification(request, {"de": "deutsch <span>x</span>", "en": "english <span>x</span>"}, user=de_user)
+        fn.create_notification(request, {"de": "deutsch", "en": "english"}, user=en_user, url="/somewhere/")
     assert Benachrichtigung.objects.get(user=de_user).url == reverse("dashboard")
     assert Benachrichtigung.objects.get(user=en_user).url == "/somewhere/"
     assert push.call_args_list[0].kwargs["benachrichtigung"] == "deutsch "
-    assert push.call_args_list[0].kwargs["head"] == "Neue Benachrichtigung"
+    heads = {}
+    for code in ("de", "en"):
+        with translation.override(code):
+            heads[code] = str(fn.NOTIFICATION_HEAD)
+    assert push.call_args_list[0].kwargs["head"] == heads["de"]
     assert push.call_args_list[1].kwargs["benachrichtigung"] == "english"
-    assert push.call_args_list[1].kwargs["head"] == "New notification"
-    assert [m.subject for m in mail.outbox] == [
-        "ClimateQuest - Neue Benachrichtigung",
-        "ClimateQuest - New notification",
-    ]
+    assert push.call_args_list[1].kwargs["head"] == heads["en"]  # in the recipient's language
+    assert [m.subject for m in mail.outbox] == [f"ClimateQuest - {heads['de']}", f"ClimateQuest - {heads['en']}"]
 
 
 def test_create_notification_defaults_to_request_user(user):
     with mock.patch("utils.functions.send_push", return_value=200):
-        fn.create_notification(make_request(user), "de", "en")
+        fn.create_notification(make_request(user), {"de": "de", "en": "en"})
     assert Benachrichtigung.objects.filter(user=user).count() == 1
 
 
@@ -417,7 +419,7 @@ def test_create_notification_push_errors(user):
         mock.patch("utils.functions.send_ios_push", side_effect=RuntimeError("apns")) as ios,
         mock.patch("utils.functions.create_internal_error") as error,
     ):
-        fn.create_notification(make_request(user), "de", "en", user=user)
+        fn.create_notification(make_request(user), {"de": "de", "en": "en"}, user=user)
     ios.assert_called_once()
     error.assert_called_once()
 

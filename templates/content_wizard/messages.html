@@ -1,0 +1,3 @@
+{% for message in messages %}
+    <p class="{{ message.level_tag }}-message">{{ message|safe_html }}</p>
+{% endfor %}

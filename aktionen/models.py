@@ -4,24 +4,23 @@ from django.utils import timezone
 
 
 class AktionenListe(models.Model):
+    # name, mengeBeschreibung, mengeBeschreibungSingular, anmerkung and source are translated (see translation.py)
     name = models.CharField(max_length=100, unique=True)
-    name_en = models.CharField(max_length=100)
 
     klimapunkte = models.FloatField()
 
     mengeBeschreibung = models.CharField(max_length=100)
-    mengeBeschreibung_en = models.CharField(max_length=100)
 
     mengeBeschreibungSingular = models.CharField(max_length=100)
-    mengeBeschreibungSingular_en = models.CharField(max_length=100)
 
     anmerkung = models.CharField(max_length=500)
-    anmerkung_en = models.CharField(max_length=500)
 
     source = models.CharField(max_length=1000)
-    source_en = models.CharField(max_length=1000)
 
     max = models.FloatField(default=0.0)
+
+    # Days one unit of this action blocks (e.g. 7 for a vegetarian "week"); empty for units that are no time span.
+    period_days = models.PositiveSmallIntegerField(null=True, blank=True)
 
     track_weekly = models.BooleanField(default=False)
 
@@ -35,8 +34,7 @@ class AktionenListe(models.Model):
 
 
 class Category(models.Model):
-    name = models.CharField(max_length=100, unique=True)
-    name_en = models.CharField(max_length=100)
+    name = models.CharField(max_length=100, unique=True)  # translated
 
     def __str__(self):
         return self.name

@@ -142,12 +142,13 @@ def artikel(user: User) -> Artikel:
 def test_article_page_describes_itself(client, en_client, artikel):
     response = client.get(f"/artikel/artikel_detail/{artikel.id}")
     head = head_of(response)
-    assert '<meta name="description"\n          content="Spare CO2 im Alltag.">' in head
+    assert 'content="Spare CO2 im Alltag."' in head  # og:description
+    assert "<title>Artikel Tipps" in head
     assert '<meta property="og:type" content="article">' in head
     (data,) = structured_data(response)
     assert (data["@type"], data["headline"], data["author"]["name"]) == ("Article", 'Tipps "CO2"', "alice")
     english = head_of(en_client.get(f"/artikel/artikel_detail/{artikel.id}"))
-    assert "<title>Tips - ClimateQuest</title>" in english
+    assert "<title>Articles Tips - ClimateQuest</title>" in english
     assert "Save CO2 every day." in english
 
 

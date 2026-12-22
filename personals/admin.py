@@ -1,4 +1,5 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationAdmin
 
 from .models import IOSDevice, Level, TreeCodes, UserErweitert
 
@@ -13,6 +14,6 @@ admin.site.register(IOSDevice)
 
 
 @admin.register(Level)
-class LevelAdmin(admin.ModelAdmin):
-    list_display = ("klimapunkte", "description", "description_en")
+class LevelAdmin(TranslationAdmin):
+    list_display = ("klimapunkte", "description")
     ordering = ("klimapunkte",)

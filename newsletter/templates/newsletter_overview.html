@@ -17,7 +17,7 @@
     {% endif %}
 
     <a href="{% url 'settings_view' %}#newsletter_checkbox" class="redirect-link">
-        <span>{% trans 'Zu den Newsletter-Einstellungen' %}</span>
+        <span>{% trans "Zu den Newsletter-Einstellungen" %}</span>
         <span class="redirect-link-icon">→</span>
     </a>
 
@@ -25,9 +25,8 @@
         {% for single_newsletter in newsletters %}
             <section class="event-card event-card-participant">
                 <div class="event-main">
-                    <h2 class="event-title">
-                        {% if request.LANGUAGE_CODE == "de" %}{{ single_newsletter.title_de }}{% else %}
-                            {{ single_newsletter.title_en }}{% endif %}</h2>
+                    <h2 class="event-title" lang="{{ single_newsletter|shown_language:'title' }}">
+                        {{ single_newsletter.title }}</h2>
                     <p><strong>{% trans 'Erstellt am:' %}</strong> <span class="event-date">{{ single_newsletter.created_at|date:"SHORT_DATE_FORMAT" }}</span></p>
                 </div>
 

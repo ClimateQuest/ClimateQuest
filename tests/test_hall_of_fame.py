@@ -5,6 +5,7 @@ from collections.abc import Callable
 
 import pytest
 from django.contrib.auth.models import User
+from django.utils import translation
 
 from aktionen.models import Aktion, AktionenListe, Category
 from artikel.models import Artikel
@@ -163,7 +164,9 @@ def test_weekly_run_describes_the_week_and_announces_the_next_challenge(
     assert "16.03.2026" in entry.description_de and "22.03.2026" in entry.description_de
     assert "03/16/2026" in entry.description_en and "03/22/2026" in entry.description_en
     data = HallOfFameData.objects.get(id=1)
-    assert (data.weeks_count, data.to_do_en) == (1, services.WEEKLY_STEPS[0][3])
+    with translation.override("en"):
+        expected_challenge = str(services.WEEKLY_STEPS[0][2])
+    assert (data.weeks_count, data.to_do_en) == (1, expected_challenge)
     assert Benachrichtigung.objects.filter(user=other).count() == 1  # the new challenge
     assert Benachrichtigung.objects.filter(user=user).count() == 2  # induction and new challenge
 
@@ -180,5 +183,5 @@ def test_every_challenge_has_a_description_and_leads_to_the_next_one() -> None:
 
 
 def test_induction_of_nobody_creates_nothing(db) -> None:
-    services.induct_into_hall_of_fame(None, [], "de", "en")
+    services.induct_into_hall_of_fame(None, [], "description")
     assert not HallOfFameEntry.objects.exists() and not Benachrichtigung.objects.exists()

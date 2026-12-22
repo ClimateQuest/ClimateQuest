@@ -7,8 +7,7 @@ from hall_of_fame.services import run_weekly_hall_of_fame
 
 
 def hall_of_fame_detail(request):
-    data, _ = HallOfFameData.objects.get_or_create(id=1)
-    to_to_next_week = {"de": data.to_do_de, "en": data.to_do_en}
+    data, _created = HallOfFameData.objects.get_or_create(id=1)
 
     users = (
         User.objects.filter(hall_of_fame_entry__isnull=False)
@@ -30,7 +29,7 @@ def hall_of_fame_detail(request):
     return render(
         request,
         "./hall_of_fame_detail.html",
-        {"user_entries": user_entries, "in_hall_of_fame": in_hall_of_fame, "to_to_next_week": to_to_next_week},
+        {"user_entries": user_entries, "in_hall_of_fame": in_hall_of_fame, "next_challenge": data.to_do},
     )
 
 

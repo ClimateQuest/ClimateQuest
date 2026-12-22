@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 import re
+from functools import cache
 
 from django.conf import settings
 from django.contrib.auth.models import AbstractBaseUser, AnonymousUser
@@ -9,16 +10,16 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.utils import translation
 from django.utils.cache import patch_vary_headers
+from django.utils.translation.trans_real import parse_accept_lang_header
+
+from core.i18n import is_supported_language, language_codes
 
 logger = logging.getLogger(__name__)
 
-SUPPORTED_LANGUAGE_CODES: tuple[str, ...] = ("de", "en")
-DEFAULT_LANGUAGE_CODE: str = "en"
-LANGUAGE_PREFIX_PATTERN = re.compile(r"^/(de|en)(/.*|$)")
 # Addresses that crawlers, app stores, browsers and scripts call without a language prefix. They must answer
 # directly: Apple (AASA), Android (assetlinks) and service workers reject redirects, robots.txt/sitemap.xml
 # are expected at the root, and a redirect turns the web-push POST into a GET that the view rejects.
-FIXED_ADDRESS_PATHS: tuple[str, ...] = (
+LANGUAGE_NEUTRAL_PATHS: tuple[str, ...] = (
     "/robots.txt",
     "/llms.txt",
     "/sitemap.xml",
@@ -29,12 +30,19 @@ FIXED_ADDRESS_PATHS: tuple[str, ...] = (
 )
 EXCLUDED_PATH_PREFIXES: tuple[str, ...] = (
     *(prefix for prefix in (settings.STATIC_URL, settings.MEDIA_URL) if prefix),
-    *FIXED_ADDRESS_PATHS,
+    *LANGUAGE_NEUTRAL_PATHS,
 )
 
 
+@cache
+def language_prefix_pattern(codes: tuple[str, ...]) -> re.Pattern[str]:
+    """``/<code>/...`` for the given codes; longer codes first so that ``zh-hans`` wins over ``zh``."""
+    alternatives = "|".join(re.escape(code) for code in sorted(codes, key=len, reverse=True))
+    return re.compile(rf"^/({alternatives})(/.*|$)")
+
+
 class LanguageFallbackMiddleware:
-    """Erzwingt ein /de/ oder /en/ URL-Prefix und aktiviert die passende Sprache."""
+    """Enforces a ``/<language>/`` URL prefix for every configured language and activates that language."""
 
     def __init__(self, get_response):
         self.get_response = get_response
@@ -52,16 +60,18 @@ class LanguageFallbackMiddleware:
         translation.activate(language_code)
         request.LANGUAGE_CODE = language_code
 
-        return self.get_response(request)
+        response = self.get_response(request)
+        response.headers.setdefault("Content-Language", language_code)
+        return response
 
 
 def is_excluded_path(path_info: str) -> bool:
-    """Statische Dateien, Medien und Dateien mit fester Adresse erhalten kein Sprach-Prefix."""
+    """Static files, media and the language-neutral files above do not get a language prefix."""
     return any(path_info.startswith(prefix) for prefix in EXCLUDED_PATH_PREFIXES)
 
 
 def get_language_code_from_path(path_info: str) -> str | None:
-    match = LANGUAGE_PREFIX_PATTERN.match(path_info)
+    match = language_prefix_pattern(tuple(language_codes())).match(path_info)
     if match is None:
         return None
     return match.group(1)
@@ -92,42 +102,24 @@ def resolve_user_language_code(user: AbstractBaseUser | AnonymousUser) -> str:
         language_code = user.usererweitert.lang
     except (ObjectDoesNotExist, AttributeError):
         logger.exception("Sprachpräferenz für User %s konnte nicht gelesen werden.", user.pk)
-        return DEFAULT_LANGUAGE_CODE
-    if language_code not in SUPPORTED_LANGUAGE_CODES:
-        return DEFAULT_LANGUAGE_CODE
-    return language_code
+        return settings.FALLBACK_LANGUAGE_CODE
+    return supported_variant(language_code) or settings.FALLBACK_LANGUAGE_CODE
 
 
 def resolve_browser_language_code(accept_language_header: str) -> str:
-    for language_code, _ in parse_accept_language_header(accept_language_header):
-        if language_code == "de":
-            return "de"
-    return DEFAULT_LANGUAGE_CODE
+    """Best configured language the browser asks for (by ``q`` value), else the fallback language."""
+    for accepted_code, _quality in parse_accept_lang_header(accept_language_header):
+        if (language_code := supported_variant(accepted_code)) is not None:
+            return language_code
+    return settings.FALLBACK_LANGUAGE_CODE
 
 
-def parse_accept_language_header(accept_language_header: str) -> list[tuple[str, float]]:
-    entries = [
-        entry
-        for part in accept_language_header.split(",")
-        if (entry := parse_accept_language_entry(part.strip())) is not None
-    ]
-    entries.sort(key=lambda entry: entry[1], reverse=True)
-    return entries
-
-
-def parse_accept_language_entry(part: str) -> tuple[str, float] | None:
-    match = re.match(r"([a-zA-Z]+)(?:-[a-zA-Z0-9]+)?(?:;q=([\d.]+))?", part)
-    if match is None:
+def supported_variant(language_code: str | None) -> str | None:
+    """The configured language matching ``language_code`` exactly or by its base (``de-AT`` -> ``de``)."""
+    if not language_code or language_code == "*":
         return None
-    language_code = match.group(1).lower()
-    return language_code, parse_quality(match.group(2))
-
-
-def parse_quality(raw_quality: str | None) -> float:
-    """``q`` value of an ``Accept-Language`` entry; a malformed value ranks the language last."""
-    if raw_quality is None:
-        return 1.0
-    try:
-        return float(raw_quality)
-    except ValueError:
-        return 0.0
+    candidate = language_code.lower()
+    if is_supported_language(candidate):
+        return candidate
+    base_code = candidate.split("-")[0]
+    return base_code if is_supported_language(base_code) else None

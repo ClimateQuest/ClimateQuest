@@ -22,10 +22,12 @@ from core.views import create_reminder
 from events.models import Event
 from family.models import Family
 from home.models import Benachrichtigung
+from personals.ios_devices import registration_token
 from personals.models import IOSDevice, UserErweitert
 from petitions.models import Category as PetitionCategory
 from petitions.models import Petition, Update
 from tests.conftest import LangClient, flash
+from tests.wizard_helpers import wizard_data
 from utils import functions as fn
 from utils.functions import create_internal_error, create_notification
 from utils.groups import MAX_FIELD_LENGTH
@@ -87,8 +89,10 @@ def test_malformed_accept_language_header_does_not_crash(db, header: str) -> Non
     assert response.status_code == 302
 
 
-def test_malformed_quality_ranks_last() -> None:
-    assert language_middleware.parse_accept_language_header("fr;q=.,de;q=0.5") == [("de", 0.5), ("fr", 0.0)]
+def test_malformed_accept_language_header_falls_back() -> None:
+    # Django ignores a malformed header completely, so the fallback language is used.
+    assert language_middleware.resolve_browser_language_code("fr;q=.,de;q=0.5") == "en"
+    assert language_middleware.resolve_browser_language_code("fr;q=0.9,de;q=0.5,en;q=0.1") == "de"
 
 
 def test_event_receiver_id_with_unicode_digit_is_rejected(client: LangClient, staff: User) -> None:
@@ -114,7 +118,7 @@ def test_long_notifications_fit_into_the_database_but_are_mailed_completely(make
     receiver = make_user("receiver", email="r@x.de", mail_verified=True)
     request = RequestFactory().get("/")
     request.user = receiver
-    create_notification(request, "d" * 900, "e" * 900, user=receiver)
+    create_notification(request, {"de": "d" * 900, "en": "e" * 900}, user=receiver)
     stored = Benachrichtigung.objects.get()
     assert len(stored.benachrichtigung_de) == 500
     assert len(stored.benachrichtigung_en) == 500
@@ -134,43 +138,32 @@ def test_long_family_chat_message_creates_storable_notifications(
 def test_ios_device_values_longer_than_their_column_are_rejected(
     client: LangClient, user: User, field: str, length: int
 ) -> None:
-    payload = {"user_id": user.id, "apns_token": "tok", field: "x" * length}
+    payload = {"apns_token": "tok", "registration_token": registration_token(user), field: "x" * length}
     response = client.post("/personals/api/devices/ios/register/", payload, content_type="application/json")
     assert response.status_code == 400
     assert not IOSDevice.objects.exists()
 
 
-@pytest.mark.parametrize("field", ["title_de", "title_en"])
-def test_new_petition_with_too_long_title_is_rejected(logged_in: LangClient, db, field: str) -> None:
-    PetitionCategory.objects.create(title="Umwelt")
-    data = {
-        "is_truth": "on",
-        "title_de": "t",
-        "title_en": "t",
-        "content_de": "c",
-        "content_en": "c",
-        "goal": "20",
-        "category": "Umwelt",
-        field: "x" * (MAX_FIELD_LENGTH + 1),
-    }
-    response = logged_in.post("/petitions/add_petition/", data)
-    assert flash(response) == [msg("too_long_input")]
+@pytest.mark.parametrize("language", ["de", "en"])
+def test_new_petition_with_too_long_title_is_rejected(logged_in: LangClient, db, language: str) -> None:
+    category = PetitionCategory.objects.create(title="Umwelt")
+    texts = {code: {"title": "t", "content": "c"} for code in ("de", "en")}
+    texts[language]["title"] = "x" * (MAX_FIELD_LENGTH + 1)
+    response = logged_in.post(
+        "/petitions/add_petition/", wizard_data(texts, is_truth="on", goal="20", category=category.pk)
+    )
+    assert [error.step_key for error in response.context["wizard"].errors] == [language]
     assert not Petition.objects.exists()
 
 
-@pytest.mark.parametrize("field", ["title_de", "title_en"])
-def test_petition_update_with_too_long_title_is_rejected(logged_in: LangClient, petition: Petition, field: str) -> None:
-    data = {
-        "update": "1",
-        "is_truth": "on",
-        "title_de": "t",
-        "title_en": "t",
-        "content_de": "c",
-        "content_en": "c",
-        field: "x" * (MAX_FIELD_LENGTH + 1),
-    }
-    response = logged_in.post(f"/petitions/edit_petition/{petition.id}/", data)
-    assert flash(response) == [msg("too_long_input")]
+@pytest.mark.parametrize("language", ["de", "en"])
+def test_petition_update_with_too_long_title_is_rejected(
+    logged_in: LangClient, petition: Petition, language: str
+) -> None:
+    texts = {code: {"title": "t", "content": "c"} for code in ("de", "en")}
+    texts[language]["title"] = "x" * (MAX_FIELD_LENGTH + 1)
+    response = logged_in.post(f"/petitions/edit_petition/{petition.id}/update/", wizard_data(texts, is_truth="on"))
+    assert [error.step_key for error in response.context["wizard"].errors] == [language]
     assert not Update.objects.exists()
 
 
@@ -232,9 +225,10 @@ def test_event_name_is_escaped_in_edit_and_delete_notifications(logged_in: LangC
         name=HOSTILE_TEXT, description="d", adress="a", date_time=timezone.now(), duration=1, creator=user
     )
     event.participants.add(other)
-    tomorrow = (timezone.now() + timezone.timedelta(days=3)).strftime("%Y-%m-%dT%H:%M")
-    form = {"is_truth": "on", "name": HOSTILE_TEXT, "content": "d", "date_time": tomorrow, "duration": "1"}
-    logged_in.post(f"/events/edit/{event.id}/", {"edit": "1", "adress": "a", **form})
+    later = timezone.localtime(timezone.now() + timezone.timedelta(days=3)).strftime("%Y-%m-%dT%H:%M")
+    texts = {"de": {"name": HOSTILE_TEXT, "description": "d"}}
+    form = wizard_data(texts, is_truth="on", date_time=later, duration="1", adress="a")
+    logged_in.post(f"/events/edit/{event.id}/", {"edit": "1", **form})
     logged_in.post(f"/events/edit/{event.id}/", {"delete": "1"})
     notifications = Benachrichtigung.objects.filter(user=other)
     assert notifications.count() == 2
@@ -250,9 +244,11 @@ def test_petition_title_is_escaped_in_notifications(
         title_de=HOSTILE_TEXT, title_en=HOSTILE_TEXT, success=action == "success_removed"
     )
     petition.signs.add(other)
-    button = "update" if action == "update" else "success"
-    form = {"is_truth": "on", "title_de": "u", "title_en": "u", "content_de": "c", "content_en": "c"}
-    logged_in.post(f"/petitions/edit_petition/{petition.id}/", {button: "1", **form})
+    if action == "update":
+        texts = {code: {"title": "u", "content": "c"} for code in ("de", "en")}
+        logged_in.post(f"/petitions/edit_petition/{petition.id}/update/", wizard_data(texts, is_truth="on"))
+    else:
+        logged_in.post(f"/petitions/edit_petition/{petition.id}/", {"success": "1"})
     assert_no_hostile_markup(Benachrichtigung.objects.get(user=other))
 
 

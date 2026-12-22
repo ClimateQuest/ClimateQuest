@@ -61,7 +61,7 @@
             if (username.length > 0) {
                 feedback.textContent = '{% trans "Überprüfe, ob Benutzername bereits existiert..." %}';
                 feedback.style.color = 'grey';
-                fetch(`/personals/check-username/?username=${encodeURIComponent(username)}`)
+                fetch(`/{{ LANGUAGE_CODE }}{% url 'check_username' %}?username=${encodeURIComponent(username)}`)
                     .then(response => response.json())
                     .then(data => {
                         if (data.exists) {
@@ -187,7 +187,7 @@
             const email_feedback = document.getElementById('email-feedback');
 
             if (email.length > 0) {
-                fetch(`/personals/check-email/?email=${encodeURIComponent(email)}`)
+                fetch(`/{{ LANGUAGE_CODE }}{% url 'check_email' %}?email=${encodeURIComponent(email)}`)
                     .then(response => response.json())
                     .then(data => {
                         if (data.exists) {
@@ -218,7 +218,7 @@
 
     <script nonce="{{ request.csp_script_nonce }}">
         const mailinglist_checkbox = document.getElementById('mailinglist_checkbox');
-        fetch(`/personals/get_email_settings`)
+        fetch('/{{ LANGUAGE_CODE }}{% url 'get_email_settings' %}')
             .then(response => response.json())
             .then(data => {
                 if (data.mailinglist) {
@@ -243,7 +243,7 @@
 
     <script nonce="{{ request.csp_script_nonce }}">
         const newsletter_checkbox = document.getElementById('newsletter_checkbox');
-        fetch(`/personals/get_newsletter_settings`)
+        fetch('/{{ LANGUAGE_CODE }}{% url 'get_newsletter_settings' %}')
             .then(response => response.json())
             .then(data => {
                 if (data.newsletter) {
@@ -268,7 +268,7 @@
 
     <script nonce="{{ request.csp_script_nonce }}">
         const block_data_checkbox = document.getElementById('block_data_checkbox');
-        fetch(`/personals/get_block_data_settings`)
+        fetch('/{{ LANGUAGE_CODE }}{% url 'get_block_data_settings' %}')
             .then(response => response.json())
             .then(data => {
                 block_data_checkbox.checked = !!data.block_data_settings;
@@ -306,11 +306,38 @@
         {% csrf_token %}
         <label for="lang">{% trans "Sprache" %}</label>
         <select id="lang" name="lang">
-            <option value="de" {% if request.user.usererweitert.lang == "de" %}selected{% endif %}>Deutsch</option>
-            <option value="en" {% if request.user.usererweitert.lang == "en" %}selected{% endif %}>English</option>
+            {% for language in language_choices %}
+                <option value="{{ language.code }}" lang="{{ language.code }}"
+                        {% if request.user.usererweitert.lang == language.code %}selected{% endif %}>{{ language.name }}</option>
+            {% endfor %}
         </select>
         <button type="submit" name="change_lang">{% trans "Speichern" %}</button>
     </form>
+
+    <hr>
+    <h3 id="change_time_zone_h3">{% trans "Zeitzone ändern" %}</h3>
+    <form method="post">
+        {% csrf_token %}
+        <label for="time_zone">{% trans "Zeitzone" %}</label>
+        <select id="time_zone" name="time_zone">
+            {% for time_zone in time_zones %}
+                <option value="{{ time_zone }}" {% if time_zone == CURRENT_TIME_ZONE %}selected{% endif %}>{{ time_zone }}</option>
+            {% endfor %}
+        </select>
+        <button type="button" data-use-browser-time-zone>{% trans "Zeitzone meines Browsers übernehmen" %}</button>
+        <small>{% trans "Zeiten werden dir in dieser Zeitzone angezeigt. Die Zeitzone deines Browsers wird nur ausgelesen, wenn du hier klickst oder ihr in den Cookie-Einstellungen zugestimmt hast." %}</small>
+        <button type="submit" name="change_time_zone">{% trans "Speichern" %}</button>
+    </form>
+    <script nonce="{{ request.csp_script_nonce }}">
+        // Reads the browser's time zone only on this explicit click; it is saved when the user presses "Speichern".
+        document.querySelector('[data-use-browser-time-zone]').addEventListener('click', () => {
+            const select = document.getElementById('time_zone');
+            const browserTimeZone = cqLocale.browserTimeZone();
+            if ([...select.options].some(option => option.value === browserTimeZone)) {
+                select.value = browserTimeZone;
+            }
+        });
+    </script>
 
     <hr>
     <h3 id="tour_banner_h3">{% trans "Tour-Banner anzeigen / ausblenden" %}</h3>

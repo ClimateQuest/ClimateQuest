@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block meta %}
+    <meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
+{% block title %}{% trans "Beitrag bearbeiten" %}{% endblock %}
+
+{% block content %}
+    {% url 'post_detail' post.id as detail_url %}
+    <h1>{% blocktranslate with title=post.title %}Beitrag <a href="{{ detail_url }}">{{ title }}</a> bearbeiten{% endblocktranslate %}</h1>
+    {% include "content_wizard/messages.html" %}
+    {% trans "Speichern" as submit_label %}
+    {% include "content_wizard/wizard.html" with submit_name="edit_forum_post" submit_label=submit_label %}
+{% endblock %}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 18:51+0100\n"
+"POT-Creation-Date: 2026-12-22 11:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,104 +17,109 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: users/templates/action_detail.html:5 users/templates/action_detail.html:11
+#: users/templates/action_detail.html:5 users/templates/action_detail.html:10
 msgid "Aktion"
 msgstr "Action"
 
-#: users/templates/action_detail.html:7 users/templates/action_detail.html:12
+#: users/templates/action_detail.html:6 users/templates/action_detail.html:10
 msgid "von"
 msgstr "by"
 
-#: users/templates/action_detail.html:28 users/templates/history.html:20
+#: users/templates/action_detail.html:26 users/templates/history.html:20
 msgid "Aktion hinzufügen"
 msgstr "Add action"
 
-#: users/templates/action_detail.html:33
+#: users/templates/action_detail.html:31
 msgid "Zur Aktions-Historie"
 msgstr "To the action history"
 
-#: users/templates/action_detail.html:39 users/templates/history.html:27
+#: users/templates/action_detail.html:37 users/templates/history.html:27
 msgid "Aktion:"
 msgstr "Action:"
 
-#: users/templates/action_detail.html:45 users/templates/history.html:30
+#: users/templates/action_detail.html:42 users/templates/history.html:30
 msgid "Datum:"
 msgstr "Date:"
 
-#: users/templates/action_detail.html:50
-#: users/templates/action_detail.html:110 users/templates/history.html:34
+#: users/templates/action_detail.html:47 users/templates/action_detail.html:107
+#: users/templates/history.html:34
 msgid "Beschreibung:"
 msgstr "Description:"
 
-#: users/templates/action_detail.html:54 users/templates/history.html:38
+#: users/templates/action_detail.html:51 users/templates/history.html:38
 #: users/templates/klimapunkte.html:22 users/templates/level.html:63
 msgid "Klimapunkte:"
 msgstr "Climate points:"
 
-#: users/templates/action_detail.html:66
+#: users/templates/action_detail.html:63
 msgid "Bearbeiten"
 msgstr "Edit"
 
-#: users/templates/action_detail.html:76
+#: users/templates/action_detail.html:73
 msgid ""
 "Bitte gib bei Aktionen, die länger als einen Tag gedauert haben, das "
 "Enddatum an."
 msgstr ""
 "Please provide an end date for actions that lasted longer than one day."
 
-#: users/templates/action_detail.html:84
+#: users/templates/action_detail.html:81
 msgid "Ausgewähltes Element:"
 msgstr "Selected item:"
 
-#: users/templates/action_detail.html:100
+#: users/templates/action_detail.html:97
 msgid "Element auswählen"
 msgstr "Select item"
 
-#: users/templates/action_detail.html:112
+#: users/templates/action_detail.html:109
 msgid "Optional"
 msgstr "Optional"
 
-#: users/templates/action_detail.html:117
+#: users/templates/action_detail.html:114
 msgid "Menge:"
 msgstr "Quantity:"
 
-#: users/templates/action_detail.html:118
+#: users/templates/action_detail.html:115
 msgid "Bitte verwenden Sie keinen 1000-Seperator"
 msgstr "Please do not use a thousands separator"
 
-#: users/templates/action_detail.html:130
+#: users/templates/action_detail.html:127
 msgid "Ich bestätige, dass alle Angaben der Wahrheit entsprechen und mit den"
 msgstr "I confirm that all information is truthful and complies with the"
 
-#: users/templates/action_detail.html:131
+#: users/templates/action_detail.html:128
 msgid "Nutzungsbedingungen"
 msgstr "Terms of Use"
 
-#: users/templates/action_detail.html:131
+#: users/templates/action_detail.html:128
 msgid "übereinstimmen."
 msgstr "."
 
-#: users/templates/action_detail.html:134
+#: users/templates/action_detail.html:131
 msgid "Speichern"
 msgstr "Save"
 
-#: users/templates/action_detail.html:157
+#: users/templates/action_detail.html:154
 msgid "Kategorien"
 msgstr "Categories"
 
-#: users/templates/action_detail.html:173
+#: users/templates/action_detail.html:169
 msgid "Zurück"
 msgstr "Back"
 
-#: users/templates/action_detail.html:545
+#: users/templates/action_detail.html:477
+#, python-format
+msgid "Klimapunkte pro %(unit)s: %(points)s"
+msgstr "Climate points per %(unit)s: %(points)s"
+
+#: users/templates/action_detail.html:514
 msgid "Insgesamt durch diese Aktion gewonnene Klimapunkte:"
 msgstr "Total climate points earned through this action:"
 
-#: users/templates/action_detail.html:554
+#: users/templates/action_detail.html:523
 msgid "Willst du diese Aktion wirklich löschen?"
 msgstr "Are you sure you want to delete this action?"
 
-#: users/templates/action_detail.html:556
+#: users/templates/action_detail.html:525
 msgid "Diese Aktion löschen"
 msgstr "Delete this action"
 
@@ -144,8 +149,8 @@ msgid ""
 "Guck dir deine Klimapunkte bei ClimateQuest an und erfahre, wie viel CO2 du "
 "eingespart hast."
 msgstr ""
-"Check your climate points on ClimateQuest and find out how much CO2 you have"
-" saved."
+"Check your climate points on ClimateQuest and find out how much CO2 you have "
+"saved."
 
 #: users/templates/klimapunkte.html:10
 msgid "Meine Klimapunkte"
@@ -245,30 +250,32 @@ msgstr "Level of"
 msgid "Du bist im Level:"
 msgstr "You are at level:"
 
-#: users/templates/level.html:71
+#: users/templates/level.html:70
 msgid "Nächstes Level:"
 msgstr "Next level:"
 
-#: users/templates/level.html:84
+#: users/templates/level.html:82
 #, python-format
 msgid ""
 "\n"
-"                %(progress_percent)s %% bis zum nächsten Level geschafft. Es fehlen also noch\n"
+"                %(progress_percent)s %% bis zum nächsten Level geschafft. Es "
+"fehlen also noch\n"
 "                %(klimapunkte_missing)s Klimapunkte."
 msgstr ""
 "\n"
-"                %(progress_percent)s %% of the way to the next level. You still need\n"
+"                %(progress_percent)s %% of the way to the next level. You "
+"still need\n"
 "                %(klimapunkte_missing)s climate points."
 
-#: users/templates/level.html:88
+#: users/templates/level.html:86
 msgid "Liste der Level"
 msgstr "List of levels"
 
-#: users/templates/level.html:92
+#: users/templates/level.html:90
 msgid "Beschreibung"
 msgstr "Description"
 
-#: users/templates/level.html:93
+#: users/templates/level.html:91
 msgid "ab Klimapunkten"
 msgstr "from climate points"
 
@@ -302,9 +309,13 @@ msgstr "in the worldwide ranking"
 #: users/templates/user_detail.html:25
 #, python-format
 msgid ""
+"<strong>%(entries)s</strong> Eintrag hat %(username)s in der Hall of Fame."
+msgid_plural ""
 "<strong>%(entries)s</strong> Einträge hat %(username)s in der Hall of Fame."
-msgstr ""
-"%(username)s has <strong>%(entries)s</strong> entries in the hall of fame."
+msgstr[0] ""
+"%(username)s has <strong>%(entries)s</strong> entry in the Hall of Fame."
+msgstr[1] ""
+"%(username)s has <strong>%(entries)s</strong> entries in the Hall of Fame."
 
 #: users/templates/user_detail.html:30 users/templates/user_detail.html:53
 msgid "hat die Ansicht der Daten gesperrt."
@@ -333,11 +344,13 @@ msgstr "Weekly goal"
 #: users/templates/user_detail.html:65
 #, python-format
 msgid ""
-"%(weekly_klimapunkte)s Klimapunkte bis zum wöchentlichen Ziel von %(weekly_goal)s\n"
+"%(weekly_klimapunkte)s Klimapunkte bis zum wöchentlichen Ziel von "
+"%(weekly_goal)s\n"
 "                Klimapunkten\n"
 "                geschafft"
 msgstr ""
-"%(weekly_klimapunkte)s climate points out of the weekly goal of %(weekly_goal)s\n"
+"%(weekly_klimapunkte)s climate points out of the weekly goal of "
+"%(weekly_goal)s\n"
 "                climate points\n"
 "                achieved"
 
@@ -383,9 +396,8 @@ msgstr "Your reason"
 
 #: users/templates/user_detail.html:191
 msgid ""
-"Wenn du einen User wegen von ihm erstellten Content meldest, füge bitte alle"
-" für das Auffinden dieses Contents relevanten Informationen wie die URL "
-"hinzu."
+"Wenn du einen User wegen von ihm erstellten Content meldest, füge bitte alle "
+"für das Auffinden dieses Contents relevanten Informationen wie die URL hinzu."
 msgstr ""
 "If you are reporting a user for content they created, please include all "
 "information relevant to finding that content, such as the URL."
@@ -396,20 +408,19 @@ msgstr "Reporting a user does not provide any benefits to you."
 
 #: users/templates/user_detail.html:193
 msgid ""
-"User können vor allem wegen Verstößen gegen die Nutzungsbedingungen gemeldet"
-" werden."
+"User können vor allem wegen Verstößen gegen die Nutzungsbedingungen gemeldet "
+"werden."
 msgstr "Users can be reported primarily for violations of the Terms of Use."
 
 #: users/templates/user_detail.html:195
 msgid ""
-"Wenn du User willkürlich und ohne konkrete Begründung meldest, ist auch dies"
-" ein Verstoß gegen die Nutzungsbedingungen."
+"Wenn du User willkürlich und ohne konkrete Begründung meldest, ist auch dies "
+"ein Verstoß gegen die Nutzungsbedingungen."
 msgstr ""
 "Reporting users arbitrarily and without a specific reason is itself a "
 "violation of the Terms of Use."
 
-#: users/templates/users_overview.html:9
-#: users/templates/users_overview.html:13
+#: users/templates/users_overview.html:9 users/templates/users_overview.html:13
 msgid "User-Übersicht"
 msgstr "User overview"
 

@@ -1,27 +1,40 @@
-import math
-from datetime import datetime, timedelta
-
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.text import format_lazy
+from django.utils.translation import gettext_lazy as _
 
+from core import translated_queries
 from core.all_messages import all_messages
-from utils.functions import clean_html, create_notification, parse_id
-from utils.groups import escaped
+from core.content_wizard import ContentWizard
+from core.i18n import escaped_translation
+from core.overviews import order_label, order_options
+from utils.functions import create_notification, parse_id
 
+from .forms import EVENT_FIELDS, EventDetailsForm
 from .models import Answer, Event, Question
 
-MAX_TEXT_LENGTH = 100
-FORM_DATETIME_FORMAT = "%Y-%m-%dT%H:%M"
 ORDER_FIELDS = {
     "Name": "name",
     "Datum": "date_time",
     "Dauer": "duration",
     "Adresse": "adress",
     "Ersteller": "creator__username",
+}
+PUBLIC_ORDER_OPTIONS = {
+    "Name": _("Name"),
+    "Datum": _("Datum"),
+    "Dauer": _("Dauer"),
+    "Adresse": _("Adresse"),
+    "Ersteller": _("Ersteller"),
+    "Teilnehmeranzahl": _("Teilnehmeranzahl"),
+}
+PERSONAL_ORDER_OPTIONS = {
+    "von mir erstellte Events": _("von mir erstellte Events"),
+    "Events, bei denen ich Teilnehmer bin": _("Events, bei denen ich Teilnehmer bin"),
 }
 
 
@@ -48,22 +61,25 @@ def events_overview(request):
                 events = events.filter(num_participants__icontains=search_keyword)
             events = events.order_by("-num_participants", "pk")
         elif ordered_by == "von mir erstellte Events":
-            events = (events.filter(creator=user) if user else events.none()).order_by("name", "pk")
+            events = translated_queries.order_by(events.filter(creator=user) if user else events.none(), "name", "pk")
         elif ordered_by == "Events, bei denen ich Teilnehmer bin":
-            events = (events.filter(participants=user) if user else events.none()).order_by("name", "pk")
+            mine = events.filter(participants=user) if user else events.none()
+            events = translated_queries.order_by(mine, "name", "pk")
         else:
             order_by = ORDER_FIELDS.get(ordered_by, "name")
             if search_keyword:
-                events = events.filter(**{f"{order_by}__icontains": search_keyword})
-            events = events.order_by(order_by, "pk")
+                events = translated_queries.contains(events, order_by, search_keyword)
+            events = translated_queries.order_by(events, order_by, "pk")
     else:
-        events = events.filter(date_time__gte=timezone.now()).order_by("name", "pk")
+        events = translated_queries.order_by(events.filter(date_time__gte=timezone.now()), "name", "pk")
 
     return render(
         request,
         "./events_overview.html",
         {
             "ordered_by": ordered_by,
+            "ordered_by_label": order_label(ordered_by, PUBLIC_ORDER_OPTIONS, PERSONAL_ORDER_OPTIONS),
+            "order_options": order_options(request.user, PUBLIC_ORDER_OPTIONS, PERSONAL_ORDER_OPTIONS),
             "search_keyword": search_keyword,
             "past_events_visible": past_events_visible,
             "events": events,
@@ -130,62 +146,33 @@ def event_detail(request, event_id):
     return render(request, "./event_detail.html", {"event": event})
 
 
-def read_event_form(request, description_field):
-    """Validated values of the add/edit event form as a dict, or None after flashing the problem."""
-    post = request.POST
-    if post.get("is_truth") != "on":
-        messages.error(request, all_messages["not_is_truth"])
-        return None
-    name = post.get("name") or ""
-    description = post.get(description_field) or ""
-    raw_date_time = post.get("date_time") or ""
-    raw_duration = post.get("duration") or ""
-    adress = post.get("adress") or ""
-    if not (name and description and raw_date_time and raw_duration and adress):
-        messages.error(request, all_messages["missing_required_inputs"])
-        return None
-    if len(name) > MAX_TEXT_LENGTH or len(adress) > MAX_TEXT_LENGTH:
-        messages.error(request, all_messages["too_long_input"])
-        return None
-    try:
-        date_time = timezone.make_aware(datetime.strptime(raw_date_time, FORM_DATETIME_FORMAT))
-    except ValueError:
-        messages.error(request, all_messages["invalid_date"])
-        return None
-    if date_time < timezone.now() + timedelta(days=1):
-        messages.error(request, all_messages["date_must_be_tomorrow"])
-        return None
-    try:
-        duration = float(raw_duration.replace(",", "."))
-    except ValueError:
-        duration = math.nan
-    if not math.isfinite(duration) or duration < 0:
-        messages.error(request, all_messages["invalid_duration"])
-        return None
-    return {
-        "name": name,
-        "description": clean_html(description),
-        "date_time": date_time,
-        "duration": duration,
-        "adress": adress,
-    }
+def _event_wizard(request, event=None) -> ContentWizard:
+    data = request.POST if request.method == "POST" else None
+    initial = {"date_time": event.date_time, "duration": event.duration, "adress": event.adress} if event else None
+    return ContentWizard.for_content(EVENT_FIELDS, EventDetailsForm(data, initial=initial), event, data)
+
+
+def _save_event(wizard: ContentWizard, event: Event) -> Event:
+    wizard.save_translations(event)
+    for field in ("date_time", "duration", "adress"):
+        setattr(event, field, wizard.details_form.cleaned_data[field])
+    event.save()
+    return event
 
 
 @login_required
 def add_event(request):
-    if request.method == "POST":
-        values = read_event_form(request, "content")
-        if values is None:
-            return redirect("add_event")
-        event = Event.objects.create(creator=request.user, **values)
+    wizard = _event_wizard(request)
+    if request.method == "POST" and wizard.is_valid():
+        event = _save_event(wizard, Event(creator=request.user))
         messages.success(request, all_messages["successfully_created_event"])
         return redirect("event_detail", event.id)
-    return render(request, "./add_event.html")
+    return render(request, "./add_event.html", {"wizard": wizard})
 
 
-def _notify_participants(request, event, text_de, text_en, url):
+def _notify_participants(request, event, message, url):
     for participant in event.participants.all():
-        create_notification(request, text_de, text_en, participant, url=url)
+        create_notification(request, message, participant, url=url)
 
 
 @login_required
@@ -198,33 +185,31 @@ def edit_event(request, event_id):
         messages.error(request, all_messages["not_authorized_to_visit"])
         return redirect("events_overview")
 
-    if request.method == "POST":
-        if "edit" in request.POST:
-            values = read_event_form(request, "content")
-            if values is None:
-                return redirect("edit_event", event_id)
-            for field, value in values.items():
-                setattr(event, field, value)
-            event.save()
-            _notify_participants(
-                request,
-                event,
-                f"Ein Event, bei dem du Teilnehmer bist und das jetzt {escaped(event.name)} heißt, wurde bearbeitet.",
-                f"An event you are participating in and that is now called {escaped(event.name)} has been edited.",
-                reverse("event_detail", args=[event_id]),
-            )
-            messages.success(request, all_messages["successfully_edited_event"])
-            return redirect("event_detail", event_id)
-        if "delete" in request.POST:
-            _notify_participants(
-                request,
-                event,
-                f"Das Event {escaped(event.name)}, bei dem du Teilnehmer bist, wurde gelöscht",
-                f"The event called {escaped(event.name)} has been deleted.",
-                reverse("events_overview"),
-            )
-            event.delete()
-            messages.success(request, all_messages["successfully_deleted_event"])
-            return redirect("events_overview")
-        messages.error(request, all_messages["internal_error"])
-    return render(request, "./edit_event.html", {"event": event})
+    if request.method == "POST" and "delete" in request.POST:
+        _notify_participants(
+            request,
+            event,
+            format_lazy(
+                _("Das Event {event}, bei dem du Teilnehmer bist, wurde gelöscht"),
+                event=escaped_translation(event, "name"),
+            ),
+            reverse("events_overview"),
+        )
+        event.delete()
+        messages.success(request, all_messages["successfully_deleted_event"])
+        return redirect("events_overview")
+    wizard = _event_wizard(request, event)
+    if request.method == "POST" and wizard.is_valid():
+        _save_event(wizard, event)
+        _notify_participants(
+            request,
+            event,
+            format_lazy(
+                _("Ein Event, bei dem du Teilnehmer bist und das jetzt {event} heißt, wurde bearbeitet."),
+                event=escaped_translation(event, "name"),
+            ),
+            reverse("event_detail", args=[event_id]),
+        )
+        messages.success(request, all_messages["successfully_edited_event"])
+        return redirect("event_detail", event_id)
+    return render(request, "./edit_event.html", {"event": event, "wizard": wizard})

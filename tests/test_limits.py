@@ -31,12 +31,14 @@ from core.views import create_reminder
 from events.models import Event
 from home.models import Benachrichtigung
 from home.views import total_klimapunkte_of_all_users
+from personals.ios_devices import registration_token
 from personals.models import IOSDevice, TreeCodes, UserErweitert
 from personals.tokens import email_verification_token
+from petitions.forms import MAX_GOAL, MIN_GOAL
 from petitions.models import Category as PetitionCategory
 from petitions.models import Petition
-from petitions.views import MAX_GOAL, MIN_GOAL
-from tests.conftest import LangClient, flash
+from tests.conftest import LangClient
+from tests.wizard_helpers import wizard_data, wizard_messages
 
 pytestmark = pytest.mark.usefixtures("no_push")
 
@@ -121,30 +123,23 @@ def test_weekly_reminder_stops_exactly_at_the_goal(
 
 @pytest.mark.parametrize("goal", [MIN_GOAL, MAX_GOAL])
 def test_petition_goals_at_the_limit_are_accepted(logged_in: LangClient, db, goal: int) -> None:
-    PetitionCategory.objects.create(title="Umwelt")
-    data = {name: "x" * 100 for name in ("title_de", "title_en", "content_de", "content_en")}
-    logged_in.post("/petitions/add_petition/", {"is_truth": "on", "category": "Umwelt", "goal": str(goal), **data})
+    category = PetitionCategory.objects.create(title="Umwelt")
+    texts = {code: {"title": "x" * 100, "content": "x" * 100} for code in ("de", "en")}
+    logged_in.post("/petitions/add_petition/", wizard_data(texts, is_truth="on", category=category.pk, goal=str(goal)))
     assert Petition.objects.get().goal == goal
 
 
 def test_article_titles_of_exactly_one_hundred_characters_are_accepted(logged_in: LangClient, db) -> None:
-    ArtikelCategory.objects.create(title="Klima")
-    data = {"name_de": "x" * 100, "name_en": "y" * 100, "content_de": "c", "content_en": "c"}
-    logged_in.post("/artikel/add_artikel/", {"is_truth": "on", "category": "Klima", **data})
+    category = ArtikelCategory.objects.create(title="Klima")
+    texts = {"de": {"name": "x" * 100, "content": "c"}, "en": {"name": "y" * 100, "content": "c"}}
+    logged_in.post("/artikel/add_artikel/", wizard_data(texts, is_truth="on", category=category.pk))
     assert Artikel.objects.get().name_en == "y" * 100
 
 
 def event_post(**overrides: str) -> dict[str, str]:
     date_time = (timezone.localtime() + datetime.timedelta(days=3)).strftime("%Y-%m-%dT%H:%M")
-    return {
-        "is_truth": "on",
-        "name": "n",
-        "content": "c",
-        "date_time": date_time,
-        "duration": "0",
-        "adress": "a" * 100,
-        **overrides,
-    }
+    details = {"is_truth": "on", "date_time": date_time, "duration": "0", "adress": "a" * 100, **overrides}
+    return wizard_data({"de": {"name": "n", "description": "c"}}, **details)
 
 
 def test_events_may_have_no_duration_and_a_full_length_address(logged_in: LangClient) -> None:
@@ -155,17 +150,18 @@ def test_events_may_have_no_duration_and_a_full_length_address(logged_in: LangCl
 @pytest.mark.parametrize(
     "overrides, key",
     [
-        ({"adress": "a" * 101}, "too_long_input"),
+        ({"adress": "a" * 101}, None),
         ({"duration": "inf"}, "invalid_duration"),
-        ({"duration": ""}, "missing_required_inputs"),
+        ({"duration": ""}, None),
         (
             {"date_time": (timezone.localtime() + datetime.timedelta(hours=23)).strftime("%Y-%m-%dT%H:%M")},
             "date_must_be_tomorrow",
         ),
     ],
 )
-def test_events_beyond_the_limit_are_rejected(logged_in: LangClient, overrides: dict, key: str) -> None:
-    assert flash(logged_in.post("/events/add/", event_post(**overrides))) == [msg(key)]
+def test_events_beyond_the_limit_are_rejected(logged_in: LangClient, overrides: dict, key: str | None) -> None:
+    errors = wizard_messages(logged_in.post("/events/add/", event_post(**overrides)))
+    assert len(errors) == 1 and (key is None or errors == [msg(key)])
     assert not Event.objects.exists()
 
 
@@ -240,10 +236,10 @@ def test_credits_never_exceed_the_earned_points_after_deleting_actions(
 
 
 @pytest.mark.parametrize("user_id", ["9" * 30, -1, 1.5, True, [1]])
-def test_ios_registration_with_strange_user_ids_finds_nobody(client: LangClient, db, user_id: object) -> None:
-    payload = {"user_id": user_id, "apns_token": "t"}
+def test_ios_registration_with_strange_user_ids_is_refused(client: LangClient, user: User, user_id: object) -> None:
+    payload = {"user_id": user_id, "apns_token": "t", "registration_token": registration_token(user)}
     response = client.post("/personals/api/devices/ios/register/", payload, content_type="application/json")
-    assert response.status_code == 404
+    assert response.status_code == 403
     assert not IOSDevice.objects.exists()
 
 

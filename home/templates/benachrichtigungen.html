@@ -40,7 +40,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            margin-left: auto;
+            margin-inline-start: auto;
             color: var(--color-white);
             border: none;
             border-radius: 50%;
@@ -97,12 +97,12 @@
         .benachrichtigungen-list li::before {
             font-size: 1.2rem;
             color: var(--color-primary);
-            margin-right: 0.5rem;
+            margin-inline-end: 0.5rem;
         }
 
         .benachrichtigung-datum {
             margin-top: 6px;
-            text-align: right;
+            text-align: end;
             color: var(--color-muted);
             font-size: 0.85rem;
         }
@@ -118,9 +118,7 @@
                 <li {% if benachrichtigungen_id == benachrichtigung.id %}id="focus"{% endif %}>
                     <p class="emoji">&#x1F514;</p>
                     <div class="benachrichtigung-inhalt">
-                        <p>{% if request.LANGUAGE_CODE == "de" %}
-                            {{ benachrichtigung.benachrichtigung_de|safe_html }}{% else %}
-                            {{ benachrichtigung.benachrichtigung_en|safe_html }}{% endif %}
+                        <p>{{ benachrichtigung.benachrichtigung|safe_html }}
                             <a href="{{ benachrichtigung.url }}" class="redirect-link more-link">
                                 <span>{% trans "Mehr" %}</span>
                                 <span class="redirect-link-icon">→</span>

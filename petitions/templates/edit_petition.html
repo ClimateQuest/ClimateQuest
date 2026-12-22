@@ -2,52 +2,29 @@
 {% load i18n %}
 
 {% block robots %}noindex, nofollow{% endblock %}
-{% block title %}{% blocktrans with petition_name=petition %}Update zur Petition {{ petition_name }} hinzufügen
-{% endblocktrans %}{% endblock %}
+{% block title %}{% blocktrans with petition_name=petition.title %}Petition {{ petition_name }} bearbeiten{% endblocktrans %}{% endblock %}
 
 {% block content %}
     {% url 'petition_detail' petition.id as petition_detail_url %}
-    <h1>{% blocktrans with url=petition_detail_url petition=petition %}Petition <a href="{{ url }}">{{ petition }}</a> bearbeiten{% endblocktrans %}</h1>
-    {% if messages %}
-        {% for message in messages %}
-            <p class="{{ message.level_tag }}-message">{{ message|safe_html }}</p>
-        {% endfor %}
-    {% endif %}
+    <h1>{% blocktrans with url=petition_detail_url petition=petition.title %}Petition <a href="{{ url }}">{{ petition }}</a> bearbeiten{% endblocktrans %}</h1>
+    {% include "content_wizard/messages.html" %}
 
-    <h2>{% trans "Update hinzufügen" %}</h2>
-
-    <form method="post" class="fill-editor">
-        {% csrf_token %}
-        <label for="title_en">{% trans "Name (Englisch)" %}</label>
-        <input type="text" name="title_en" id="title_en" placeholder="{% trans "Titel" %}" maxlength="100">
-        <label for="title_de">{% trans "Name (Deutsch)" %}</label>
-        <input type="text" name="title_de" id="title_de" placeholder="{% trans "Titel" %}" maxlength="100">
-
-        <label for="content_editor">{% trans "Inhalt (Englisch)" %}</label>
-        <div class="quill-editor content_editor"></div>
-        <input type="hidden" name="content_en">
-        <label for="content_editor">{% trans "Inhalt (Deutsch)" %}</label>
-        <div class="quill-editor content_editor"></div>
-        <input type="hidden" name="content_de">
-
-        <label class="custom-checkbox">
-            <input type="checkbox" name="is_truth">
-            <span class="checkmark"></span>
-            {% url 'nutzungsbedingungen' as nutzungsbedingungen_url %}
-            {% blocktrans with url=nutzungsbedingungen_url %}
-                <span class="label-text">Ich bestätige, dass alle Angaben mit den <a
-                        href="{{ url }}">Nutzungsbedingungen</a> übereinstimmen.</span>{% endblocktrans %}
-        </label>
-
-        <button type="submit" name="update">{% trans "Speichern" %}</button>
-    </form>
-
-    <script nonce="{{ request.csp_script_nonce }}">
-        document.addEventListener('DOMContentLoaded', initializeQuill);
-    </script>
+    {% trans "Speichern" as submit_label %}
+    {% include "content_wizard/wizard.html" with submit_name="edit_petition" submit_label=submit_label %}
 
     <hr>
+    <h2>{% trans "Updates" %}</h2>
+    <a href="{% url 'add_petition_update' petition.id %}" class="redirect-link">
+        <span>{% trans "Update hinzufügen" %}</span>
+        <span class="redirect-link-icon">→</span>
+    </a>
+    <ul>
+        {% for update in petition.updates.all %}
+            <li><a href="{% url 'edit_petition_update' petition.id update.id %}">{{ update.title }}</a></li>
+        {% endfor %}
+    </ul>
 
+    <hr>
     <h2 id="change_goal">{% trans "Ziel ändern" %}</h2>
     <form method="post">
         {% csrf_token %}

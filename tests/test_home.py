@@ -150,7 +150,7 @@ def test_admin_notifies_single_user(staff_client, user):
 @pytest.mark.parametrize(
     "overrides, key",
     [
-        ({"msg_de": ""}, "missing_required_inputs"),
+        ({"msg_de": "", "msg_en": " "}, "missing_required_inputs"),
         ({"name": ""}, "missing_required_inputs"),
         ({"msg_en": "x" * 501}, "too_long_input"),
         ({"name": "nobody"}, "admin__user_not_found"),

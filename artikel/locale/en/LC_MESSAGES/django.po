@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 18:51+0100\n"
+"POT-Creation-Date: 2026-12-22 11:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,29 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: artikel/forms.py:11 artikel/views.py:18
+msgid "Name"
+msgstr "Name"
+
+#: artikel/forms.py:12
+msgid "Inhalt"
+msgstr "Content"
+
+#: artikel/forms.py:17
+msgid "Kategorie"
+msgstr "Category"
+
+#: artikel/forms.py:20
+#, python-format
+msgid ""
+"Ich bestätige, dass alle Angaben der Wahrheit entsprechen, mit mindestens "
+"zwei Quellen, welche im Text vorkommen, übereinstimmen und dass der Artikel "
+"mit den <a href=\"%(url)s\">Nutzungsbedingungen</a> übereinstimmt."
+msgstr ""
+"I confirm that all information is true, is backed by at least two sources "
+"cited in the text, and that the article complies with the <a "
+"href=\"%(url)s\">Terms of Use</a>."
+
 #: artikel/templates/add_artikel.html:5
 msgid ""
 "Füge einen neuen Artikel bei ClimateQuest hinzu, um andere User über "
@@ -25,70 +48,40 @@ msgstr ""
 "Add a new article on ClimateQuest to inform other users about climate "
 "protection or give tips."
 
-#: artikel/templates/add_artikel.html:7 artikel/templates/add_artikel.html:11
+#: artikel/templates/add_artikel.html:7 artikel/templates/add_artikel.html:10
 #: artikel/templates/artikel_overview.html:19
 msgid "Artikel hinzufügen"
 msgstr "Add Article"
 
-#: artikel/templates/add_artikel.html:21
-#: artikel/templates/edit_artikel.html:23
-msgid "Name (Englisch)"
-msgstr "Name (English)"
-
-#: artikel/templates/add_artikel.html:22 artikel/templates/add_artikel.html:24
-#: artikel/templates/artikel_overview.html:31
-msgid "Name"
-msgstr "Name"
-
-#: artikel/templates/add_artikel.html:23
-#: artikel/templates/edit_artikel.html:25
-msgid "Name (Deutsch)"
-msgstr "Name (German)"
-
-#: artikel/templates/add_artikel.html:26
-#: artikel/templates/edit_artikel.html:28
-msgid "Inhalt (Englisch)"
-msgstr "Content (English)"
-
-#: artikel/templates/add_artikel.html:30
-#: artikel/templates/edit_artikel.html:32
-msgid "Inhalt (Deutsch)"
-msgstr "Content (German)"
-
-#: artikel/templates/add_artikel.html:34
-#: artikel/templates/edit_artikel.html:36
-msgid "Kategorie"
-msgstr "Category"
-
-#: artikel/templates/add_artikel.html:37
-#: artikel/templates/artikel_overview.html:46
-#: artikel/templates/edit_artikel.html:40
-#, python-format
-msgid "%(cat)s"
-msgstr "%(cat)s"
-
-#: artikel/templates/add_artikel.html:45
-#: artikel/templates/edit_artikel.html:48
-#, python-format
-msgid ""
-"Ich bestätige, dass alle Angaben der Wahrheit\n"
-"                entsprechen, mit mindestens zwei Quellen, welche im Text vorkommen, übereinstimmen und dass der Artikel\n"
-"                mit den <a href=\"%(url)s\">Nutzungsbedingungen</a> übereinstimmt."
-msgstr ""
-"I confirm that all information is true, corresponds with at least two "
-"sources mentioned in the text, and that the article complies with the <a "
-"href=\"%(url)s\">Terms of Use</a>."
-
-#: artikel/templates/add_artikel.html:50
-#: artikel/templates/edit_artikel.html:53
+#: artikel/templates/add_artikel.html:12 artikel/templates/edit_artikel.html:10
 msgid "Speichern"
 msgstr "Save"
 
-#: artikel/templates/artikel_detail.html:168
+#: artikel/templates/artikel_detail.html:5
+#, python-format
+msgid ""
+"Lies den Artikel '%(name)s' bei ClimateQuest. Hinterlasse Kommentare oder "
+"Antworten, um konstruktive Kritik, Fragen oder Anmerkungen hinzuzufügen."
+msgstr ""
+"Read the article '%(name)s' on ClimateQuest. Leave comments or replies to "
+"share constructive criticism, questions or remarks."
+
+#: artikel/templates/artikel_detail.html:9
+#: artikel/templates/artikel_detail.html:82
+msgid "Artikel"
+msgstr "Article"
+
+#: artikel/templates/artikel_detail.html:170
 msgid "Gesperrt"
 msgstr "Blocked"
 
-#: artikel/templates/artikel_detail.html:178
+#: artikel/templates/artikel_detail.html:171
+#: artikel/templates/artikel_detail.html:186
+#: artikel/templates/artikel_overview.html:84
+msgid "Dieser Artikel enthält Fake News"
+msgstr "This article contains fake news"
+
+#: artikel/templates/artikel_detail.html:179
 #, python-format
 msgid ""
 "Erstellt von\n"
@@ -97,16 +90,16 @@ msgstr ""
 "Created by\n"
 "        <a href=\"%(url)s\">%(creator)s</a>"
 
-#: artikel/templates/artikel_detail.html:182
+#: artikel/templates/artikel_detail.html:183
 msgid "Ein offizieller Artikel von ClimateQuest"
 msgstr "An official article from ClimateQuest"
 
-#: artikel/templates/artikel_detail.html:187
-#: artikel/templates/artikel_overview.html:93
+#: artikel/templates/artikel_detail.html:188
+#: artikel/templates/artikel_overview.html:86
 msgid "Geprüfte und verifizierte Informationen"
 msgstr "Checked and verified information"
 
-#: artikel/templates/artikel_detail.html:190
+#: artikel/templates/artikel_detail.html:191
 #, python-format
 msgid ""
 "Zuletzt bearbeitet:\n"
@@ -115,48 +108,48 @@ msgstr ""
 "Last edited:\n"
 "        %(date)s"
 
-#: artikel/templates/artikel_detail.html:193
-#: artikel/templates/artikel_overview.html:69
-#: artikel/templates/artikel_overview.html:89
+#: artikel/templates/artikel_detail.html:194
+#: artikel/templates/artikel_overview.html:63
+#: artikel/templates/artikel_overview.html:82
 #, python-format
 msgid "Kategorie: %(cat)s"
 msgstr "Category: %(cat)s"
 
-#: artikel/templates/artikel_detail.html:208
+#: artikel/templates/artikel_detail.html:209
 #, python-format
 msgid "<a href=\"%(url)s\">Artikel bearbeiten</a>"
 msgstr "<a href=\"%(url)s\">Edit Article</a>"
 
-#: artikel/templates/artikel_detail.html:214
+#: artikel/templates/artikel_detail.html:215
 msgid "Kommentare"
 msgstr "Comments"
 
-#: artikel/templates/artikel_detail.html:235
+#: artikel/templates/artikel_detail.html:236
 msgid "Noch keine Antworten."
 msgstr "No replies yet."
 
-#: artikel/templates/artikel_detail.html:238
-#: artikel/templates/artikel_detail.html:288
+#: artikel/templates/artikel_detail.html:239
+#: artikel/templates/artikel_detail.html:289
 msgid "Mehr anzeigen"
 msgstr "Show more"
 
-#: artikel/templates/artikel_detail.html:240
+#: artikel/templates/artikel_detail.html:241
 msgid "selbst antworten"
 msgstr "reply yourself"
 
-#: artikel/templates/artikel_detail.html:245
+#: artikel/templates/artikel_detail.html:246
 msgid "Antwort:"
 msgstr "Reply:"
 
-#: artikel/templates/artikel_detail.html:246
+#: artikel/templates/artikel_detail.html:247
 msgid "Antwort"
 msgstr "Reply"
 
-#: artikel/templates/artikel_detail.html:247
+#: artikel/templates/artikel_detail.html:248
 msgid "Antworten"
 msgstr "Reply"
 
-#: artikel/templates/artikel_detail.html:251
+#: artikel/templates/artikel_detail.html:252
 #, python-format
 msgid ""
 "<a href=\"%(url)s\">Logge dich ein</a>, um den\n"
@@ -165,24 +158,24 @@ msgstr ""
 "<a href=\"%(url)s\">Log in</a> to\n"
 "                                    answer the comment"
 
-#: artikel/templates/artikel_detail.html:259
+#: artikel/templates/artikel_detail.html:260
 msgid "Noch keine Kommentare vorhanden"
 msgstr "No comments yet"
 
-#: artikel/templates/artikel_detail.html:288
+#: artikel/templates/artikel_detail.html:289
 msgid "Weniger anzeigen"
 msgstr "Show less"
 
-#: artikel/templates/artikel_detail.html:299
+#: artikel/templates/artikel_detail.html:300
 msgid "Neuen Kommentar hinzufügen:"
 msgstr "Add new comment:"
 
-#: artikel/templates/artikel_detail.html:300
 #: artikel/templates/artikel_detail.html:301
+#: artikel/templates/artikel_detail.html:302
 msgid "Kommentar hinzufügen"
 msgstr "Add comment"
 
-#: artikel/templates/artikel_detail.html:305
+#: artikel/templates/artikel_detail.html:306
 #, python-format
 msgid ""
 "<a href=\"%(url)s\">Logge dich ein</a>, um einen Kommentar zu\n"
@@ -191,31 +184,30 @@ msgstr ""
 "<a href=\"%(url)s\">Log in</a> \n"
 "            to write a comment"
 
-#: artikel/templates/artikel_detail.html:314
+#: artikel/templates/artikel_detail.html:315
 msgid "Verifizierung löschen"
 msgstr "Delete verification"
 
-#: artikel/templates/artikel_detail.html:315
+#: artikel/templates/artikel_detail.html:316
 msgid "Verifizieren"
 msgstr "Verify"
 
-#: artikel/templates/artikel_detail.html:321
+#: artikel/templates/artikel_detail.html:322
 msgid "Nachricht"
 msgstr "Message"
 
-#: artikel/templates/artikel_detail.html:323
+#: artikel/templates/artikel_detail.html:324
 msgid "Sperren"
 msgstr "Block"
 
-#: artikel/templates/artikel_detail.html:325
+#: artikel/templates/artikel_detail.html:326
 msgid "Sperrung aufheben"
 msgstr "Unblock"
 
 #: artikel/templates/artikel_overview.html:5
 msgid ""
 "Übersicht aller Artikel bei ClimateQuest. Finde Artikel, die anderen Usern "
-"erstellt wurden, und informiere dich über verschiedene Themen zu "
-"Klimaschutz."
+"erstellt wurden, und informiere dich über verschiedene Themen zu Klimaschutz."
 msgstr ""
 "Overview of all articles on ClimateQuest. Find articles created by other "
 "users and learn about various topics on climate protection."
@@ -241,105 +233,118 @@ msgstr "Search term"
 msgid "Sortieren nach:"
 msgstr "Sort by:"
 
-#: artikel/templates/artikel_overview.html:32
-msgid "Ersteller"
-msgstr "Creator"
-
-#: artikel/templates/artikel_overview.html:33
-msgid "Zuletzt bearbeitet"
-msgstr "Last edited"
-
-#: artikel/templates/artikel_overview.html:34
-msgid "Likes"
-msgstr "Likes"
-
 #: artikel/templates/artikel_overview.html:36
-msgid "von mir erstellte Artikel"
-msgstr "articles created by me"
-
-#: artikel/templates/artikel_overview.html:37
-msgid "von mir gelikte Artikel"
-msgstr "articles liked by me"
-
-#: artikel/templates/artikel_overview.html:41
 msgid "Kategorie:"
 msgstr "Category:"
 
-#: artikel/templates/artikel_overview.html:43
+#: artikel/templates/artikel_overview.html:38
+#: artikel/templates/artikel_overview.html:63
 msgid "Alle"
 msgstr "All"
 
-#: artikel/templates/artikel_overview.html:50
+#: artikel/templates/artikel_overview.html:44
 msgid "Anwenden"
 msgstr "Apply"
 
-#: artikel/templates/artikel_overview.html:65
+#: artikel/templates/artikel_overview.html:59
 #, python-format
 msgid "Sortiert nach: %(ordered)s"
 msgstr "Sorted by: %(ordered)s"
 
-#: artikel/templates/artikel_overview.html:67
+#: artikel/templates/artikel_overview.html:61
 #, python-format
 msgid "Suchwort: %(keyword)s"
 msgstr "Search term: %(keyword)s"
 
-#: artikel/templates/artikel_overview.html:70
+#: artikel/templates/artikel_overview.html:64
 #, python-format
-msgid "%(count)s Suchergebnisse"
-msgstr "%(count)s search results"
+msgid "%(count)s Suchergebnis"
+msgid_plural "%(count)s Suchergebnisse"
+msgstr[0] "%(count)s search result"
+msgstr[1] "%(count)s search results"
 
-#: artikel/templates/artikel_overview.html:74
+#: artikel/templates/artikel_overview.html:68
 msgid "Farbcode"
 msgstr "color code"
 
-#: artikel/templates/artikel_overview.html:75
+#: artikel/templates/artikel_overview.html:69
 msgid "Ein ganz normaler Artikel"
 msgstr "A regular article"
 
-#: artikel/templates/artikel_overview.html:76
+#: artikel/templates/artikel_overview.html:70
 msgid "Du hast diesen Artikel erstellt"
 msgstr "You created this article"
 
-#: artikel/templates/artikel_overview.html:77
+#: artikel/templates/artikel_overview.html:71
 msgid "Du hast diesen Artikel geliket"
 msgstr "You liked this article"
 
-#: artikel/templates/artikel_overview.html:96
-#: artikel/templates/artikel_overview.html:114
+#: artikel/templates/artikel_overview.html:89
+#: artikel/templates/artikel_overview.html:107
 msgid "Zuletzt bearbeitet:"
 msgstr "Last edited:"
 
-#: artikel/templates/artikel_overview.html:102
-#: artikel/templates/artikel_overview.html:120
+#: artikel/templates/artikel_overview.html:95
+#: artikel/templates/artikel_overview.html:113
 msgid "Ersteller:"
 msgstr "Creator:"
 
-#: artikel/templates/artikel_overview.html:104
-#: artikel/templates/artikel_overview.html:122
+#: artikel/templates/artikel_overview.html:97
+#: artikel/templates/artikel_overview.html:115
 msgid "(Du)"
 msgstr "(You)"
 
-#: artikel/templates/artikel_overview.html:106
-#: artikel/templates/artikel_overview.html:125
+#: artikel/templates/artikel_overview.html:99
+#: artikel/templates/artikel_overview.html:118
 msgid "Likes:"
 msgstr "Likes:"
 
-#: artikel/templates/artikel_overview.html:111
+#: artikel/templates/artikel_overview.html:104
 msgid "mehr"
 msgstr "more"
 
-#: artikel/templates/artikel_overview.html:131
+#: artikel/templates/artikel_overview.html:124
 msgid "Details ansehen"
 msgstr "View details"
 
-#: artikel/templates/artikel_overview.html:135
+#: artikel/templates/artikel_overview.html:128
 msgid "Es gibt derzeit keine Artikel mit diesem Filter."
 msgstr "There are currently no articles with this filter."
 
-#: artikel/templates/edit_artikel.html:60
+#: artikel/templates/edit_artikel.html:4
+#, python-format
+msgid "Artikel %(name)s bearbeiten"
+msgstr "Edit article %(name)s"
+
+#: artikel/templates/edit_artikel.html:8
+#, python-format
+msgid "Artikel <a href=\"%(detail_url)s\">%(name)s</a> bearbeiten"
+msgstr "Edit article <a href=\"%(detail_url)s\">%(name)s</a>"
+
+#: artikel/templates/edit_artikel.html:13
 msgid "Willst du diesen Artikel wirklich löschen?"
 msgstr "Do you really want to delete this article?"
 
-#: artikel/templates/edit_artikel.html:62
+#: artikel/templates/edit_artikel.html:15
 msgid "Diesen Artikel löschen"
 msgstr "Delete this article"
+
+#: artikel/views.py:19
+msgid "Ersteller"
+msgstr "Creator"
+
+#: artikel/views.py:20
+msgid "Zuletzt bearbeitet"
+msgstr "Last edited"
+
+#: artikel/views.py:21
+msgid "Likes"
+msgstr "Likes"
+
+#: artikel/views.py:24
+msgid "von mir erstellte Artikel"
+msgstr "articles created by me"
+
+#: artikel/views.py:25
+msgid "von mir gelikte Artikel"
+msgstr "articles liked by me"

@@ -7,6 +7,7 @@
 
 {% block content %}
     <h1>{% trans "Datenschutzerklärung" %}</h1>
+    <p>{% trans "Stand: Dezember 2026" %}</p>
     {% if messages %}
         {% for message in messages %}
             <p class="{{ message.level_tag }}-message">{{ message|safe_html }}</p>
@@ -37,14 +38,15 @@
     <h2>{% trans "2. Allgemeine Hinweise zur Datenverarbeitung" %}</h2>
     {% blocktrans %}Wir verarbeiten personenbezogene Daten der Nutzer nur, soweit dies zur Bereitstellung einer funktionsfähigen App
         sowie unserer Inhalte und Leistungen erforderlich ist. Die Verarbeitung erfolgt auf Grundlage der
-        Datenschutz-Grundverordnung (DSGVO) und des Telekommunikation-Digitaldienste-Datenschutz-Gesetzes (TDDDG).{% endblocktrans %}
+        Datenschutz-Grundverordnung (DSGVO) und des Telekommunikation-Digitale-Dienste-Datenschutz-Gesetzes (TDDDG).{% endblocktrans %}
 
     <h2>{% trans "3. Rechtsgrundlagen der Datenverarbeitung" %}</h2>
     {% blocktrans %}Die Verarbeitung personenbezogener Daten erfolgt ausschließlich im Einklang mit der DSGVO auf folgenden
         Rechtsgrundlagen:{% endblocktrans %}
     <ul>
         <li>{% blocktrans %}<strong>Art. 6 Abs. 1 lit. a DSGVO (Einwilligung):</strong> für alle einwilligungspflichtigen Dienste,
-            insbesondere externe Inhalte wie YouTube, Google reCAPTCHA sowie vergleichbare Drittanbieterdienste.
+            insbesondere externe Inhalte wie YouTube, Google reCAPTCHA, Push-Benachrichtigungen, das Auslesen Ihrer
+            Zeitzone sowie vergleichbare Drittanbieterdienste.
         {% endblocktrans %}</li>
         <li>{% blocktrans %}<strong>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung):</strong> für die Registrierung, Bereitstellung von
             Nutzerkonten und
@@ -65,33 +67,184 @@
         IP-Adresse, Mausbewegungen und ggf. weitere technische Merkmale an Google übermittelt.{% endblocktrans %}
     {% blocktrans %}Die Einbindung erfolgt erst nach aktiver Zustimmung des Nutzers.{% endblocktrans %}
 
-    <h3>{% trans "4.2 Verwendung von localStorage" %}</h3>
-    {% blocktrans %}Unsere App verwendet den sogenannten localStorage Ihres Browsers zur Speicherung bestimmter Einstellungen, um die
-        Benutzerfreundlichkeit zu verbessern und Ihre Einwilligungen zu dokumentieren.{% endblocktrans %}
-    <h4>{% trans "Zweck der Speicherung" %}</h4>
+    <h3 id="cookies">{% trans "4.2 Cookies und ähnliche Technologien" %}</h3>
+    <p>{% blocktranslate trimmed %}Wir speichern Informationen auf Ihrem Endgerät oder lesen sie dort aus (Cookies, localStorage, Cache des
+        Service Workers). Das Speichern und Auslesen richtet sich nach § 25 TDDDG: Ohne Ihre Einwilligung tun wir dies nur,
+        wenn es unbedingt erforderlich ist, um einen von Ihnen ausdrücklich gewünschten Dienst bereitzustellen (§ 25 Abs. 2
+        Nr. 2 TDDDG). Alles andere geschieht nur mit Ihrer Einwilligung (§ 25 Abs. 1 TDDDG). Für die anschließende
+        Verarbeitung personenbezogener Daten gelten die in der Tabelle genannten Rechtsgrundlagen der DSGVO.{% endblocktranslate %}</p>
+    <p>{% blocktranslate trimmed %}Ihre Einwilligungen können Sie jederzeit mit Wirkung für die Zukunft ändern oder widerrufen: über das
+        Keks-Symbol unten auf jeder Seite oder <a href="#" data-open-cookie-settings>hier in den Cookie-Einstellungen</a>.
+        {% endblocktranslate %}</p>
+    <div class="table-scroll">
+        <table class="storage-table">
+            <caption>{% trans "Auf Ihrem Endgerät gespeicherte Informationen" %}</caption>
+            <thead>
+            <tr>
+                <th scope="col">{% trans "Name" %}</th>
+                <th scope="col">{% trans "Art" %}</th>
+                <th scope="col">{% trans "Zweck" %}</th>
+                <th scope="col">{% trans "Speicherdauer" %}</th>
+                <th scope="col">{% trans "Rechtsgrundlage" %}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><code>sessionid</code></td>
+                <td>{% trans "Cookie (eigenes)" %}</td>
+                <td>{% blocktranslate trimmed %}Hält Sie angemeldet und verbindet Ihre Anfragen mit Ihrer Sitzung auf unserem
+                    Server (auch während einer Anmeldung mit Google oder Apple). Enthält nur eine zufällige
+                    Kennung.{% endblocktranslate %}</td>
+                <td>{% trans "2 Wochen oder bis zur Abmeldung" %}</td>
+                <td>{% trans "§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. b DSGVO" %}</td>
+            </tr>
+            <tr>
+                <td><code>csrftoken</code></td>
+                <td>{% trans "Cookie (eigenes)" %}</td>
+                <td>{% blocktranslate trimmed %}Schützt Formulare vor gefälschten Anfragen fremder Webseiten
+                    (Cross-Site-Request-Forgery).{% endblocktranslate %}</td>
+                <td>{% trans "1 Jahr" %}</td>
+                <td>{% trans "§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. f DSGVO" %}</td>
+            </tr>
+            <tr>
+                <td><code>messages</code></td>
+                <td>{% trans "Cookie (eigenes)" %}</td>
+                <td>{% blocktranslate trimmed %}Überbringt kurze Hinweise wie „Gespeichert“ an die nächste aufgerufene
+                    Seite.{% endblocktranslate %}</td>
+                <td>{% trans "Bis zur Anzeige des Hinweises, höchstens bis zum Schließen des Browsers" %}</td>
+                <td>{% trans "§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. f DSGVO" %}</td>
+            </tr>
+            <tr>
+                <td><code>cq_time_zone</code></td>
+                <td>{% trans "Cookie (eigenes)" %}</td>
+                <td>{% blocktranslate trimmed %}Enthält die Zeitzone Ihres Browsers (z. B. „Europe/Berlin“), damit wir Ihnen
+                    Zeiten in Ihrer Ortszeit anzeigen (siehe <a href="#zeitzone">4.3</a>). Wird nur mit Ihrer Einwilligung
+                    (Kategorie „Zeitzone“) gesetzt.{% endblocktranslate %}</td>
+                <td>{% trans "180 Tage; bei Widerruf wird es beim nächsten Seitenaufruf gelöscht" %}</td>
+                <td>{% trans "§ 25 Abs. 1 TDDDG; Art. 6 Abs. 1 lit. a DSGVO" %}</td>
+            </tr>
+            <tr>
+                <td><code>cookieConsent</code></td>
+                <td>{% trans "localStorage" %}</td>
+                <td>{% blocktranslate trimmed %}Speichert Ihre Auswahl im Cookie-Banner, damit wir Sie nicht bei jedem Besuch
+                    erneut fragen und Ihre Entscheidung beachten können.{% endblocktranslate %}</td>
+                <td>{% trans "Bis Sie Ihre Auswahl ändern oder die Website-Daten in Ihrem Browser löschen" %}</td>
+                <td>{% trans "§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. c DSGVO i. V. m. Art. 7 Abs. 1 DSGVO" %}</td>
+            </tr>
+            <tr>
+                <td><code>cq-christmas</code></td>
+                <td>{% trans "localStorage" %}</td>
+                <td>{% blocktranslate trimmed %}Merkt sich, ob Sie das Weihnachtsdesign ein- oder ausgeschaltet haben. Wird
+                    nur gespeichert, wenn Sie den Schalter selbst betätigen.{% endblocktranslate %}</td>
+                <td>{% trans "Bis Sie die Website-Daten in Ihrem Browser löschen" %}</td>
+                <td>{% trans "§ 25 Abs. 2 Nr. 2 TDDDG" %}</td>
+            </tr>
+            <tr>
+                <td><code>push-subscription-synced</code></td>
+                <td>{% trans "localStorage" %}</td>
+                <td>{% blocktranslate trimmed %}Nur bei aktivierten Push-Benachrichtigungen: Merkt sich, dass Ihr
+                    Push-Abonnement (Ihre Nutzer-ID und die Adresse beim Push-Dienst) bereits an unseren Server übermittelt
+                    wurde, damit dies nicht bei jedem Seitenaufruf erneut geschieht.{% endblocktranslate %}</td>
+                <td>{% trans "Bis Sie die Website-Daten in Ihrem Browser löschen" %}</td>
+                <td>{% trans "§ 25 Abs. 2 Nr. 2 TDDDG" %}</td>
+            </tr>
+            <tr>
+                <td>{% trans "Service Worker und Cache" %}</td>
+                <td>{% trans "Service Worker, Cache Storage" %}</td>
+                <td>{% blocktranslate trimmed %}Ermöglicht die Nutzung als App, den Empfang von Push-Benachrichtigungen und
+                    zeigt ohne Internetverbindung eine Offline-Seite. Im Cache liegt nur diese Offline-Seite, keine
+                    personenbezogenen Daten.{% endblocktranslate %}</td>
+                <td>{% trans "Bis Sie die Website-Daten in Ihrem Browser löschen" %}</td>
+                <td>{% trans "§ 25 Abs. 2 Nr. 2 TDDDG" %}</td>
+            </tr>
+            <tr>
+                <td>{% trans "Cookies von Google reCAPTCHA" %}</td>
+                <td>{% trans "Cookie (Drittanbieter)" %}</td>
+                <td>{% blocktranslate trimmed %}Schutz der Registrierung vor automatisierten Zugriffen (siehe 4.1). Wird nur
+                    mit Ihrer Einwilligung (Kategorie „reCAPTCHA“) geladen.{% endblocktranslate %}</td>
+                <td>{% trans "Nach Angaben von Google bis zu 6 Monate" %}</td>
+                <td>{% trans "§ 25 Abs. 1 TDDDG; Art. 6 Abs. 1 lit. a DSGVO" %}</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <p>{% blocktranslate trimmed %}Informationen im localStorage verbleiben auf Ihrem Endgerät und werden nicht automatisch an uns
+        übertragen. Cookies sendet Ihr Browser bei jedem Aufruf unserer Seiten an unseren Server.{% endblocktranslate %}</p>
+
+    <h3 id="zeitzone">{% trans "4.3 Anzeige von Zeiten in Ihrer Zeitzone" %}</h3>
+    <p>{% blocktranslate trimmed %}Wir speichern alle Zeitpunkte in koordinierter Weltzeit (UTC) und zeigen sie Ihnen in Ihrer Zeitzone
+        an. Ohne weitere Angaben verwenden wir deutsche Zeit (Europe/Berlin).{% endblocktranslate %}</p>
     <ul>
-        <li>{% blocktrans %}Cookie-Einstellungen: Ihre Auswahl bezüglich der Verwendung von Cookies und Drittanbieterdiensten wird lokal
-            gespeichert, damit Sie bei erneutem Besuch der App nicht erneut gefragt werden.
-        {% endblocktrans %}</li>
+        <li>{% blocktranslate trimmed %}<strong>Mit Ihrer Einwilligung</strong> (Kategorie „Zeitzone“ im Cookie-Banner) liest
+            ein Skript die in Ihrem Browser eingestellte Zeitzone aus und speichert sie im Cookie <code>cq_time_zone</code>.
+            Andere Merkmale Ihres Geräts werden dabei nicht ausgelesen.{% endblocktranslate %}</li>
+        <li>{% blocktranslate trimmed %}<strong>Mit Nutzerkonto:</strong> Haben Sie in Ihrem Profil noch keine Zeitzone
+            gespeichert und eingewilligt, übernehmen wir die Zeitzone aus dem Cookie in Ihr Profil. Alternativ wählen Sie
+            die Zeitzone in den Einstellungen selbst oder übernehmen sie dort per Klick aus Ihrem Browser. Wir verwenden
+            sie auch für Zeitangaben in E-Mails und Benachrichtigungen an Sie.{% endblocktranslate %}</li>
     </ul>
-    <h4>{% trans "Speicherdauer" %}</h4>
-    {% blocktrans %}Die im localStorage gespeicherten Daten bleiben gespeichert, bis Sie die Cookie-Einstellungen verändern oder den
-        localStorage bzw. den Browser Cache manuell löschen.{% endblocktrans %}
-    <h4>{% trans "Hinweis" %}</h4>
-    {% blocktrans %}localStorage speichert Daten ausschließlich auf Ihrem Endgerät. Es erfolgt keine automatische Übertragung dieser
-        Informationen an unsere Server oder Dritte.{% endblocktrans %}
-    {% blocktrans %}Die Nutzung von localStorage erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO, da sie für den technisch
-        fehlerfreien Betrieb der App erforderlich ist. Sofern Einwilligungen gespeichert werden, erfolgt dies auf
-        Grundlage von Art. 6 Abs. 1 lit. a DSGVO.{% endblocktrans %}
+    <p>{% blocktranslate trimmed %}Rechtsgrundlage für das Auslesen und Speichern im Browser ist Ihre Einwilligung (§ 25 Abs. 1 TDDDG,
+        Art. 6 Abs. 1 lit. a DSGVO). Die Zeitzone in Ihrem Profil speichern wir als Kontoeinstellung zur Erfüllung des
+        Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO), bis Sie sie ändern oder Ihr Nutzerkonto löschen.{% endblocktranslate %}</p>
+    <p>{% blocktranslate trimmed %}Widerrufen Sie Ihre Einwilligung, löschen wir das Cookie beim nächsten Seitenaufruf. Eine bereits
+        in Ihrem Profil gespeicherte Zeitzone bleibt als Einstellung erhalten; Sie können sie jederzeit in den Einstellungen
+        ändern oder uns um ihre Löschung bitten.{% endblocktranslate %}</p>
+
+    <h3 id="social-login">{% trans "4.4 Anmeldung mit Google oder Apple" %}</h3>
+    <p>{% blocktranslate trimmed %}Sie können sich statt mit Benutzername und Passwort auch mit Ihrem Google- oder Apple-Konto
+        registrieren und anmelden. Dafür leiten wir Sie zu Google bzw. Apple weiter; dort melden Sie sich an und
+        bestimmen, welche Daten weitergegeben werden.{% endblocktranslate %}</p>
+    <ul>
+        <li>{% blocktranslate trimmed %}<strong>Google</strong> (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4,
+            Irland, und Google LLC, USA) übermittelt uns Ihre Google-Konto-Kennung, Ihre E-Mail-Adresse, Ihren Namen sowie
+            weitere Angaben Ihres Google-Basisprofils (z. B. die Adresse Ihres Profilbilds und Ihre
+            Spracheinstellung).{% endblocktranslate %}</li>
+        <li>{% blocktranslate trimmed %}<strong>Apple</strong> (Apple Distribution International Ltd., Hollyhill Industrial
+            Estate, Cork, Irland, und Apple Inc., USA) übermittelt uns Ihre Apple-Kennung, Ihre E-Mail-Adresse (auf Wunsch
+            eine anonymisierte Weiterleitungsadresse von Apple) und – nur bei der ersten Anmeldung – Ihren
+            Namen.{% endblocktranslate %}</li>
+    </ul>
+    <p>{% blocktranslate trimmed %}Wir speichern diese Angaben zusammen mit Ihrem Nutzerkonto. Aus Ihrem Namen bilden wir Ihren
+        Benutzernamen, sofern er noch frei ist, sonst aus Ihrer E-Mail-Adresse oder einer zufälligen Kennung. Ihr
+        Benutzername ist für andere Nutzer sichtbar (z. B. in Ranglisten, Families und auf Ihrem Profil); Sie können ihn
+        jederzeit in den Einstellungen ändern.{% endblocktranslate %}</p>
+    <p>{% blocktranslate trimmed %}Rechtsgrundlage ist die Durchführung des Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO). Die Daten
+        speichern wir bis zur Löschung Ihres Nutzerkontos. Für die Verarbeitung bei Google und Apple sind diese selbst
+        verantwortlich; Näheres finden Sie in deren Datenschutzerklärungen. Zur Übermittlung in die USA siehe den Abschnitt
+        „Übermittlung von Daten in Drittländer“.{% endblocktranslate %}</p>
+
+    <h3 id="push">{% trans "4.5 Push-Benachrichtigungen" %}</h3>
+    <p>{% blocktranslate trimmed %}Wenn Sie angemeldet sind und Benachrichtigungen in Ihrem Browser oder Ihrem Gerät erlauben, senden
+        wir Ihnen Hinweise zu Ihren Aktivitäten (z. B. neue Nachrichten in Ihrer Family) als
+        Push-Benachrichtigung.{% endblocktranslate %}</p>
+    <ul>
+        <li>{% blocktranslate trimmed %}<strong>Im Browser (Web-Push):</strong> Wir speichern die Adresse Ihres Abonnements beim
+            Push-Dienst Ihres Browsers, die zugehörigen Schlüssel, den Namen Ihres Browsers und die Zuordnung zu Ihrem
+            Nutzerkonto. Die Nachrichten werden über den Push-Dienst des Browser-Herstellers zugestellt (z. B. Google für
+            Chrome, Mozilla für Firefox, Apple für Safari, Microsoft für Edge); der Inhalt ist dabei
+            Ende-zu-Ende-verschlüsselt, der Dienst sieht aber Zeitpunkt, Größe und Empfangsadresse.{% endblocktranslate %}</li>
+        <li>{% blocktranslate trimmed %}<strong>In der iOS-App:</strong> Wir speichern das Geräte-Token des Apple Push
+            Notification Service, die App-Kennung, die App-Version sowie Zeitpunkte der Registrierung und der letzten
+            Nutzung. Die Nachrichten einschließlich ihres Inhalts werden über Apple (Apple Inc., USA) zugestellt.
+            {% endblocktranslate %}</li>
+    </ul>
+    <p>{% blocktranslate trimmed %}Rechtsgrundlage ist Ihre Einwilligung, die Sie durch das Erlauben der Benachrichtigungen erteilen
+        (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit in den Einstellungen Ihres Browsers bzw.
+        Geräts widerrufen. Die gespeicherten Angaben löschen wir spätestens mit Ihrem Nutzerkonto. Zur Übermittlung in
+        Drittländer siehe den folgenden Abschnitt.{% endblocktranslate %}</p>
 
     <h3>{% trans "Übermittlung von Daten in Drittländer" %}</h3>
     {% blocktrans %}Bei der Nutzung bestimmter Dienste (z. B. YouTube oder Google reCAPTCHA) kann es zu einer Übermittlung
         personenbezogener Daten an Server der Google LLC mit Sitz in den USA kommen.{% endblocktrans %}
+    {% blocktranslate trimmed %}Bei der Anmeldung mit Google oder Apple und bei Push-Benachrichtigungen können Daten an Google,
+        Apple, Microsoft oder Mozilla in den USA übermittelt werden. Google, Apple und Microsoft sind nach dem EU-U.S. Data
+        Privacy Framework zertifiziert.{% endblocktranslate %}
     {% blocktrans %}Google ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Dennoch besteht bei Datenübermittlungen in die
         USA ein Restrisiko, dass US-Behörden auf personenbezogene Daten zugreifen können, ohne dass Betroffenen
         hiergegen effektive Rechtsbehelfe zur Verfügung stehen.{% endblocktrans %}
-    {% blocktrans %}Die Nutzung dieser Dienste erfolgt ausschließlich nach ausdrücklicher Einwilligung gemäß Art. 6 Abs. 1 lit. a
-        DSGVO.{% endblocktrans %}
+    {% blocktranslate trimmed %}Die Nutzung von YouTube, reCAPTCHA und Push-Benachrichtigungen erfolgt nur nach Ihrer Einwilligung
+        gemäß Art. 6 Abs. 1 lit. a DSGVO, die Anmeldung mit Google oder Apple nur, wenn Sie diese Anmeldeart selbst
+        wählen.{% endblocktranslate %}
 
 
     <h2>{% trans "5. Speicherdauer" %}</h2>

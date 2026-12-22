@@ -59,15 +59,9 @@ class LangClient(Client):
     language = "de"
 
     def generic(self, method, path, *args, **kwargs):
-        if (
-            path.startswith("/")
-            and not path.startswith(("/de/", "/en/", "/static/", "/media/"))
-            and path
-            not in (
-                "/de",
-                "/en",
-            )
-        ):
+        codes = [code for code, _name in settings.LANGUAGES]
+        prefixed = path.startswith(tuple(f"/{code}/" for code in codes)) or path in {f"/{code}" for code in codes}
+        if path.startswith("/") and not prefixed and not path.startswith(("/static/", "/media/")):
             path = f"/{self.language}{path}"
         return super().generic(method, path, *args, **kwargs)
 

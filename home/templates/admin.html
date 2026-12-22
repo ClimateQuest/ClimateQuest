@@ -28,11 +28,12 @@
         <label for="name">{% trans "Name:" %}</label>
         <input type="text" name="name" id="name" placeholder="{% trans "Username" %}" required/>
 
-        <label for="msg_de">{% trans "Nachricht (Deutsch):" %}</label>
-        <input type="text" name="msg_de" id="msg_de" placeholder="{% trans "Nachricht" %}" maxlength="500" required/>
-
-        <label for="msg_en">{% trans "Nachricht (Englisch):" %}</label>
-        <input type="text" name="msg_en" id="msg_en" placeholder="{% trans "Nachricht" %}" maxlength="500" required/>
+        <p>{% trans "Nachricht in mindestens einer Sprache; fehlende Sprachen zeigen eine vorhandene Übersetzung." %}</p>
+        {% for language in language_choices %}
+            <label for="msg_{{ language.code }}">{% blocktranslate with language=language.label %}Nachricht ({{ language }}):{% endblocktranslate %}</label>
+            <input type="text" name="msg_{{ language.code }}" id="msg_{{ language.code }}" lang="{{ language.code }}"
+                   dir="{% if language.bidi %}rtl{% else %}ltr{% endif %}" placeholder="{% trans "Nachricht" %}" maxlength="500"/>
+        {% endfor %}
 
         <label for="url">{% trans "URL:" %}</label>
         <input type="text" name="url" id="url" placeholder="{% trans "URL" %}" maxlength="500"/>

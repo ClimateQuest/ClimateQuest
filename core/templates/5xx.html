@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="de">
+{% load i18n %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ TEXT_DIRECTION }}">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>5xx - Serverfehler</title>
+    <title>{% translate "5xx - Serverfehler" %}</title>
     <meta name="color-scheme" content="light dark"/>
     <link rel="icon" href="https://climate-quest.de/static/icons/favicon.ico"/>
     <style nonce="{{ request.csp_style_nonce }}">
@@ -183,23 +184,23 @@
 <main class="card" role="main" aria-labelledby="error-title">
     <div class="header">
         <div>
-            <h1 id="error-title">Serverfehler</h1>
-            <p>Auf unserem Server ist ein unerwarteter Fehler aufgetreten. Wir arbeiten bereits an der Behebung.</p>
+            <h1 id="error-title">{% translate "Serverfehler" %}</h1>
+            <p>{% translate "Auf unserem Server ist ein unerwarteter Fehler aufgetreten. Wir arbeiten bereits an der Behebung." %}</p>
         </div>
     </div>
 
     <div class="actions">
-        <button id="retry" class="btn btn-primary" type="button">Erneut versuchen</button>
-        <button id="home" class="btn btn-secondary" type="button">Zur Startseite</button>
+        <button id="retry" class="btn btn-primary" type="button">{% translate "Erneut versuchen" %}</button>
+        <button id="home" class="btn btn-secondary" type="button">{% translate "Zur Startseite" %}</button>
     </div>
 
     <div class="status" aria-live="polite">
         <span class="dot"></span>
-        <span id="status-text">Fehlercode: 5xx – Interner Serverfehler</span>
+        <span id="status-text">{% translate "Fehlercode: 5xx – Interner Serverfehler" %}</span>
     </div>
 
     <footer>
-        <span>Diese Seite wird angezeigt, wenn unser Server vorübergehend nicht korrekt antwortet.</span>
+        <span>{% translate "Diese Seite wird angezeigt, wenn unser Server vorübergehend nicht korrekt antwortet." %}</span>
     </footer>
 </main>
 
@@ -218,14 +219,14 @@
 
     async function tryAgain() {
         const statusEl = document.getElementById('status-text');
-        statusEl.textContent = 'Verbindung zum Server wird geprüft …';
+        statusEl.textContent = '{{ _("Verbindung zum Server wird geprüft …")|escapejs }}';
 
         const ok = await pingServer();
         if (ok) {
-            statusEl.textContent = 'Server wieder erreichbar. Seite wird neu geladen …';
+            statusEl.textContent = '{{ _("Server wieder erreichbar. Seite wird neu geladen …")|escapejs }}';
             location.reload();
         } else {
-            statusEl.textContent = 'Server weiterhin nicht erreichbar. Bitte später erneut versuchen.';
+            statusEl.textContent = '{{ _("Server weiterhin nicht erreichbar. Bitte später erneut versuchen.")|escapejs }}';
         }
     }
 

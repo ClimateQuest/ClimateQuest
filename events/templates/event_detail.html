@@ -62,7 +62,8 @@
     {% endif %}
 
     <p><strong>{% trans "Beschreibung:" %}</strong></p>
-    <div class="event-description">{{ event.description|safe }}</div>
+    {% fallback_notice event "description" %}
+    <div class="event-description" lang="{{ event|shown_language:'description' }}">{{ event.description|safe_html }}</div>
     <p><strong>{% trans "Datum und Uhrzeit (Beginn):" %}</strong> {{ event.date_time|date:"SHORT_DATETIME_FORMAT" }}</p>
     <p><strong>{% trans "geschätzte Dauer in Minuten:" %}</strong> {{ event.duration }}</p>
     <p><strong>{% trans "Adresse:" %}</strong> {{ event.adress }}</p>

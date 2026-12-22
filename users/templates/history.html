@@ -25,7 +25,7 @@
             {% for action in actions %}
                 <li class="action-list-container">
                     <p class="action-list-description">{% trans "Aktion:" %}</p>
-                    <p class="action-list-value">{% if request.LANGUAGE_CODE == "de" %}{{ action.aktion.name }}{% else %}{{ action.aktion.name_en }}{% endif %}</p>
+                    <p class="action-list-value">{{ action.aktion.name }}</p>
 
                     <p class="action-list-description">{% trans "Datum:" %}</p>
                     <p class="action-list-value">{{ action.date|date:"SHORT_DATE_FORMAT" }}</p>
@@ -38,7 +38,7 @@
                     <p class="action-list-description">{% trans "Klimapunkte:" %}</p>
                     <p class="action-list-value">{{ action.impact|floatformat:4 }}</p>
 
-                    <p class="action-list-description">{% if request.LANGUAGE_CODE == "de" %}{{ action.aktion.mengeBeschreibung }}{% else %}{{ action.aktion.mengeBeschreibung_en }}{% endif %}:</p>
+                    <p class="action-list-description">{{ action.aktion.mengeBeschreibung }}:</p>
                     <p class="action-list-value">{{ action.quantity }} {{ action.einheit }}</p>
 
                     <a href="{% url 'action_detail' action.id user.id %}">{% trans "Details" %}</a>
