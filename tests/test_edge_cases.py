@@ -103,9 +103,9 @@ def test_statistics_ignores_actions_without_category(logged_in, user, action_typ
 
 
 def test_overview_with_specific_category(logged_in, db):
-    PetitionCategory.objects.create(title="Umwelt")
-    response = logged_in.post("/petitions/petitions_overview/", {"category": "Umwelt", "order_by": "Titel"})
-    assert response.status_code == 200 and response.context["category"] == "Umwelt"
+    category = PetitionCategory.objects.create(title="Umwelt")
+    response = logged_in.post("/petitions/petitions_overview/", {"category": category.pk, "order_by": "Titel"})
+    assert response.status_code == 200 and response.context["category"] == category
 
 
 def test_petition_answer_str(user):

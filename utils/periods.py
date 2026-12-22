@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from datetime import date, datetime
 
+from django.utils import formats
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
@@ -38,22 +39,23 @@ class Period:
     is_total: bool = True
 
 
-def format_date(day, language_code):
-    return day.strftime("%d.%m.%Y" if language_code == "de" else "%m/%d/%Y")
+def format_date(day):
+    """Short date in the format of the active language."""
+    return formats.date_format(day, "SHORT_DATE_FORMAT")
 
 
-def parse_period(post, language_code, today):
+def parse_period(post, today):
     """Period selected in a POST form (``zeitraum``, ``start_date``, ``end_date``)."""
     zeitraum = post.get("zeitraum", PERIOD_TOTAL)
     if zeitraum == PERIOD_CUSTOM:
-        return _parse_custom_period(post, language_code, today)
+        return _parse_custom_period(post, today)
     if zeitraum not in PERIOD_LABELS:
         raise InvalidPeriod(all_messages["invalid_time_period"])
     start, end = get_date_range(zeitraum, today)
     return Period(text=str(PERIOD_LABELS[zeitraum]), start=start, end=end, is_total=zeitraum == PERIOD_TOTAL)
 
 
-def _parse_custom_period(post, language_code, today):
+def _parse_custom_period(post, today):
     raw_start = post.get("start_date")
     raw_end = post.get("end_date")
     if not raw_start or not raw_end:
@@ -68,8 +70,8 @@ def _parse_custom_period(post, language_code, today):
     if end > today:
         raise InvalidPeriod(all_messages["date_in_future"])
     text = _("%(start)s bis %(end)s") % {
-        "start": format_date(start, language_code),
-        "end": format_date(end, language_code),
+        "start": format_date(start),
+        "end": format_date(end),
     }
     return Period(text=text, start=start, end=end, is_total=False)
 

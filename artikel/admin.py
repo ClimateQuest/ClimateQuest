@@ -1,10 +1,11 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationAdmin
 
 from .models import Answer, Artikel, Category, Comment
 
 
-class ArtikelAdmin(admin.ModelAdmin):
-    list_display = ("name_de", "name_en", "updated_at", "creator")
+class ArtikelAdmin(TranslationAdmin):
+    list_display = ("name", "updated_at", "creator")
     filter_horizontal = ("comments",)
 
 
@@ -16,4 +17,4 @@ class CommentAdmin(admin.ModelAdmin):
 admin.site.register(Artikel, ArtikelAdmin)
 admin.site.register(Comment, CommentAdmin)
 admin.site.register(Answer)
-admin.site.register(Category)
+admin.site.register(Category, TranslationAdmin)

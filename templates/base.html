@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 {% load static %}
 {% load development %}
-{% load i18n %}
-<html lang="{{ request.LANGUAGE_CODE }}">
+{% load i18n ios_devices %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ TEXT_DIRECTION }}">
 
 <head>
     {% block meta %}{% endblock %}
@@ -42,6 +42,9 @@
     <link rel="stylesheet" href="{% static 'css/normalize.css' %}">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="icon" href="{% static 'icons/favicon.ico' %}" type="image/x-icon">
+    <meta name="cq-time-zone" content="{{ CURRENT_TIME_ZONE }}">
+    <script src="/{{ LANGUAGE_CODE }}{% url 'javascript_catalog' %}"></script>
+    <script src="{% static 'js/locale.js' %}"></script>
     <script src="{% static 'js/cookie-consent.js' %}" defer></script>
     <script src="{% static 'js/christmas.js' %}" defer></script>
 
@@ -116,7 +119,7 @@
         .count {
             position: absolute;
             top: -8px;
-            right: -8px;
+            inset-inline-end: -8px;
             background-color: var(--color-notification);
             color: var(--color-white);
             font-size: 12px;
@@ -129,8 +132,8 @@
 
         .tabbar {
             position: fixed;
-            left: 0;
-            right: 0;
+            inset-inline-start: 0;
+            inset-inline-end: 0;
             bottom: 0;
             display: flex;
             justify-content: space-around;
@@ -184,8 +187,8 @@
         .mobile-menu-overlay {
             position: fixed;
             top: 0;
-            left: 0;
-            right: 0;
+            inset-inline-start: 0;
+            inset-inline-end: 0;
             bottom: 0;
             background-color: rgba(0, 0, 0, 0.4);
             backdrop-filter: blur(5px);
@@ -224,7 +227,7 @@
         .mobile-menu-close {
             position: absolute;
             top: 1rem;
-            right: 1rem;
+            inset-inline-end: 1rem;
             background: #8f8f8f;
             border: none;
             font-size: 1.5rem;
@@ -241,7 +244,7 @@
             margin: 0 0 1.5rem 0;
             font-size: 1.4rem;
             color: var(--color-text);
-            padding-right: 2rem;
+            padding-inline-end: 2rem;
         }
 
         .mobile-menu-nav {
@@ -632,6 +635,15 @@
     <p><a href="{% url 'nutzungsbedingungen' %}">{% trans "Nutzungsbedingungen" %}</a></p>
     <p><a href="{% url 'impressum' %}">{% trans "Impressum" %}</a></p>
     <p><a href="{% url 'datenschutz' %}">{% trans "Datenschutz" %}</a></p>
+    {% if TIME_ZONE_IS_DEFAULT %}
+        <p class="time-zone-note">
+            {% blocktranslate %}Zeiten werden in deutscher Zeit ({{ CURRENT_TIME_ZONE }}) angezeigt.{% endblocktranslate %}
+            <a href="#" data-open-cookie-settings>{% trans "Ortszeit in den Cookie-Einstellungen erlauben" %}</a>
+            {% if user.is_authenticated %}
+                · <a href="{% url 'settings_view' %}#change_time_zone_h3">{% trans "Zeitzone selbst wählen" %}</a>
+            {% endif %}
+        </p>
+    {% endif %}
     <br>
     <br>
 </footer>
@@ -797,8 +809,7 @@
                     <a  href="{% url 'benachrichtigungen_view' %}">
                         <div class="benachrichtigung-wrapper">
                             <span class="emoji">&#x1F514;</span>
-                            {% if benachrichtigungen_count %}<span id="benachrichtigungen-count" class="count">
-            {{ benachrichtigungen_count }}</span>{% endif %}
+                            {% if benachrichtigungen_count %}<span id="benachrichtigungen-count" class="count">{{ benachrichtigungen_count }}</span>{% endif %}
                         </div>
                     </a>
                     {% else %}
@@ -1275,7 +1286,7 @@
                             display: none;
                             position: fixed;
                             top: 0;
-                            left: 0;
+                            inset-inline-start: 0;
                             width: 100%;
                             height: 100%;
                             background: rgba(0, 0, 0, 0.2);
@@ -1309,41 +1320,32 @@
                         <div id="rating-modal-content">
                             <button class="closeShareOverlay" id="close-rating-modal"><span
                                     class="emoji">&#x2717;</span></button>
-                            <h2>Gefällt dir ClimateQuest?</h2>
+                            <h2>{% trans "Gefällt dir ClimateQuest?" %}</h2>
                             <a href="https://www.trustpilot.com/review/climate-quest.de" class="redirect-link"
                                target="_blank">
                                 <span>{% trans 'Bewerte uns auf Trustpilot' %}</span>
                                 <span class="redirect-link-icon">→</span>
                             </a>
                             <br><br>
-                            <p>Wir freuen uns sehr über alle Bewertungen!!!</p></div>
+                            <p>{% trans "Wir freuen uns sehr über alle Bewertungen!" %}</p></div>
                     </div>
                     <script nonce="{{ request.csp_script_nonce }}">
                         if (isStandalone) {
                             requestAppReview();
                         } else {
-                            let count = Number(localStorage.getItem("rating-count"));
-                            if (!isNaN(count)) {
-                                count += 1;
-                                localStorage.setItem("rating-count", count);
-                                if ([2].includes(count)) {
-                                    let modal = document.getElementById('rating-modal');
-                                    setTimeout(() => {
-                                        modal.classList.add('visible');
-                                    }, 1000)
-                                    modal.onclick = (e) => {
-                                        if (e.target === modal) {
-                                            modal.classList.remove("visible");
-                                        }
-                                    };
-                                }
-
-                                document.getElementById("close-rating-modal").addEventListener('click', () => {
-                                    document.getElementById('rating-modal').classList.remove('visible');
+                            // The server decides when to ask (see utils/action_feedback.py); nothing is stored in the browser.
+                            {% if "rating-prompt" in message.extra_tags %}
+                                const modal = document.getElementById('rating-modal');
+                                setTimeout(() => modal.classList.add('visible'), 1000);
+                                modal.addEventListener('click', (e) => {
+                                    if (e.target === modal) {
+                                        modal.classList.remove('visible');
+                                    }
                                 });
-                            } else {
-                                localStorage.setItem("rating-count", 1);
-                            }
+                                document.getElementById('close-rating-modal').addEventListener('click', () => {
+                                    modal.classList.remove('visible');
+                                });
+                            {% endif %}
                         }
 
                         function requestAppReview() {
@@ -1360,13 +1362,16 @@
                     </script>
                 {% endif %}
                 {% if message.message == "logged-in" %}
+                    {% ios_registration_token request.user as registration_token %}
                     <script nonce="{{ request.csp_script_nonce }}">
                         if (isStandalone) {
                             if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers["logged-in"]) {
                                 try {
                                     window.webkit.messageHandlers["logged-in"].postMessage({
                                         reason: "logged_in",
-                                        user_id: "{{ request.user.id }}"
+                                        user_id: "{{ request.user.id }}",
+                                        // The app must send this back when registering its push token.
+                                        registration_token: "{{ registration_token|escapejs }}"
                                     });
                                 } catch (e) {
                                     console.warn("logged-in postMessage failed:", e);

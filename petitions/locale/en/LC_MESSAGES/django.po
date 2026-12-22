@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 10:55+0100\n"
+"POT-Creation-Date: 2026-12-21 14:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,128 +17,93 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: petitions/templates/add_petition.html:6
-msgid "Füge eine Petition zu ClimateQuest hinzu"
-msgstr "Add a petition to ClimateQuest"
-
-#: petitions/templates/add_petition.html:9
-#: petitions/templates/add_petition.html:12
-#: petitions/templates/petitions_overview.html:21
-msgid "Petition hinzufügen"
-msgstr "Add petition"
-
-#: petitions/templates/add_petition.html:23
-msgid "Titel (Englisch)"
-msgstr "Title (English)"
-
-#: petitions/templates/add_petition.html:24
-#: petitions/templates/add_petition.html:26
-#: petitions/templates/edit_petition.html:25
-#: petitions/templates/edit_petition.html:27
-#: petitions/templates/petitions_overview.html:38
+#: petitions/forms.py:14 petitions/forms.py:18 petitions/views.py:22
 msgid "Titel"
 msgstr "Title"
 
-#: petitions/templates/add_petition.html:25
-msgid "Titel (Deutsch)"
-msgstr "Title (German)"
+#: petitions/forms.py:15
+msgid "Beschreibung"
+msgstr "Description"
 
-#: petitions/templates/add_petition.html:28
-msgid "Beschreibung (Englisch)"
-msgstr "Description (English)"
+#: petitions/forms.py:19
+msgid "Inhalt"
+msgstr "Content"
 
-#: petitions/templates/add_petition.html:31
-msgid "Beschreibung (Deutsch)"
-msgstr "Description (German)"
+#: petitions/forms.py:22
+#, python-format
+msgid ""
+"Ich bestätige, dass alle Angaben mit den <a "
+"href=\"%(url)s\">Nutzungsbedingungen</a> übereinstimmen."
+msgstr ""
+"I confirm that all information complies with the <a href=\"%(url)s\">Terms "
+"of Use</a>."
 
-#: petitions/templates/add_petition.html:35
-#: petitions/templates/edit_petition.html:57
-#: petitions/templates/petition_detail.html:50
+#: petitions/forms.py:28 petitions/templates/edit_petition.html:34
+#: petitions/templates/petition_detail.html:51
 msgid "Ziel"
 msgstr "Goal"
 
-#: petitions/templates/add_petition.html:36
+#: petitions/forms.py:32
 msgid "Das Ziel kann im Nachhinein aktualisiert werden"
 msgstr "The goal can be updated afterwards"
 
-#: petitions/templates/add_petition.html:39
-#: petitions/templates/petition_detail.html:56
-#: petitions/templates/petitions_overview.html:82
-#: petitions/templates/petitions_overview.html:104
+#: petitions/forms.py:43 petitions/templates/petition_detail.html:57
+#: petitions/templates/petitions_overview.html:75
+#: petitions/templates/petitions_overview.html:97
 msgid "Kategorie"
 msgstr "Category"
 
-#: petitions/templates/add_petition.html:50
-#, python-format
-msgid ""
-"\n"
-"                <span class=\"label-text\">Ich bestätige, dass die Petition mit den <a\n"
-"                        href=\"%(url)s\">Nutzungsbedingungen</a> übereinstimmt. </span>"
-msgstr ""
-"\n"
-"<span class=\"label-text\">I confirm that the petition complies with the <a\n"
-"                    href=\"%(url)s\">terms of use</a>. </span>"
+#: petitions/templates/add_petition.html:5
+msgid "Füge eine Petition zu ClimateQuest hinzu"
+msgstr "Add a petition to ClimateQuest"
 
-#: petitions/templates/add_petition.html:55
-#: petitions/templates/edit_petition.html:45
-#: petitions/templates/edit_petition.html:59
+#: petitions/templates/add_petition.html:8
+#: petitions/templates/add_petition.html:11
+#: petitions/templates/petitions_overview.html:19
+msgid "Petition hinzufügen"
+msgstr "Add petition"
+
+#: petitions/templates/add_petition.html:13
+#: petitions/templates/edit_petition.html:15
+#: petitions/templates/edit_petition.html:36
+#: petitions/templates/petition_update.html:15
 msgid "Speichern"
 msgstr "Save"
 
 #: petitions/templates/edit_petition.html:8
 #, python-format
-msgid "Update zur Petition %(petition_name)s hinzufügen\n"
-msgstr "Add update to petition %(petition_name)s\n"
+msgid "Petition %(petition_name)s bearbeiten"
+msgstr "Edit petition %(petition_name)s"
 
-#: petitions/templates/edit_petition.html:13
+#: petitions/templates/edit_petition.html:12
 #, python-format
 msgid "Petition <a href=\"%(url)s\">%(petition)s</a> bearbeiten"
 msgstr "Edit <a href=\"%(url)s\">%(petition)s</a> petition"
 
-#: petitions/templates/edit_petition.html:20
+#: petitions/templates/edit_petition.html:19
+#: petitions/templates/petition_detail.html:82
+msgid "Updates"
+msgstr "Updates"
+
+#: petitions/templates/edit_petition.html:21
+#: petitions/templates/petition_update.html:8
+#: petitions/templates/petition_update.html:12
 msgid "Update hinzufügen"
 msgstr "Add update"
 
-#: petitions/templates/edit_petition.html:24
-msgid "Name (Englisch)"
-msgstr "Name (English)"
-
-#: petitions/templates/edit_petition.html:26
-msgid "Name (Deutsch)"
-msgstr "Name (German)"
-
-#: petitions/templates/edit_petition.html:29
-msgid "Inhalt (Englisch)"
-msgstr "Content (English)"
-
-#: petitions/templates/edit_petition.html:32
-msgid "Inhalt (Deutsch)"
-msgstr "Content (German)"
-
-#: petitions/templates/edit_petition.html:40
-#, python-format
-msgid ""
-"\n"
-"                <span class=\"label-text\">Ich bestätige, dass alle Angaben mit den <a\n"
-"                        href=\"%(url)s\">Nutzungsbedingungen</a> übereinstimmen.</span>"
-msgstr ""
-"\n"
-"<span class=\"label-text\">I confirm that all information complies with the <a\n"
-"                    href=\"%(url)s\">terms of use</a>.</span>"
-
-#: petitions/templates/edit_petition.html:54
+#: petitions/templates/edit_petition.html:31
 msgid "Ziel ändern"
 msgstr "Change goal"
 
-#: petitions/templates/edit_petition.html:62
+#: petitions/templates/edit_petition.html:39
 msgid "Erfolg"
 msgstr "Success"
 
-#: petitions/templates/edit_petition.html:66
+#: petitions/templates/edit_petition.html:43
 msgid "Erfolg der Petition löschen"
 msgstr "Delete petition success"
 
-#: petitions/templates/edit_petition.html:67
+#: petitions/templates/edit_petition.html:44
 msgid "Petition zum Erfolg erklären"
 msgstr "Declare petition successful"
 
@@ -156,15 +121,15 @@ msgstr "Petition %(petition_title)s"
 msgid "Petition"
 msgstr "Petition"
 
-#: petitions/templates/petition_detail.html:34
+#: petitions/templates/petition_detail.html:35
 msgid "Die Petition hatte Erfolg!"
 msgstr "The petition was successful!"
 
-#: petitions/templates/petition_detail.html:49
+#: petitions/templates/petition_detail.html:50
 msgid "Unterschriften gesammelt"
 msgstr "Signatures collected"
 
-#: petitions/templates/petition_detail.html:52
+#: petitions/templates/petition_detail.html:53
 msgid ""
 "Obwohl das Unterschriftenziel bereits erreicht wurde, heißt das nicht, dass "
 "die Petition auch erfolgreich ist. Deine Stimme ist immer noch wichtig!"
@@ -172,21 +137,20 @@ msgstr ""
 "Although the signature goal has already been reached, that does not mean "
 "that the petition is also successful. Your voice is still important!"
 
-#: petitions/templates/petition_detail.html:57
-#: petitions/templates/petitions_overview.html:40
+#: petitions/templates/petition_detail.html:58 petitions/views.py:24
 msgid "Erstellt am"
 msgstr "Created on"
 
-#: petitions/templates/petition_detail.html:58
+#: petitions/templates/petition_detail.html:59
 msgid "Erstellt von"
 msgstr "Created by"
 
-#: petitions/templates/petition_detail.html:61
-#: petitions/templates/petition_detail.html:69
+#: petitions/templates/petition_detail.html:62
+#: petitions/templates/petition_detail.html:70
 msgid "Unterschreiben"
 msgstr "Sign"
 
-#: petitions/templates/petition_detail.html:63
+#: petitions/templates/petition_detail.html:64
 msgid ""
 "Du kannst auch unterschreiben, obwohl die Petition bereits Erfolg hatte, um "
 "zu verdeutlichen, dass auch dir das Thema wichtig ist!"
@@ -194,89 +158,95 @@ msgstr ""
 "You can also sign, even though the petition has already been successful, to "
 "emphasize that the topic is important to you too!"
 
-#: petitions/templates/petition_detail.html:71
+#: petitions/templates/petition_detail.html:72
 msgid "Registriere dich"
 msgstr "Register"
 
-#: petitions/templates/petition_detail.html:71
+#: petitions/templates/petition_detail.html:72
 msgid ", um zu unterschreiben"
 msgstr "to sign"
 
-#: petitions/templates/petition_detail.html:74
+#: petitions/templates/petition_detail.html:75
 msgid "Du hast bereits unterschrieben"
 msgstr "You have already signed"
 
-#: petitions/templates/petition_detail.html:75
+#: petitions/templates/petition_detail.html:76
 msgid "Unterschrift zurücknehmen"
 msgstr "Withdraw signature"
 
-#: petitions/templates/petition_detail.html:81
-msgid "Updates"
-msgstr "Updates"
-
-#: petitions/templates/petition_detail.html:103
+#: petitions/templates/petition_detail.html:105
 msgid "Noch keine Updates vorhanden."
 msgstr "No updates available yet."
 
-#: petitions/templates/petition_detail.html:109
+#: petitions/templates/petition_detail.html:111
 msgid "Kommentare"
 msgstr "Comments"
 
-#: petitions/templates/petition_detail.html:130
+#: petitions/templates/petition_detail.html:132
 msgid "Noch keine Antworten."
 msgstr "No replies yet."
 
-#: petitions/templates/petition_detail.html:133
-#: petitions/templates/petition_detail.html:182
+#: petitions/templates/petition_detail.html:135
+#: petitions/templates/petition_detail.html:184
 msgid "Mehr anzeigen"
 msgstr "Show more"
 
-#: petitions/templates/petition_detail.html:135
+#: petitions/templates/petition_detail.html:137
 msgid "selbst antworten"
 msgstr "reply yourself"
 
-#: petitions/templates/petition_detail.html:140
-#: petitions/templates/petition_detail.html:141
+#: petitions/templates/petition_detail.html:142
+#: petitions/templates/petition_detail.html:143
 msgid "Antwort"
 msgstr "Reply"
 
-#: petitions/templates/petition_detail.html:142
+#: petitions/templates/petition_detail.html:144
 msgid "Antworten"
 msgstr "Replies"
 
-#: petitions/templates/petition_detail.html:145
-#: petitions/templates/petition_detail.html:198
+#: petitions/templates/petition_detail.html:147
+#: petitions/templates/petition_detail.html:200
 msgid "Logge dich ein"
 msgstr "Log in"
 
-#: petitions/templates/petition_detail.html:145
+#: petitions/templates/petition_detail.html:147
 msgid "um den Kommentar zu beantworten"
 msgstr "to reply to the comment"
 
-#: petitions/templates/petition_detail.html:153
+#: petitions/templates/petition_detail.html:155
 msgid "Noch keine Kommentare vorhanden"
 msgstr "No comments available yet"
 
-#: petitions/templates/petition_detail.html:182
+#: petitions/templates/petition_detail.html:184
 msgid "Weniger anzeigen"
 msgstr "Show less"
 
-#: petitions/templates/petition_detail.html:193
+#: petitions/templates/petition_detail.html:195
 msgid "Neuen Kommentar hinzufügen:"
 msgstr "Add new comment:"
 
-#: petitions/templates/petition_detail.html:194
-#: petitions/templates/petition_detail.html:195
+#: petitions/templates/petition_detail.html:196
+#: petitions/templates/petition_detail.html:197
 msgid "Kommentar hinzufügen"
 msgstr "Add comment"
 
-#: petitions/templates/petition_detail.html:198
+#: petitions/templates/petition_detail.html:200
 msgid "um einen Kommentar zu verfassen"
 msgstr "to write a comment"
 
-#: petitions/templates/petition_detail.html:204
+#: petitions/templates/petition_detail.html:206
 msgid "Bearbeiten"
 msgstr "Edit"
+
+#: petitions/templates/petition_update.html:8
+#: petitions/templates/petition_update.html:12
+msgid "Update bearbeiten"
+msgstr "Edit update"
+
+#: petitions/templates/petition_update.html:13
+#, python-format
+msgid "Petition <a href=\"%(url)s\">%(petition)s</a>"
+msgstr "Petition <a href=\"%(url)s\">%(petition)s</a>"
 
 #: petitions/templates/petitions_overview.html:6
 msgid "Guck dir alle Petitionen bei ClimateQuest an"
@@ -290,119 +260,142 @@ msgstr "Petitions"
 msgid "Petitionen - Übersicht"
 msgstr "Petitions - Overview"
 
-#: petitions/templates/petitions_overview.html:26
+#: petitions/templates/petitions_overview.html:24
 msgid "Petition für mehr Begrünung in München"
 msgstr "Petition for more greening in Munich"
 
-#: petitions/templates/petitions_overview.html:32
+#: petitions/templates/petitions_overview.html:30
 msgid "Leer lassen, um alle Petitionen anzuzeigen"
 msgstr "Leave blank to display all petitions"
 
-#: petitions/templates/petitions_overview.html:33
+#: petitions/templates/petitions_overview.html:31
 msgid "Suchwort:"
 msgstr "Search term:"
 
-#: petitions/templates/petitions_overview.html:34
-#: petitions/templates/petitions_overview.html:80
+#: petitions/templates/petitions_overview.html:32
+#: petitions/templates/petitions_overview.html:73
 msgid "Suchwort"
 msgstr "Search term"
 
-#: petitions/templates/petitions_overview.html:36
+#: petitions/templates/petitions_overview.html:34
 msgid "Sortieren nach:"
 msgstr "Sort by:"
 
-#: petitions/templates/petitions_overview.html:39
-msgid "Ersteller"
-msgstr "Creator"
-
-#: petitions/templates/petitions_overview.html:41
-msgid "Unterschriften"
-msgstr "Signatures"
-
-#: petitions/templates/petitions_overview.html:43
-msgid "von mir erstellte Petitionen"
-msgstr "petitions created by me"
-
-#: petitions/templates/petitions_overview.html:44
-msgid "von mir unterschriebene Petitionen"
-msgstr "petitions signed by me"
-
-#: petitions/templates/petitions_overview.html:49
+#: petitions/templates/petitions_overview.html:42
 msgid "Kategorie:"
 msgstr "Category:"
 
-#: petitions/templates/petitions_overview.html:51
+#: petitions/templates/petitions_overview.html:44
+#: petitions/templates/petitions_overview.html:75
 msgid "Alle"
 msgstr "All"
 
-#: petitions/templates/petitions_overview.html:60
+#: petitions/templates/petitions_overview.html:53
 msgid "Erfolgreiche einblenden"
 msgstr "Include successful"
 
-#: petitions/templates/petitions_overview.html:63
+#: petitions/templates/petitions_overview.html:56
 msgid "Anwenden"
 msgstr "Apply"
 
-#: petitions/templates/petitions_overview.html:78
+#: petitions/templates/petitions_overview.html:71
 msgid "Sortiert nach"
 msgstr "Sorted by"
 
-#: petitions/templates/petitions_overview.html:84
+#: petitions/templates/petitions_overview.html:77
 msgid "Erfolgreiche Petitionen eingeblendet"
 msgstr "Successful petitions included"
 
-#: petitions/templates/petitions_overview.html:86
-msgid "Suchergebnisse"
-msgstr "Search results"
+#: petitions/templates/petitions_overview.html:79
+#, python-format
+msgid "%(count)s Suchergebnis"
+msgid_plural "%(count)s Suchergebnisse"
+msgstr[0] "%(count)s search result"
+msgstr[1] "%(count)s search results"
 
-#: petitions/templates/petitions_overview.html:90
+#: petitions/templates/petitions_overview.html:83
 msgid "Farbcode"
 msgstr "Color code"
 
-#: petitions/templates/petitions_overview.html:91
+#: petitions/templates/petitions_overview.html:84
 msgid "Eine ganz normale Petition"
 msgstr "A regular petition"
 
-#: petitions/templates/petitions_overview.html:92
+#: petitions/templates/petitions_overview.html:85
 msgid "Du hast diese Petition erstellt"
 msgstr "You created this petition"
 
-#: petitions/templates/petitions_overview.html:93
+#: petitions/templates/petitions_overview.html:86
 msgid "Du hast diese Petition unterschrieben"
 msgstr "You signed this petition"
 
-#: petitions/templates/petitions_overview.html:107
+#: petitions/templates/petitions_overview.html:100
 msgid "Diese Petition hatte Erfolg"
 msgstr "This petition was successful"
 
-#: petitions/templates/petitions_overview.html:111
-#: petitions/templates/petitions_overview.html:128
+#: petitions/templates/petitions_overview.html:104
+#: petitions/templates/petitions_overview.html:121
 msgid "Erstellt am:"
 msgstr "Created at:"
 
-#: petitions/templates/petitions_overview.html:116
-#: petitions/templates/petitions_overview.html:133
+#: petitions/templates/petitions_overview.html:109
+#: petitions/templates/petitions_overview.html:126
 msgid "Ersteller:"
 msgstr "Creator:"
 
-#: petitions/templates/petitions_overview.html:118
-#: petitions/templates/petitions_overview.html:135
+#: petitions/templates/petitions_overview.html:111
+#: petitions/templates/petitions_overview.html:128
 msgid "Du"
 msgstr "You"
 
-#: petitions/templates/petitions_overview.html:120
-#: petitions/templates/petitions_overview.html:138
+#: petitions/templates/petitions_overview.html:113
+#: petitions/templates/petitions_overview.html:131
 msgid "Unterschriften:"
 msgstr "Signatures:"
 
-#: petitions/templates/petitions_overview.html:125
+#: petitions/templates/petitions_overview.html:118
 msgid "mehr"
 msgstr "more"
 
-#: petitions/templates/petitions_overview.html:144
+#: petitions/templates/petitions_overview.html:137
 msgid "Details ansehen"
 msgstr "View details"
 
-#: petitions/templates/petitions_overview.html:148
+#: petitions/templates/petitions_overview.html:141
 msgid "Es gibt derzeit keine Petitionen mit diesem Filter."
 msgstr "There are currently no petitions with this filter."
+
+#: petitions/views.py:23
+msgid "Ersteller"
+msgstr "Creator"
+
+#: petitions/views.py:25
+msgid "Unterschriften"
+msgstr "Signatures"
+
+#: petitions/views.py:28
+msgid "von mir erstellte Petitionen"
+msgstr "petitions created by me"
+
+#: petitions/views.py:29
+msgid "von mir unterschriebene Petitionen"
+msgstr "petitions signed by me"
+
+#: petitions/views.py:143
+#, python-brace-format
+msgid "Die Petition {petition}, die du unterschrieben hast, war erfolgreich!"
+msgstr "The petition {petition} you signed was successful!"
+
+#: petitions/views.py:146
+#, python-brace-format
+msgid ""
+"Von der Petition {petition}, die du unterschrieben hast, wurde der Erfolg "
+"gelöscht!"
+msgstr "The petition {petition} you signed is no longer marked as successful!"
+
+#: petitions/views.py:189
+#, python-brace-format
+msgid ""
+"Der Petition {petition}, die du unterschrieben hast, wurde ein Update "
+"hinzugefügt!"
+msgstr "An update was added to the petition {petition} you signed!"

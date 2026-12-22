@@ -10,10 +10,10 @@ from utils.functions import create_notification
 MAX_FIELD_LENGTH = 100
 
 
-def notify(request, users, text_de, text_en, url=None):
+def notify(request, users, message, url=None):
     """Send the same notification to every user in ``users``; ``url`` may be a callable ``user -> url``."""
     for user in users:
-        create_notification(request, text_de, text_en, user, url=url(user) if callable(url) else url)
+        create_notification(request, message, user, url=url(user) if callable(url) else url)
 
 
 def escaped(value):

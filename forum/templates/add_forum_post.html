@@ -9,41 +9,8 @@
 {% block title %}{% trans "Forum-Beitrag hinzufügen" %}{% endblock %}
 
 {% block content %}
-
     <h1>{% trans "Beitrag hinzufügen" %}</h1>
-
-    {% if messages %}
-        {% for message in messages %}
-            <p class="{{ message.level_tag }}-message">{{ message|safe_html }}</p>
-        {% endfor %}
-    {% endif %}
-
-    <form method="post" class="fill-editor">
-        {% csrf_token %}
-        <label for="title">{% trans "Titel" %}</label>
-        <input type="text" name="title" id="title" placeholder="{% trans "Titel" %}" maxlength="100" required>
-
-        <label for="content_editor">{% trans "Inhalt" %}</label>
-        <div class="quill-editor content_editor"></div>
-        <input type="hidden" name="content">
-
-        <label for="category">{% trans "Kategorie" %}</label>
-        <select id="category" name="category">
-            {% for category in categories %}
-                <option value="{{ category }}">{{ category }}</option>
-            {% endfor %}
-        </select>
-
-        <label class="custom-checkbox">
-            <input type="checkbox" name="is_truth">
-            <span class="checkmark"></span>
-            <span class="label-text">{% url 'nutzungsbedingungen' as terms_url %}{% blocktrans with url=terms_url %}Ich bestätige, dass dies eine ernst gemeinte Frage ist und dass sie mit den <a href="{{ url }}">Nutzungsbedingungen</a> übereinstimmt.{% endblocktrans %}</span>
-        </label>
-
-        <button type="submit">{% trans "Speichern" %}</button>
-    </form>
-
-    <script nonce="{{ request.csp_script_nonce }}">
-        document.addEventListener('DOMContentLoaded', initializeQuill);
-    </script>
+    {% include "content_wizard/messages.html" %}
+    {% trans "Speichern" as submit_label %}
+    {% include "content_wizard/wizard.html" with submit_name="add_forum_post" submit_label=submit_label %}
 {% endblock %}

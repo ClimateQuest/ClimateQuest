@@ -1,25 +1,17 @@
 {% extends 'base.html' %}
-
 {% load i18n %}
 
 {% block meta %}
-    <meta name="description" content="{% trans 'Lies den Newsletter' %}">
+    <meta name="description" content="{% blocktranslate with title=newsletter.title %}Lies den Newsletter {{ title }}{% endblocktranslate %}">
 {% endblock %}
 
-{% block title %}{% trans '' %}{% endblock %}
+{% block title %}{% blocktranslate with title=newsletter.title %}Newsletter {{ title }}{% endblocktranslate %}{% endblock %}
 
 {% block content %}
-    {% url 'artikel_overview' as overview_url %}
-    <h1>{% if request.LANGUAGE_CODE == "de" %}<a href="{% url 'newsletter_overview' %}">Newsletter</a>
-        <i>{{ newsletter.title_de }}</i>{% else %}<a href="{% url 'newsletter_overview' %}">Newsletter</a>
-        <i>{{ artikel.title_en }}</i>{% endif %}</h1>
-
-    {% if messages %}
-        {% for message in messages %}
-            <p class="{{ message.level_tag }}-message">{{ message|safe_html }}</p>
-        {% endfor %}
-    {% endif %}
-
-    <div class="artikel-content"><p>{% if request.LANGUAGE_CODE == "de" %}{{ newsletter.content_de|safe }}{% else %}
-        {{ newsletter.content_en|safe }}{% endif %}</p></div>
+    <h1><a href="{% url 'newsletter_overview' %}">{% trans "Newsletter" %}</a>
+        <i lang="{{ newsletter|shown_language:'title' }}">{{ newsletter.title }}</i></h1>
+    {% include "content_wizard/messages.html" %}
+    {% fallback_notice newsletter "content" %}
+    <p><small>{{ newsletter.created_at|date:"SHORT_DATE_FORMAT" }}</small></p>
+    <div class="artikel-content" lang="{{ newsletter|shown_language:'content' }}">{{ newsletter.content|safe_html }}</div>
 {% endblock %}

@@ -1,12 +1,13 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationAdmin
 
 from petitions.models import Category
 
-from .models import Petition
+from .models import Petition, Update
 
 
 @admin.register(Petition)
-class PetitionAdmin(admin.ModelAdmin):
+class PetitionAdmin(TranslationAdmin):
     list_display = (
         "title",
         "creator",
@@ -26,4 +27,5 @@ class PetitionAdmin(admin.ModelAdmin):
     sign_count.short_description = "Signatures"
 
 
-admin.site.register(Category)
+admin.site.register(Category, TranslationAdmin)
+admin.site.register(Update, TranslationAdmin)

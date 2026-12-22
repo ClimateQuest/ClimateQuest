@@ -1,4 +1,5 @@
 import json5
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.core.management import BaseCommand, CommandError
 from django.db import transaction
@@ -6,8 +7,6 @@ from django.db import transaction
 from family.models import Family
 from personals.models import UserErweitert
 from utils.functions import WORLDWIDE_RANKING_NAME
-
-LANGUAGE = "de"
 
 
 class Command(BaseCommand):
@@ -37,5 +36,5 @@ class Command(BaseCommand):
         with transaction.atomic():
             for member in members:
                 new_user = User.objects.create_user(username=member, password=short_name)
-                UserErweitert.objects.create(user=new_user, lang=LANGUAGE)
+                UserErweitert.objects.create(user=new_user, lang=settings.COOPERATIONS_LANGUAGE_CODE)
                 worldwide_ranking.members.add(new_user)

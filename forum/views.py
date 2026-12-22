@@ -2,47 +2,62 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 
+from core import translated_queries
 from core.all_messages import all_messages
+from core.content_wizard import ContentWizard
+from core.overviews import order_label, order_options, selected_category
 from utils.functions import clean_html, create_notification
 
+from .forms import FORUM_POST_FIELDS, ForumPostDetailsForm
 from .models import Answer, Category, ForumPost
 
-MAX_TITLE_LENGTH = 100
-ALL_CATEGORIES = "Alle"
-ORDER_FIELDS = {"Titel": "title", "Ersteller": "creator__username"}
+ORDER_BY_TITLE = "Titel"
+ORDER_FIELDS = {ORDER_BY_TITLE: "title", "Ersteller": "creator__username"}
+PUBLIC_ORDER_OPTIONS = {
+    ORDER_BY_TITLE: _("Titel"),
+    "Ersteller": _("Ersteller"),
+    "Erstellt am": _("Erstellt am"),
+}
+PERSONAL_ORDER_OPTIONS = {
+    "von mir erstellte Posts": _("von mir erstellte Posts"),
+    "von mir beantwortete Posts": _("von mir beantwortete Posts"),
+}
+
+
+def _overview_context(request, forum_posts, ordered_by=ORDER_BY_TITLE, search_keyword=None, category=None):
+    return {
+        "forum_posts": forum_posts,
+        "ordered_by": ordered_by,
+        "ordered_by_label": order_label(ordered_by, PUBLIC_ORDER_OPTIONS, PERSONAL_ORDER_OPTIONS),
+        "order_options": order_options(request.user, PUBLIC_ORDER_OPTIONS, PERSONAL_ORDER_OPTIONS),
+        "search_keyword": search_keyword,
+        "category": category,
+        "all_categories": Category.objects.order_by("pk"),
+    }
 
 
 def forum_overview(request):
-    all_categories = Category.objects.values_list("title", flat=True)
     forum_posts = ForumPost.objects.select_related("creator", "category").prefetch_related("answers")
 
     if request.method != "POST":
-        return render(
-            request,
-            "./forum_overview.html",
-            {
-                "forum_posts": forum_posts.order_by("title", "pk"),
-                "ordered_by": "Titel",
-                "search_keyword": None,
-                "category": ALL_CATEGORIES,
-                "all_categories": all_categories,
-            },
-        )
+        forum_posts = translated_queries.order_by(forum_posts, "title", "pk")
+        return render(request, "./forum_overview.html", _overview_context(request, forum_posts))
 
-    category = request.POST.get("category")
-    if category != ALL_CATEGORIES:
-        forum_posts = forum_posts.filter(category__title=category)
+    category = selected_category(Category, request.POST)
+    if category is not None:
+        forum_posts = forum_posts.filter(category=category)
     ordered_by = request.POST.get("order_by")
     search_keyword = request.POST.get("search_keyword")
     user = request.user if request.user.is_authenticated else None
 
     if ordered_by == "von mir erstellte Posts":
         forum_posts = forum_posts.filter(creator=user) if user else forum_posts.none()
-        forum_posts = forum_posts.order_by("title", "pk")
+        forum_posts = translated_queries.order_by(forum_posts, "title", "pk")
     elif ordered_by == "von mir beantwortete Posts":
         forum_posts = forum_posts.filter(answers__creator=user).distinct() if user else forum_posts.none()
-        forum_posts = forum_posts.order_by("title", "pk")
+        forum_posts = translated_queries.order_by(forum_posts, "title", "pk")
     elif ordered_by == "Erstellt am":
         if search_keyword:
             forum_posts = forum_posts.filter(date_time__icontains=search_keyword)
@@ -50,45 +65,48 @@ def forum_overview(request):
     else:
         order_by = ORDER_FIELDS.get(ordered_by, "title")
         if search_keyword:
-            forum_posts = forum_posts.filter(**{f"{order_by}__icontains": search_keyword})
-        forum_posts = forum_posts.order_by(order_by, "pk")
+            forum_posts = translated_queries.contains(forum_posts, order_by, search_keyword)
+        forum_posts = translated_queries.order_by(forum_posts, order_by, "pk")
 
-    return render(
-        request,
-        "./forum_overview.html",
-        {
-            "forum_posts": forum_posts,
-            "ordered_by": ordered_by,
-            "search_keyword": search_keyword,
-            "category": category,
-            "all_categories": all_categories,
-        },
-    )
+    context = _overview_context(request, forum_posts, ordered_by, search_keyword, category)
+    return render(request, "./forum_overview.html", context)
+
+
+def _forum_post_wizard(request, post=None) -> ContentWizard:
+    data = request.POST if request.method == "POST" else None
+    initial = {"category": post.category_id} if post else None
+    return ContentWizard.for_content(FORUM_POST_FIELDS, ForumPostDetailsForm(data, initial=initial), post, data)
+
+
+def _save_forum_post(wizard: ContentWizard, post: ForumPost) -> ForumPost:
+    wizard.save_translations(post)
+    post.category = wizard.details_form.cleaned_data["category"]
+    post.save()
+    return post
 
 
 @login_required
 def add_forum_post(request):
-    if request.method == "POST":
-        if request.POST.get("is_truth") != "on":
-            messages.error(request, all_messages["not_is_truth"])
-            return redirect("add_forum_post")
-        title = request.POST.get("title") or ""
-        content = request.POST.get("content") or ""
-        category = Category.objects.filter(title=request.POST.get("category")).first()
-        if category is None:
-            messages.error(request, all_messages["internal_error"])
-            return redirect("add_forum_post")
-        if not title or not content:
-            messages.error(request, all_messages["missing_required_inputs"])
-            return redirect("add_forum_post")
-        if len(title) > MAX_TITLE_LENGTH:
-            messages.error(request, all_messages["too_long_input"])
-            return redirect("add_forum_post")
-        post = ForumPost.objects.create(
-            title=title, content=clean_html(content), creator=request.user, category=category
-        )
+    wizard = _forum_post_wizard(request)
+    if request.method == "POST" and wizard.is_valid():
+        post = _save_forum_post(wizard, ForumPost(creator=request.user))
         return redirect("post_detail", post.id)
-    return render(request, "./add_forum_post.html", {"categories": Category.objects.values_list("title", flat=True)})
+    return render(request, "./add_forum_post.html", {"wizard": wizard})
+
+
+@login_required
+def edit_forum_post(request, post_id):
+    """The author can correct a post or add it in more languages."""
+    post = ForumPost.objects.filter(id=post_id, creator=request.user).first()
+    if post is None:
+        messages.error(request, all_messages["post_not_found"])
+        return redirect("forum_overview")
+    wizard = _forum_post_wizard(request, post)
+    if request.method == "POST" and wizard.is_valid():
+        _save_forum_post(wizard, post)
+        messages.success(request, all_messages["successfully_edited_post"])
+        return redirect("post_detail", post.id)
+    return render(request, "./edit_forum_post.html", {"post": post, "wizard": wizard})
 
 
 def post_detail(request, post_id):
@@ -108,8 +126,7 @@ def post_detail(request, post_id):
         Answer.objects.create(content=clean_html(content), creator=request.user, forum_post=post)
         create_notification(
             request=request,
-            notification_de="Deine Forumsfrage wurde beantwortet",
-            notification_en="Your forum question has been answered",
+            message=_("Deine Forumsfrage wurde beantwortet"),
             user=post.creator,
             url=reverse("post_detail", args=[post_id]),
         )

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 17:49+0100\n"
+"POT-Creation-Date: 2026-12-21 15:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,75 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: newsletter/forms.py:9
+msgid "Titel"
+msgstr "Title"
+
+#: newsletter/forms.py:10
+msgid "Inhalt"
+msgstr "Content"
+
+#: newsletter/forms.py:16
+msgid "Ich möchte diesen Newsletter jetzt an alle Abonnenten senden."
+msgstr "I want to send this newsletter to all subscribers now."
+
+#: newsletter/forms.py:17
+msgid "Bestätige, dass der Newsletter versendet werden soll."
+msgstr "Confirm that the newsletter should be sent."
+
+#: newsletter/templates/add_newsletter.html:8
+#: newsletter/templates/add_newsletter.html:11
+msgid "Newsletter erstellen - Admin"
+msgstr "Create newsletter - Admin"
+
+#: newsletter/templates/add_newsletter.html:13
+msgid ""
+"Abonnenten erhalten den Newsletter in ihrer Sprache. Fehlt diese, bekommen "
+"sie ihn auf Englisch oder in einer anderen vorhandenen Sprache."
+msgstr ""
+"Subscribers receive the newsletter in their language. If it isn't available, "
+"they get it in English or another available language."
+
+#: newsletter/templates/add_newsletter.html:14
+msgid "Erstellen und senden"
+msgstr "Create and send"
+
+#: newsletter/templates/newsletter_detail.html:5
+#, python-format
+msgid "Lies den Newsletter %(title)s"
+msgstr "Read the newsletter %(title)s"
+
+#: newsletter/templates/newsletter_detail.html:8
+#, python-format
+msgid "Newsletter %(title)s"
+msgstr "Newsletter %(title)s"
+
+#: newsletter/templates/newsletter_detail.html:11
+#: newsletter/templates/newsletter_overview.html:9
+#: newsletter/templates/newsletter_overview.html:12
+msgid "Newsletter"
+msgstr "Newsletter"
+
+#: newsletter/templates/newsletter_overview.html:6
+msgid "Hier findest du alle bisher geschriebenen Newsletter"
+msgstr "Here you'll find all newsletters published so far"
+
+#: newsletter/templates/newsletter_overview.html:20
+msgid "Zu den Newsletter-Einstellungen"
+msgstr "Go to newsletter settings"
+
+#: newsletter/templates/newsletter_overview.html:30
+msgid "Erstellt am:"
+msgstr "Created on:"
+
+#: newsletter/templates/newsletter_overview.html:34
+msgid "Details ansehen"
+msgstr "View details"
+
+#: newsletter/templates/newsletter_overview.html:38
+msgid "Es gibt derzeit keine Newsletter."
+msgstr "There are no newsletters yet."
 
 #: templates/base.html:22 templates/base.html:30 templates/base.html:34
 msgid ""
@@ -29,281 +98,294 @@ msgstr ""
 "your knowledge in articles or in the forum and contribute to climate "
 "protection."
 
-#: templates/base.html:476
+#: templates/base.html:480
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: templates/base.html:481 templates/base.html:542 templates/base.html:615
-#: templates/base.html:701
+#: templates/base.html:485 templates/base.html:546 templates/base.html:619
+#: templates/base.html:714
 msgid "User"
 msgstr "User"
 
-#: templates/base.html:485 templates/base.html:502 templates/base.html:518
-#: templates/base.html:720
+#: templates/base.html:489 templates/base.html:506 templates/base.html:522
+#: templates/base.html:733
 msgid "Bildung"
 msgstr "Education"
 
-#: templates/base.html:489 templates/base.html:550
+#: templates/base.html:493 templates/base.html:554
 msgid "Schnellzugriff"
 msgstr "Fast Access"
 
-#: templates/base.html:493 templates/base.html:510 templates/base.html:613
+#: templates/base.html:497 templates/base.html:514 templates/base.html:617
 msgid "Mehr"
 msgstr "More"
 
-#: templates/base.html:498
+#: templates/base.html:502
 msgid "Home"
 msgstr "Home"
 
-#: templates/base.html:506 templates/base.html:719
+#: templates/base.html:510 templates/base.html:732
 msgid "Login"
 msgstr "Login"
 
-#: templates/base.html:520 templates/base.html:722
+#: templates/base.html:524 templates/base.html:735
 msgid "Artikel"
 msgstr "Articles"
 
-#: templates/base.html:521 templates/base.html:721
+#: templates/base.html:525 templates/base.html:734
 msgid "Events"
 msgstr "Events"
 
-#: templates/base.html:522 templates/base.html:723
+#: templates/base.html:526 templates/base.html:736
 msgid "Forum"
 msgstr "Forum"
 
-#: templates/base.html:523 templates/base.html:724
+#: templates/base.html:527 templates/base.html:737
 msgid "Petitionen"
 msgstr "Petitions"
 
-#: templates/base.html:534 templates/base.html:711
+#: templates/base.html:538 templates/base.html:724
 msgid "Family"
 msgstr "Family"
 
-#: templates/base.html:538
+#: templates/base.html:542
 msgid "Families"
 msgstr "Families"
 
-#: templates/base.html:540
+#: templates/base.html:544
 msgid "Communities"
 msgstr "Communities"
 
-#: templates/base.html:552
+#: templates/base.html:556
 msgid "Aktion eintragen"
 msgstr "Add Action"
 
-#: templates/base.html:553 templates/base.html:709
+#: templates/base.html:557 templates/base.html:722
 msgid "Aktions-Historie"
 msgstr "Action History"
 
-#: templates/base.html:555 templates/base.html:697
+#: templates/base.html:559 templates/base.html:710
 msgid "Level"
 msgstr "Level"
 
-#: templates/base.html:556 templates/base.html:698
+#: templates/base.html:560 templates/base.html:711
 msgid "Klimapunkte"
 msgstr "Climate Points"
 
-#: templates/base.html:558 templates/base.html:699
+#: templates/base.html:562 templates/base.html:712
 msgid "Credits / Bäume"
 msgstr "Credits / Trees"
 
-#: templates/base.html:570
+#: templates/base.html:574
 msgid "Seite"
 msgstr "Page"
 
-#: templates/base.html:572 templates/base.html:616 templates/base.html:695
+#: templates/base.html:576 templates/base.html:620 templates/base.html:708
 msgid "Teilen"
 msgstr "Share"
 
-#: templates/base.html:575
+#: templates/base.html:579
 msgid "Benachrichtigungen"
 msgstr "Notifications"
 
-#: templates/base.html:578 templates/base.html:696
+#: templates/base.html:582 templates/base.html:709
 msgid "Konto"
 msgstr "Account"
 
-#: templates/base.html:581
+#: templates/base.html:585
 msgid "Einstellungen"
 msgstr "Settings"
 
-#: templates/base.html:583 templates/base.html:702
+#: templates/base.html:587 templates/base.html:715
 msgid "Logout"
 msgstr "Logout"
 
-#: templates/base.html:587
+#: templates/base.html:591
 msgid "Sonstiges"
 msgstr "Other"
 
-#: templates/base.html:589 templates/base.html:710
+#: templates/base.html:593 templates/base.html:723
 msgid "Tracken"
 msgstr "Track"
 
-#: templates/base.html:591 templates/base.html:703
+#: templates/base.html:595 templates/base.html:716
 msgid "Statistiken"
 msgstr "Statistics"
 
-#: templates/base.html:593 templates/base.html:618 templates/base.html:704
+#: templates/base.html:597 templates/base.html:622 templates/base.html:717
 msgid "Fehler melden"
 msgstr "Report error"
 
-#: templates/base.html:599
+#: templates/base.html:603
 msgid "Admin"
 msgstr "Admin"
 
-#: templates/base.html:601
+#: templates/base.html:605
 msgid "Admin (I)"
 msgstr "Admin (I)"
 
-#: templates/base.html:602
+#: templates/base.html:606
 msgid "Admin (II)"
 msgstr "Admin (II)"
 
-#: templates/base.html:631
+#: templates/base.html:635
 msgid "Nutzungsbedingungen"
 msgstr "Terms of Use"
 
-#: templates/base.html:632
+#: templates/base.html:636
 msgid "Impressum"
 msgstr "Legal Notice"
 
-#: templates/base.html:633
+#: templates/base.html:637
 msgid "Datenschutz"
 msgstr "Privacy Policy"
 
-#: templates/base.html:638
+#: templates/base.html:640
+#, python-format
+msgid "Zeiten werden in deutscher Zeit (%(CURRENT_TIME_ZONE)s) angezeigt."
+msgstr "Times are shown in German time (%(CURRENT_TIME_ZONE)s)."
+
+#: templates/base.html:641
+msgid "Ortszeit in den Cookie-Einstellungen erlauben"
+msgstr "Allow local time in the cookie settings"
+
+#: templates/base.html:643
+msgid "Zeitzone selbst wählen"
+msgstr "Choose your time zone"
+
+#: templates/base.html:651
 msgid "Nach oben"
 msgstr "Up"
 
-#: templates/base.html:700
+#: templates/base.html:713
 msgid "Profil bearbeiten"
 msgstr "Edit Profile"
 
-#: templates/base.html:705
+#: templates/base.html:718
 msgid "Admin-Bereich (I)"
 msgstr "Admin Area (I)"
 
-#: templates/base.html:706
+#: templates/base.html:719
 msgid "Admin-Bereich (II)"
 msgstr "Admin Area (II)"
 
-#: templates/base.html:707
+#: templates/base.html:720
 msgid "Aktionen"
 msgstr "Actions"
 
-#: templates/base.html:708
+#: templates/base.html:721
 msgid "Aktion hinzufügen"
 msgstr "Add action"
 
-#: templates/base.html:712
+#: templates/base.html:725
 msgid "Family erstellen"
 msgstr "Create family"
 
-#: templates/base.html:713
+#: templates/base.html:726
 msgid "Family beitreten"
 msgstr "Join family"
 
-#: templates/base.html:714
+#: templates/base.html:727
 msgid "Meine Families"
 msgstr "My families"
 
-#: templates/base.html:715
+#: templates/base.html:728
 msgid "Community"
 msgstr "Community"
 
-#: templates/base.html:716
+#: templates/base.html:729
 msgid "Community erstellen"
 msgstr "Create community"
 
-#: templates/base.html:717
+#: templates/base.html:730
 msgid "Community beitreten"
 msgstr "Join community"
 
-#: templates/base.html:718
+#: templates/base.html:731
 msgid "Meine Communities"
 msgstr "My communities"
 
-#: templates/base.html:892
+#: templates/base.html:905
 msgid "Seite teilen"
 msgstr "Share page"
 
-#: templates/base.html:903
+#: templates/base.html:916
 msgid "Folgende URL teilen:"
 msgstr "Share the following URL:"
 
-#: templates/base.html:907
+#: templates/base.html:920
 msgid "Teilen über Gerät"
 msgstr "Share via device"
 
-#: templates/base.html:909
+#: templates/base.html:922
 msgid "ODER"
 msgstr "OR"
 
-#: templates/base.html:913
+#: templates/base.html:926
 msgid "Facebook"
 msgstr "Facebook"
 
-#: templates/base.html:916
+#: templates/base.html:929
 msgid "X (Twitter)"
 msgstr "X (Twitter)"
 
-#: templates/base.html:919
+#: templates/base.html:932
 msgid "LinkedIn"
 msgstr "LinkedIn"
 
-#: templates/base.html:922
+#: templates/base.html:935
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
-#: templates/base.html:925
+#: templates/base.html:938
 msgid "E-Mail"
 msgstr "E-Mail"
 
-#: templates/base.html:928 templates/base.html:945
+#: templates/base.html:941 templates/base.html:958
 msgid "Link kopieren"
 msgstr "Copy link"
 
-#: templates/base.html:929
+#: templates/base.html:942
 msgid "QR-Code erstellen"
 msgstr "Create QR-code"
 
-#: templates/base.html:943
+#: templates/base.html:956
 msgid "Link kopiert"
 msgstr "Copied link"
 
-#: templates/base.html:944
+#: templates/base.html:957
 msgid "Kopieren fehlgeschlagen"
 msgstr "Copying failed"
 
-#: templates/base.html:946
+#: templates/base.html:959
 msgid "Teilen wird auf diesem Gerät nicht unterstützt."
 msgstr "Sharing is not supported on this device."
 
-#: templates/base.html:1056
+#: templates/base.html:1069
 msgid "Download"
 msgstr "Download"
 
-#: templates/base.html:1112
+#: templates/base.html:1125
 msgid "Bist du sicher?"
 msgstr "Are you sure?"
 
-#: templates/base.html:1238
+#: templates/base.html:1251
 msgid "Nächste"
 msgstr "Next"
 
-#: templates/base.html:1239
+#: templates/base.html:1252 templates/content_wizard/wizard.html:54
 msgid "Zurück"
 msgstr "Back"
 
-#: templates/base.html:1240
+#: templates/base.html:1253
 msgid "Beenden"
 msgstr "Finish"
 
-#: templates/base.html:1246
+#: templates/base.html:1259
 msgid "Tour abgeschlossen"
 msgstr "Tour completed"
 
-#: templates/base.html:1249
+#: templates/base.html:1262
 msgid ""
 "Gehe auf eine einzelne Seite, zum Beispiel <i>Aktion hinzufügen</i>, um noch "
 "eine extra Tour zu diesem Schritt zu erhalten"
@@ -311,7 +393,7 @@ msgstr ""
 "Go to a specific page, for example <i>Add action</i>, to make an extra tour "
 "for this step"
 
-#: templates/base.html:1250
+#: templates/base.html:1263
 msgid ""
 "Wenn du nicht willst, dass weiterhin <i>Tour starten</i> auf vielen Seiten "
 "zu finden ist, gehe in den Einstellungen und deaktiviere <i>Tour-Banner "
@@ -320,9 +402,94 @@ msgstr ""
 "If you do not want <i>Start tour</i> to continue appearing on many pages, go "
 "to the settings and disable <i>Show tour banner</i>."
 
-#: templates/base.html:1313
+#: templates/base.html:1323
+msgid "Gefällt dir ClimateQuest?"
+msgstr "Do you like ClimateQuest?"
+
+#: templates/base.html:1326
 msgid "Bewerte uns auf Trustpilot"
 msgstr "Rate us on trustpilot"
+
+#: templates/base.html:1330
+msgid "Wir freuen uns sehr über alle Bewertungen!"
+msgstr "We really appreciate every review!"
+
+#: templates/content_wizard/fallback_notice.html:1
+#, python-format
+msgid "Angezeigt auf %(language)s (in deiner Sprache nicht verfügbar)"
+msgstr "Shown in %(language)s (not available in your language)"
+
+#: templates/content_wizard/wizard.html:9
+msgid "Bitte korrigiere die folgenden Angaben:"
+msgstr "Please correct the following:"
+
+#: templates/content_wizard/wizard.html:26
+msgid "Schritt"
+msgstr "Step"
+
+#: templates/content_wizard/wizard.html:31
+msgid ""
+"In welchen Sprachen möchtest du schreiben? Für jede Sprache folgt ein "
+"eigener Schritt."
+msgstr ""
+"Which languages do you want to write in? Each language gets its own step."
+
+#: templates/content_wizard/wizard.html:35
+msgid "Alle auswählen"
+msgstr "Select all"
+
+#: templates/content_wizard/wizard.html:59
+msgid "Weiter"
+msgstr "Next"
+
+#: templates/offline.html:7
+msgid "Offline – Keine Internetverbindung"
+msgstr "Offline – No Internet Connection"
+
+#: templates/offline.html:199 templates/offline.html:227
+#: templates/offline.html:265
+msgid "Du bist offline"
+msgstr "You're offline"
+
+#: templates/offline.html:200
+msgid ""
+"Es besteht aktuell keine Verbindung zu unserem Server. Prüfe deine "
+"Verbindung und versuche es erneut."
+msgstr ""
+"We can't reach our server right now. Check your connection and try again."
+
+#: templates/offline.html:205
+msgid "Erneut probieren"
+msgstr "Try again"
+
+#: templates/offline.html:206
+msgid "Netzwerkdiagnose"
+msgstr "Network diagnostics"
+
+#: templates/offline.html:207
+msgid "Öffnet die System-Netzwerkeinstellungen"
+msgstr "Opens your system's network settings"
+
+#: templates/offline.html:212
+msgid "Verbindung wird geprüft …"
+msgstr "Checking connection …"
+
+#: templates/offline.html:216
+msgid ""
+"Diese Seite wird angezeigt, wenn keine Verbindung zu unserem Server besteht."
+msgstr "This page is shown when there's no connection to our server."
+
+#: templates/offline.html:227
+msgid "Online-Status wird bestätigt …"
+msgstr "Confirming online status …"
+
+#: templates/offline.html:247
+msgid "Noch keine Verbindung. Bitte später erneut versuchen."
+msgstr "Still no connection. Please try again later."
+
+#: templates/offline.html:261
+msgid "Verbindung hergestellt. Lädt neu …"
+msgstr "Connected. Reloading …"
 
 #: templates/socialaccount/authentication_error.html:4
 #: templates/socialaccount/authentication_error.html:7

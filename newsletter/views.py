@@ -1,41 +1,49 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
-from django.db.models import QuerySet
-from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 
 from core.all_messages import all_messages
-from utils.functions import create_notification, clean_html
+from core.content_wizard import ContentWizard
+from core.i18n import translated_value, translations_of
+from utils.functions import create_notification
+
+from .forms import NEWSLETTER_FIELDS, NewsletterDetailsForm
 from .models import Newsletter
 
-# Create your views here.
+
 def newsletter_overview(request):
-    newsletters: QuerySet[Newsletter] = Newsletter.objects.all().order_by("-created_at")
+    newsletters = Newsletter.objects.order_by("-created_at", "-pk")
     return render(request, "./newsletter_overview.html", {"newsletters": newsletters})
 
+
 def newsletter_detail(request, newsletter_id):
-    newsletter: Newsletter = Newsletter.objects.get(id=newsletter_id)
+    newsletter = get_object_or_404(Newsletter, id=newsletter_id)
     return render(request, "./newsletter_detail.html", {"newsletter": newsletter})
 
-# ToDo: Add both overview and detail, add overview to dashboard and home; add newsletter setting
 
+@login_required
 def add_newsletter(request):
-    if request.method == "POST":
-        title_de = request.POST.get("title_de")
-        content_de = request.POST.get("content_de")
-        title_en = request.POST.get("title_en")
-        content_en = request.POST.get("content_en")
-        if title_de != "" and content_de != "" and title_de is not None and content_de is not None and title_en != "" and content_en != "" and title_en is not None and content_en is not None:
-            newsletter = Newsletter.objects.create(title_de=title_de, content_de=clean_html(content_de), title_en=title_en, content_en=clean_html(content_en))
-            send_newsletter(request, newsletter.id, content_de, content_en)
-            messages.success(request, all_messages["newsletter_created"])
-            return redirect("newsletter_detail", newsletter.id)
-        else:
-            messages.error(request, all_messages["missing_required_inputs"])
-    return render(request, "./add_newsletter.html")
+    if not request.user.is_staff:
+        messages.error(request, all_messages["not_authorized_to_visit"])
+        return redirect("dashboard")
+    data = request.POST if request.method == "POST" else None
+    wizard = ContentWizard.for_new(NEWSLETTER_FIELDS, NewsletterDetailsForm(data), data)
+    if request.method == "POST" and wizard.is_valid():
+        newsletter = Newsletter()
+        wizard.save_translations(newsletter)
+        newsletter.save()
+        send_newsletter(request, newsletter)
+        messages.success(request, all_messages["newsletter_created"])
+        return redirect("newsletter_detail", newsletter.id)
+    return render(request, "./add_newsletter.html", {"wizard": wizard})
 
-def send_newsletter(request, newsletter_id, content_de, content_en):
-    # users = User.objects.filter(usererweitert__newsletter=True)
-    users = User.objects.filter(username="Paul")
-    for user in users:
-        create_notification(request, notification_de=content_de, notification_en=content_en, user=user, url=reverse("newsletter_detail", args=[newsletter_id]), newsletter=True)
+
+def send_newsletter(request, newsletter: Newsletter) -> None:
+    """Notify every subscriber; mail and push are in the subscriber's language (or the fallback language)."""
+    url = reverse("newsletter_detail", args=[newsletter.id])
+    titles = translations_of(newsletter, "title")
+    content = translated_value(newsletter, "content")
+    for user in User.objects.filter(usererweitert__newsletter=True, is_active=True).select_related("usererweitert"):
+        create_notification(request, titles, user=user, url=url, newsletter=True, mail_message=content)

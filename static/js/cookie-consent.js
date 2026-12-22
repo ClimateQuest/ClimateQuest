@@ -1,70 +1,43 @@
-const translations = {
-    de: {
-        cookieTitle: "Wir verwenden Cookies,",
-        cookieBody: "um die Funktionalität unserer Webseite zu gewährleisten und sie vor Spam und Missbrauch zu schützen.",
-        learnMore: "Mehr erfahren",
-        ageConfirm: "Durch das Akzeptieren der Cookies bestätigst du, dass du volljährig bist oder dass eine erziehungsberechtigte Person diese Einwilligung erteilt hat.",
-        acceptAll: "Alle akzeptieren",
-        rejectAll: "Alle ablehnen",
-        settings: "Genauere Einstellungen",
-        cookieSelection: "Cookie-Auswahl:",
-        saveSettings: "Einstellungen speichern",
-        showExplanation: "Erklärung anzeigen",
-        blockedText: (type) => `Dieses Element ist blockiert. Bitte '${type}'-Cookies erlauben, um es zu sehen. Evtl. musst du die Seite anschließend neu laden.`,
-        dialogLabel: "Cookie-Einstellungen",
-        resetLabel: "Cookie-Einstellungen anzeigen",
-        categories: {
-            essential: {
-                label: "Essenzielle Cookies",
-                explanation: "Unverzichtbar für den Betrieb der Website. Dazu gehört die Verwendung des localStorage."
-            },
-            recaptcha: {
-                label: "reCAPTCHA",
-                explanation: "Wird zur Registrierung benötigt."
-            }
-        }
-    },
-    en: {
-        cookieTitle: "We use cookies",
-        cookieBody: "to ensure the websites functionality and to protect it from spam and abuse.",
-        learnMore: "Learn more",
-        ageConfirm: "By accepting cookies you confirm that you are of legal age, or that a parent or guardian has given their consent.",
-        acceptAll: "Accept all",
-        rejectAll: "Reject all",
-        settings: "More settings",
-        cookieSelection: "Cookie selection:",
-        saveSettings: "Save settings",
-        showExplanation: "Show explanation",
-        blockedText: (type) => `This element is blocked. Please allow '${type}' cookies to view it. You may need to reload the page afterwards.`,
-        dialogLabel: "Cookie settings",
-        resetLabel: "Show cookie settings",
-        categories: {
-            essential: {
-                label: "Essential cookies",
-                explanation: "Required for the website to function, including the use of localStorage."
-            },
-            recaptcha: {
-                label: "reCAPTCHA",
-                explanation: "Required for registration."
-            }
-        }
-    }
+// Texts come from Django's JavaScript catalog (djangojs), so every configured language works.
+const cookieTexts = {
+    cookieTitle: () => gettext('Wir verwenden Cookies,'),
+    cookieBody: () => gettext('um die Funktionalität unserer Webseite zu gewährleisten, sie vor Spam und Missbrauch zu schützen und – wenn du zustimmst – Zeiten in deiner Zeitzone anzuzeigen.'),
+    learnMore: () => gettext('Mehr erfahren'),
+    ageConfirm: () => gettext('Durch das Akzeptieren der Cookies bestätigst du, dass du volljährig bist oder dass eine erziehungsberechtigte Person diese Einwilligung erteilt hat.'),
+    acceptAll: () => gettext('Alle akzeptieren'),
+    rejectAll: () => gettext('Alle ablehnen'),
+    settings: () => gettext('Genauere Einstellungen'),
+    cookieSelection: () => gettext('Cookie-Auswahl:'),
+    saveSettings: () => gettext('Einstellungen speichern'),
+    showExplanation: () => gettext('Erklärung anzeigen'),
+    blockedText: () => (type) => interpolate(
+        gettext("Dieses Element ist blockiert. Bitte '%(type)s'-Cookies erlauben, um es zu sehen. Evtl. musst du die Seite anschließend neu laden."),
+        {type}, true),
+    dialogLabel: () => gettext('Cookie-Einstellungen'),
+    resetLabel: () => gettext('Cookie-Einstellungen anzeigen'),
 };
 
-function getLang() {
-    return document.documentElement.lang?.slice(0, 2) || 'en';
-}
+const cookieCategoryTexts = {
+    essential: {
+        label: () => gettext('Essenzielle Cookies'),
+        explanation: () => gettext('Unverzichtbar für den Betrieb der Website. Dazu gehört die Verwendung des localStorage.'),
+    },
+    recaptcha: {
+        label: () => gettext('reCAPTCHA'),
+        explanation: () => gettext('Wird zur Registrierung benötigt.'),
+    },
+    timezone: {
+        label: () => gettext('Zeitzone'),
+        explanation: () => gettext('Liest die Zeitzone deines Browsers aus und speichert sie für 180 Tage im Cookie „cq_time_zone“, damit wir dir Zeiten in deiner Ortszeit anzeigen. Ohne Einwilligung zeigen wir deutsche Zeit (Europe/Berlin).'),
+    },
+};
 
 function t(key) {
-    const lang = getLang();
-    return translations[lang]?.[key] ?? translations['en'][key] ?? key;
+    return cookieTexts[key]();
 }
 
 function tCategory(categoryKey, field) {
-    const lang = getLang();
-    return translations[lang]?.categories?.[categoryKey]?.[field]
-        ?? translations['en']?.categories?.[categoryKey]?.[field]
-        ?? categoryKey;
+    return cookieCategoryTexts[categoryKey][field]();
 }
 
 const cookieCategories = {
@@ -83,6 +56,15 @@ const cookieCategories = {
         },
         get explanation() {
             return tCategory('recaptcha', 'explanation');
+        },
+        required: false
+    },
+    timezone: {
+        get label() {
+            return tCategory('timezone', 'label');
+        },
+        get explanation() {
+            return tCategory('timezone', 'explanation');
         },
         required: false
     }
@@ -162,6 +144,7 @@ function setConsent(consent) {
     ['cookie-banner', 'cookie-overlay'].forEach(id => document.getElementById(id)?.remove());
     document.body.classList.remove('blocked');
     handleCookieBlocks(consent);
+    document.dispatchEvent(new CustomEvent('cq:consent-changed', {detail: consent}));
 }
 
 function handleCookieBlocks(consentState) {
@@ -210,12 +193,38 @@ function handleCookieBlocks(consentState) {
     });
 }
 
+// A choice made before a category existed is incomplete: ask again instead of assuming anything.
+function storedConsent() {
+    try {
+        const consent = JSON.parse(localStorage.getItem('cookieConsent'));
+        return consent && Object.keys(cookieCategories).every(key => key in consent) ? consent : null;
+    } catch (e) {
+        return null;
+    }
+}
+
 window.addEventListener('load', () => {
-    const consent = localStorage.getItem('cookieConsent');
+    const consent = storedConsent();
     if (consent) {
-        setConsent(JSON.parse(consent));
+        setConsent(consent);
     } else {
         addCookieBanner();
+    }
+});
+
+// Lets the user change or withdraw consent at any time (cookie button, links with data-open-cookie-settings).
+function openCookieSettings() {
+    if (document.getElementById('cookie-banner')) {
+        return;
+    }
+    localStorage.removeItem('cookieConsent');
+    addCookieBanner();
+}
+
+document.addEventListener('click', (event) => {
+    if (event.target.closest('[data-open-cookie-settings]')) {
+        event.preventDefault();
+        openCookieSettings();
     }
 });
 
@@ -226,16 +235,12 @@ function addResetBtn() {
     resetBtnDiv.ariaLabel = t('resetLabel');
     resetBtnDiv.innerHTML = '<button id="cookie-reset" class="emoji">&#x1F36A;</button>';
     const resetBtn = resetBtnDiv.querySelector('#cookie-reset');
-    resetBtn.addEventListener('click', () => {
-        localStorage.removeItem('cookieConsent');
-        addCookieBanner();
-    });
+    resetBtn.addEventListener('click', openCookieSettings);
     document.body.appendChild(resetBtnDiv);
 }
 
 function getCookiePreferences() {
-    const consentString = localStorage.getItem('cookieConsent');
-    return consentString ? JSON.parse(consentString) : {};
+    return storedConsent() || {};
 }
 
 document.addEventListener('DOMContentLoaded', () => {

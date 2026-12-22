@@ -1,8 +1,9 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationAdmin
 
 from .models import Benachrichtigung, ReportedUser
 
-admin.site.register(Benachrichtigung)
+admin.site.register(Benachrichtigung, TranslationAdmin)
 
 
 @admin.register(ReportedUser)

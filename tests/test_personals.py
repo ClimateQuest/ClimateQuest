@@ -1,6 +1,8 @@
 import datetime
 import html
 import json
+import re
+import time
 from unittest import mock
 
 import pytest
@@ -18,6 +20,7 @@ from core.all_messages import all_messages
 from family.models import Family
 from home.models import Benachrichtigung
 from personals import views
+from personals.ios_devices import REGISTRATION_MAX_AGE, registration_token
 from personals.models import IOSDevice, TreeCodes, UserErweitert
 from personals.tokens import email_verification_token
 from tests.conftest import flash
@@ -496,15 +499,20 @@ def post_device(client, payload, raw=False):
     return client.post("/personals/api/devices/ios/register/", body, content_type="application/json")
 
 
+def device(user, **fields):
+    """Registration payload as the iOS app sends it, with the token from the login page."""
+    return {"apns_token": "tok", "registration_token": registration_token(user), **fields}
+
+
 def test_register_ios_device(client, user):
-    response = post_device(client, {"user_id": user.id, "apns_token": "tok", "bundle_id": "b", "app_version": "1"})
+    response = post_device(client, device(user, user_id=user.id, bundle_id="b", app_version="1"))
     assert response.json()["status"] == "ok"
-    device = IOSDevice.objects.get()
-    assert (device.user, device.bundle_id) == (user, "b")
-    post_device(client, {"user_id": user.id, "apns_token": "tok", "bundle_id": "c"})
+    registered = IOSDevice.objects.get()
+    assert (registered.user, registered.bundle_id) == (user, "b")
+    post_device(client, device(user, bundle_id="c"))  # user_id is optional
     assert IOSDevice.objects.count() == 1
     assert IOSDevice.objects.get().bundle_id == "c"
-    assert str(device).startswith("alice - tok")
+    assert str(registered).startswith("alice - tok")
 
 
 @pytest.mark.parametrize(
@@ -512,17 +520,66 @@ def test_register_ios_device(client, user):
     [
         ("not json", 400),
         ("[1, 2]", 400),
-        ({"apns_token": "t"}, 400),
-        ({"user_id": 1}, 400),
-        ({"user_id": 1, "apns_token": "t" * 201}, 400),
-        ({"user_id": 1, "apns_token": 5}, 400),
-        ({"user_id": 99999, "apns_token": "t"}, 404),
-        ({"user_id": "abc", "apns_token": "t"}, 404),
+        ({"registration_token": "x"}, 400),
+        ({"apns_token": "t" * 201}, 400),
+        ({"apns_token": 5}, 400),
+        ({"apns_token": "t"}, 403),
+        ({"apns_token": "t", "registration_token": "forged"}, 403),
+        ({"apns_token": "t", "registration_token": 5}, 403),
     ],
 )
 def test_register_ios_device_errors(client, user, payload, status):
     response = post_device(client, payload, raw=isinstance(payload, str))
     assert response.status_code == status
+    assert not IOSDevice.objects.exists()
+
+
+def test_devices_cannot_be_registered_for_other_users(client, user, make_user):
+    victim = make_user("victim")
+    # The old request format: any user id was trusted.
+    assert post_device(client, {"user_id": victim.id, "apns_token": "attacker"}).status_code == 403
+    # Own token, someone else's id.
+    assert post_device(client, device(user, user_id=victim.id)).status_code == 403
+    assert not IOSDevice.objects.exists()
+
+
+def test_the_session_cookie_is_not_enough(client, user):
+    """The endpoint has no CSRF check, so a logged-in browser must not register a device by itself."""
+    client.force_login(user)
+    assert post_device(client, {"user_id": user.id, "apns_token": "t"}).status_code == 403
+
+
+def test_registration_token_expires(client, user):
+    token = registration_token(user)
+    later = time.time() + REGISTRATION_MAX_AGE.total_seconds() + 1
+    with mock.patch("django.core.signing.time.time", return_value=later):
+        response = post_device(client, {"apns_token": "t", "registration_token": token})
+    assert response.status_code == 403
+
+
+def test_registration_token_is_void_after_a_password_change_or_deactivation(client, user):
+    token = registration_token(user)
+    user.set_password("new-pw-98765!")
+    user.save()
+    assert post_device(client, {"apns_token": "t", "registration_token": token}).status_code == 403
+    token = registration_token(user)
+    User.objects.filter(pk=user.pk).update(is_active=False)
+    assert post_device(client, {"apns_token": "t", "registration_token": token}).status_code == 403
+
+
+def test_tokens_of_other_signers_are_rejected(client, user):
+    from django.core import signing
+
+    foreign = signing.dumps({"user": user.pk, "password": user.get_session_auth_hash()[:16]})  # default salt
+    assert post_device(client, {"apns_token": "t", "registration_token": foreign}).status_code == 403
+
+
+def test_login_hands_the_registration_token_to_the_app(client, user):
+    page = client.post("/personals/login/", {"username": "alice", "password": "pw12345!"}, follow=True)
+    match = re.search(r'registration_token: "([^"]+)"', page.content.decode())
+    assert match is not None
+    token = json.loads(f'"{match.group(1)}"')  # undo escapejs as the browser does
+    assert post_device(client.__class__(), {"apns_token": "t", "registration_token": token}).status_code == 200
 
 
 def test_register_ios_device_requires_post(client, db):
@@ -640,3 +697,19 @@ def test_adapter_populate_and_pre_login(rf, db):
 
 def test_reverse_names_exist():
     assert reverse("statistics_view") == "/personals/statistics/"
+
+
+def test_every_kind_of_login_informs_the_ios_app(user):
+    """Google and Apple sign-in go through allauth, not login_view: the signal covers them too."""
+    from personals.signals import LOGGED_IN_MESSAGE, announce_login_to_the_app
+    from tests.test_shared_helpers import flashed, make_request
+
+    request = make_request(user)
+    announce_login_to_the_app(sender=User, request=request, user=user)
+    assert flashed(request) == [LOGGED_IN_MESSAGE]
+    announce_login_to_the_app(sender=User, request=None, user=user)  # e.g. logins without a request
+
+
+def test_force_login_without_messages_does_not_fail(client, user):
+    client.force_login(user)  # fires user_logged_in with a request that has no message storage
+    assert client.get("/dashboard/").status_code == 200

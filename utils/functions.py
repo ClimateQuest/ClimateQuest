@@ -20,6 +20,7 @@ from django.db.models.functions import TruncWeek
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import escape
+from django.utils.translation import get_language, get_language_bidi, gettext_lazy
 from django.utils.translation import gettext as _
 from webpush import send_user_notification
 
@@ -27,6 +28,7 @@ from aktionen.models import Aktion, Category
 from artikel.models import Artikel
 from community.models import Community
 from core.all_messages import all_messages
+from core.i18n import LocalizedText, as_translations, assign_translations, in_active_language, recipient_locale
 from family.models import Family
 from hall_of_fame.models import HallOfFameEntry
 from home.models import Benachrichtigung
@@ -72,25 +74,55 @@ MAIL_STYLE = """
         background: #f9fafb; }
 """
 
-MAIL_UNSUBSCRIBE_FOOTER = (
+SITE_URL = "https://climate-quest.de"
+MAIL_UNSUBSCRIBE_FOOTER = gettext_lazy(
     "<p>Du erhältst diese E-Mail, weil du <i>Benachrichtigungen auch per E-Mail erhalten</i> aktiviert hast. "
-    '<a href="https://climate-quest.de/personals/settings/#mailinglist_checkbox">Hier abmelden</a>.</p>'
+    '<a href="%(url)s">Hier abmelden</a>.</p>'
 )
-MAIL_UNSUBSCRIBE_NEWSLETTER_FOOTER = (
-    "<p>Du erhältst diese E-Mail, weil du den Newsletter bestellt hast. "
-    '<a href="https://climate-quest.de/personals/settings/#newsletter_checkbox">Hier abmelden</a>.</p>'
+MAIL_UNSUBSCRIBE_NEWSLETTER_FOOTER = gettext_lazy(
+    '<p>Du erhältst diese E-Mail, weil du den Newsletter bestellt hast. <a href="%(url)s">Hier abmelden</a>.</p>'
 )
-MAIL_LEGAL_FOOTER = (
-    '<p><a href="https://climate-quest.de/impressum/">Impressum</a> • '
-    '<a href="https://climate-quest.de/datenschutz/">Datenschutz</a></p>'
+MAIL_LEGAL_FOOTER = gettext_lazy(
+    '<p><a href="%(imprint_url)s">Impressum</a> • <a href="%(privacy_url)s">Datenschutz</a></p>'
+)
+NOTIFICATION_HEAD = gettext_lazy("Neue Benachrichtigung")
+NEWSLETTER_HEAD = gettext_lazy("Neuer Newsletter")
+NOTIFICATION_MAIL_FAILED = gettext_lazy(
+    "Beim Erstellen einer Benachrichtigung ist beim Versenden der E-Mail ein Fehler aufgetreten. "
+    "Die Benachrichtigung kann nur in dem Benachrichtigungsteil hier auf der Webseite gefunden werden!"
 )
 
 
-def build_mail_html(subject, message, url, include_unsubscribe, newsletter = False):
-    """HTML body of a notification mail. ``message`` is trusted HTML, ``subject`` and ``url`` are escaped."""
-    footer = ((MAIL_UNSUBSCRIBE_FOOTER if not newsletter else MAIL_UNSUBSCRIBE_NEWSLETTER_FOOTER) if include_unsubscribe else "") + MAIL_LEGAL_FOOTER
+def absolute_url(path):
+    """Absolute URL of a site path, in the active language (``/dashboard/`` -> ``https://…/en/dashboard/``)."""
+    return f"{SITE_URL}/{get_language()}{path}"
+
+
+def build_mail_footer(include_unsubscribe, newsletter):
+    """Footer of a notification mail in the active language."""
+    footer = ""
+    if include_unsubscribe:
+        template, anchor = (
+            (MAIL_UNSUBSCRIBE_NEWSLETTER_FOOTER, "#newsletter_checkbox")
+            if newsletter
+            else (MAIL_UNSUBSCRIBE_FOOTER, "#mailinglist_checkbox")
+        )
+        footer = template % {"url": absolute_url(reverse("settings_view")) + anchor}
+    return footer + MAIL_LEGAL_FOOTER % {
+        "imprint_url": absolute_url(reverse("impressum")),
+        "privacy_url": absolute_url(reverse("datenschutz")),
+    }
+
+
+def build_mail_html(subject, message, url, include_unsubscribe, newsletter=False):
+    """HTML body of a notification mail in the active language.
+
+    ``message`` is trusted HTML, ``subject`` and ``url`` are escaped.
+    """
+    footer = build_mail_footer(include_unsubscribe, newsletter)
+    direction = "rtl" if get_language_bidi() else "ltr"
     return f"""<!doctype html>
-<html lang="de">
+<html lang="{get_language()}" dir="{direction}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
@@ -100,7 +132,7 @@ def build_mail_html(subject, message, url, include_unsubscribe, newsletter = Fal
   <body>
     <div class="container">
       <div class="header"><h1>{escape(subject)}</h1></div>
-      <div class="content">{message} <a href="{escape(url)}">Mehr</a></div>
+      <div class="content">{message} <a href="{escape(url)}">{escape(_("Mehr"))}</a></div>
       <div class="footer">{footer}</div>
     </div>
   </body>
@@ -114,7 +146,7 @@ def send_mail_function(**kwargs):
     unsubscribed from mails or sending failed.
     """
     request = kwargs.get("request")
-    fehlermeldung = kwargs.get("fehlermeldung", "Fehler beim E-Mail-Versand")
+    fehlermeldung = kwargs.get("fehlermeldung", _("Fehler beim E-Mail-Versand"))
     subject = kwargs.get("subject")
     message = kwargs.get("message")
     mailinglist_needless = kwargs.get("mailinglist_needless", False)
@@ -128,7 +160,7 @@ def send_mail_function(**kwargs):
         return False
 
     if url.startswith("/"):
-        url = "https://climate-quest.de" + url
+        url = absolute_url(url)
 
     user = kwargs.get("user") or getattr(request, "user", None)
     if user is None:
@@ -147,14 +179,17 @@ def send_mail_function(**kwargs):
             return False
         if not user_erweitert.mail_verified:
             return True
-        if not user_erweitert.mailinglist:
+        wants_mail = user_erweitert.newsletter if newsletter else user_erweitert.mailinglist
+        if not wants_mail:
             return False
 
     try:
         email = EmailMultiAlternatives(
             subject=subject, body=message, from_email=settings.DEFAULT_FROM_EMAIL, to=[recipient]
         )
-        email.attach_alternative(build_mail_html(subject, message, url, not mailinglist_needless, newsletter), "text/html")
+        email.attach_alternative(
+            build_mail_html(subject, message, url, not mailinglist_needless, newsletter), "text/html"
+        )
         email.send()
     except Exception as e:  # noqa: BLE001 - any SMTP/network failure must not break the calling request
         create_internal_error(request, f"Fehler beim E-Mail-Versand an {recipient}: {e}", fehlermeldung, exception=e)
@@ -267,18 +302,14 @@ def get_streak_from_user(user):
 
 
 def get_perfect_week_progress(user, date_given):
-    """Which categories have at least one action in the week of ``date_given`` (by German and English name)."""
+    """``{category: done}``: which categories have at least one action in the week of ``date_given``."""
     week_start = _week_start(date_given)
     covered_category_ids = set(
         Aktion.objects.filter(user=user, date__range=(week_start, week_start + timedelta(days=6)))
         .values_list("aktion__category_id", flat=True)
         .distinct()
     )
-    categories = list(Category.objects.all())
-    return (
-        {category.name: category.id in covered_category_ids for category in categories},
-        {category.name_en: category.id in covered_category_ids for category in categories},
-    )
+    return {category: category.id in covered_category_ids for category in Category.objects.order_by("pk")}
 
 
 def get_date_range(zeitraum: str, heute: date) -> tuple[date | None, date | None]:
@@ -429,46 +460,48 @@ def create_internal_error(request, beschreibung, fehlermeldung="interner Fehler"
         file.write(f"{error_message}\n\n")
 
 
-def create_notification(request, notification_de, notification_en, user=None, url=None, newsletter=False):
-    if user is None:
-        user = request.user
-    if url is None:
-        url = reverse("dashboard")
+def create_notification(request, message: LocalizedText, user=None, url=None, newsletter=False, mail_message=None):
+    """Store a notification for ``user`` in every language and deliver it by mail and push in the user's language.
 
-    is_german = user.usererweitert.lang == "de"
-    if not newsletter:
-        head = ("Neue Benachrichtigung" if is_german else "New notification")
-    else:
-        head = ("Neuer Newsletter" if is_german else "New newsletter")
+    ``message`` is a lazy translatable text (rendered once per language) or a ``{language: text}`` mapping.
+    ``mail_message`` (lazy, trusted HTML) replaces the notification text in the mail, e.g. a newsletter's content.
+    """
+    user = user or request.user
+    url = url or reverse("dashboard")
+    texts = as_translations(message)
+    benachrichtigung = _store_notification(user, url, texts)
+    error_message = str(NOTIFICATION_MAIL_FAILED)  # shown to the sender, so rendered in the request's language
 
+    with recipient_locale(user):
+        head = str(NEWSLETTER_HEAD if newsletter else NOTIFICATION_HEAD)
+        text = in_active_language(texts)  # complete (the stored copy may be shortened), recipient's language
+        send_mail_function(
+            request=request,
+            fehlermeldung=error_message,
+            subject=f"ClimateQuest - {head}",
+            message=str(mail_message) if mail_message is not None else text,
+            recipient_list=user.email,
+            user=user,
+            url=url,
+            newsletter=newsletter,
+        )
+
+    _push_notification(request, user, benachrichtigung, head, text)
+
+
+def _store_notification(user, url, texts):
     # PostgreSQL rejects values longer than the column, so only the stored copy is shortened.
-    max_length = Benachrichtigung._meta.get_field("benachrichtigung_de").max_length
-    benachrichtigung = Benachrichtigung.objects.create(
-        benachrichtigung_de=notification_de[:max_length],
-        benachrichtigung_en=notification_en[:max_length],
-        user=user,
-        url=url,
-    )
-    send_mail_function(
-        request=request,
-        fehlermeldung=(
-            "Beim Erstellen einer Benachrichtigung ist beim Versenden der E-Mail ein Fehler aufgetreten. "
-            "Die Benachrichtigung kann nur in dem Benachrichtigungsteil hier auf der Webseite gefunden werden!"
-            if is_german
-            else "An error occurred while sending the email during the creation of the notification. "
-            "The notification can only be found in the notifications section here on the website!"
-        ),
-        subject=f"ClimateQuest - {head}",
-        message=notification_de if is_german else notification_en,
-        recipient_list=user.email,
-        user=user,
-        url=url,
-        newsletter=newsletter,
-    )
+    max_length = Benachrichtigung._meta.get_field("benachrichtigung").max_length
+    benachrichtigung = Benachrichtigung(user=user, url=url)
+    assign_translations(benachrichtigung, "benachrichtigung", texts, max_length)
+    benachrichtigung.save()
+    return benachrichtigung
 
+
+def _push_notification(request, user, benachrichtigung, head, text):
     redirect_url = reverse("benachrichtigungen_view_focused", args=[benachrichtigung.id])
     # Push messages are plain text: drop everything from the first <span> (emoji markup) on.
-    push_message = re.split(r"<span\b", notification_de if is_german else notification_en)[0]
+    push_message = re.split(r"<span\b", text)[0]
 
     for token in IOSDevice.objects.filter(user=user).values_list("apns_token", flat=True):
         try:
@@ -480,7 +513,7 @@ def create_notification(request, notification_de, notification_en, user=None, ur
         create_internal_error(
             request,
             "Beim Erstellen einer Benachrichtigung an das Gerät ist ein Fehler aufgetreten.",
-            "Beim Erstellen einer Benachrichtigung an das Gerät ist ein Fehler aufgetreten.",
+            _("Beim Erstellen einer Benachrichtigung an das Gerät ist ein Fehler aufgetreten."),
         )
 
 
@@ -515,7 +548,8 @@ def send_ios_push(device_token: str, title: str, body: str, data: dict | None = 
         raise RuntimeError(f"APNs Fehler {response.status_code}: {response.text}")
 
 
-def send_push(benachrichtigung, user, url="/benachrichtigungen/", head="Neue Benachrichtigung"):
+def send_push(benachrichtigung, user, url="/benachrichtigungen/", head=None):
+    head = head or str(NOTIFICATION_HEAD)
     try:
         send_user_notification(
             user=user, payload={"head": head, "body": benachrichtigung, "url": url}, ttl=PUSH_TTL_SECONDS
@@ -523,6 +557,3 @@ def send_push(benachrichtigung, user, url="/benachrichtigungen/", head="Neue Ben
     except TypeError:
         return 500
     return 200
-
-def get_url_from_view(reverse_string):
-    return f"https://climate-quest.de/{reverse_string}"

@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator
 from django.db import models, transaction
@@ -13,6 +14,15 @@ class TreeCodes(models.Model):
         return f"{self.sponsor} --> {self.code}"
 
 
+# Long enough for every language code Django knows (e.g. "zh-hans") and every IANA time zone name.
+LANGUAGE_CODE_MAX_LENGTH = 15
+TIME_ZONE_MAX_LENGTH = 64
+
+
+def default_language_code():
+    return settings.LANGUAGE_CODE
+
+
 class UserErweitert(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
     mailinglist = models.BooleanField(default=True)
@@ -22,7 +32,9 @@ class UserErweitert(models.Model):
     weekly_goal = models.PositiveIntegerField(default=20, validators=[MinValueValidator(1)])
     planted_trees = models.ManyToManyField(TreeCodes, blank=True)
     allows_data_view = models.BooleanField(default=False)
-    lang = models.CharField(max_length=2, default="de")
+    lang = models.CharField(max_length=LANGUAGE_CODE_MAX_LENGTH, default=default_language_code)
+    # IANA time zone name (e.g. "Europe/Berlin"); empty = not chosen yet, the site's TIME_ZONE is used.
+    time_zone = models.CharField(max_length=TIME_ZONE_MAX_LENGTH, blank=True, default="")
     additional_klimapunkte = models.FloatField(default=0)
     show_tour_banner = models.BooleanField(default=True)
 
@@ -49,8 +61,7 @@ class UserErweitert(models.Model):
 # Wichtig: Immer auch ein Level ab 0 Punkten haben, sonst kommt es zu Fehlern
 class Level(models.Model):
     klimapunkte = models.IntegerField()
-    description = models.CharField(max_length=100)
-    description_en = models.CharField(max_length=100)
+    description = models.CharField(max_length=100)  # translated (see translation.py)
 
     def __str__(self):
         return f"{self.description}"

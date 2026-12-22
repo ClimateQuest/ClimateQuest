@@ -1,0 +1,18 @@
+{% load i18n %}
+{# One field of a wizard step: text, rich text (Quill), select, checkbox or any other Django widget. #}
+{% if field.widget_type == "checkbox" %}
+    <label class="custom-checkbox" for="{{ field.id_for_label }}">
+        {{ field }}
+        <span class="checkmark"></span>
+        <span class="label-text">{{ field.label }}</span>
+    </label>
+{% elif field.field.rich_text %}
+    <span class="field-label" id="{{ field.auto_id }}-label">{{ field.label }}</span>
+    <div class="quill-editor content_editor" aria-labelledby="{{ field.auto_id }}-label">{{ field.value|default:""|safe_html }}</div>
+    {{ field }}
+{% else %}
+    {{ field.label_tag }}
+    {{ field }}
+{% endif %}
+{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+{% for error in field.errors %}<p class="error-message">{{ error }}</p>{% endfor %}

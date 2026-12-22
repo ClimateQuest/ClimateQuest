@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="de">
+{% load i18n %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ TEXT_DIRECTION }}">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>Offline – Keine Internetverbindung</title>
+    <title>{% translate "Offline – Keine Internetverbindung" %}</title>
     <meta name="color-scheme" content="light dark"/>
     <link rel="icon" href="/icons/favicon.ico"/>
     <style nonce="{{ request.csp_style_nonce }}">
@@ -195,25 +196,24 @@
 <main class="card" role="main" aria-labelledby="offline-title">
     <div class="header">
         <div>
-            <h1 id="offline-title">Du bist offline</h1>
-            <p>Es besteht aktuell keine Verbindung zu unserem Server. Prüfe deine Verbindung und versuche es erneut.</p>
+            <h1 id="offline-title">{% translate "Du bist offline" %}</h1>
+            <p>{% translate "Es besteht aktuell keine Verbindung zu unserem Server. Prüfe deine Verbindung und versuche es erneut." %}</p>
         </div>
     </div>
 
     <div class="actions">
-        <button id="retry" class="btn btn-primary" type="button">Erneut probieren</button>
-        <button id="diagnose" class="btn btn-secondary" type="button" aria-describedby="diag-help">Netzwerkdiagnose
-        </button>
-        <span id="diag-help" class="sr-only">Öffnet die System-Netzwerkeinstellungen</span>
+        <button id="retry" class="btn btn-primary" type="button">{% translate "Erneut probieren" %}</button>
+        <button id="diagnose" class="btn btn-secondary" type="button" aria-describedby="diag-help">{% translate "Netzwerkdiagnose" %}</button>
+        <span id="diag-help" class="sr-only">{% translate "Öffnet die System-Netzwerkeinstellungen" %}</span>
     </div>
 
     <div class="status" aria-live="polite">
         <span class="dot"></span>
-        <span id="net-state">Verbindung wird geprüft …</span>
+        <span id="net-state">{% translate "Verbindung wird geprüft …" %}</span>
     </div>
 
     <footer>
-        <span>Diese Seite wird angezeigt, wenn keine Verbindung zu unserem Server besteht.</span>
+        <span>{% translate "Diese Seite wird angezeigt, wenn keine Verbindung zu unserem Server besteht." %}</span>
     </footer>
 </main>
 
@@ -224,7 +224,7 @@
     async function checkOnline() {
         // Schneller Check, dann „echter“ Ping für Zuverlässigkeit
         const basic = navigator.onLine;
-        stateEl.textContent = basic ? 'Online-Status wird bestätigt …' : 'Du bist offline';
+        stateEl.textContent = basic ? '{{ _("Online-Status wird bestätigt …")|escapejs }}' : '{{ _("Du bist offline")|escapejs }}';
         if (!basic) return false;
 
         try {
@@ -244,7 +244,7 @@
         if (ok) {
             location.reload();
         } else {
-            stateEl.textContent = 'Noch keine Verbindung. Bitte später erneut versuchen.';
+            stateEl.textContent = '{{ _("Noch keine Verbindung. Bitte später erneut versuchen.")|escapejs }}';
         }
     }
 
@@ -258,11 +258,11 @@
 
     // Live-Updates beim Wechsel
     window.addEventListener('online', () => {
-        stateEl.textContent = 'Verbindung hergestellt. Lädt neu …';
+        stateEl.textContent = '{{ _("Verbindung hergestellt. Lädt neu …")|escapejs }}';
         tryReload();
     });
     window.addEventListener('offline', () => {
-        stateEl.textContent = 'Du bist offline';
+        stateEl.textContent = '{{ _("Du bist offline")|escapejs }}';
     });
 </script>
 </body>

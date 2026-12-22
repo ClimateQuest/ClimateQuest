@@ -17,8 +17,10 @@
         {% endfor %}
     {% endif %}
 
-    {% if request.LANGUAGE_CODE == "en" %}<p>ClimateQuest cooperations are currently only available in German. Thank you
-        for your forgiveness</p>{% endif %}
+    {% if LANGUAGE_CODE != cooperation_language.code %}
+        <p>{% blocktranslate trimmed with language=cooperation_language.label %}Kooperationen mit ClimateQuest sind derzeit
+            nur auf {{ language }} verfügbar. Danke für dein Verständnis!{% endblocktranslate %}</p>
+    {% endif %}
 
 
     <style nonce="{{ request.csp_style_nonce }}">

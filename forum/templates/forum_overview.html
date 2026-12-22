@@ -16,8 +16,6 @@
             <p class="{{ message.level_tag }}-message">{{ message|safe_html }}</p>
         {% endfor %}
     {% endif %}
-    {% if request.LANGUAGE_CODE == "en" %}
-        <p>The forum is currently only available in German. Thanks for your understanding!</p>{% endif %}
     <a href="{% url 'add_forum_post' %}" class="redirect-link">
         <span>{% trans "Beitrag hinzufügen" %}</span>
         <span class="redirect-link-icon">→</span>
@@ -32,20 +30,16 @@
 
         <label for="order_by">{% trans "Sortieren nach:" %}</label>
         <select name="order_by" id="order_by" required>
-            <option value="Titel" selected>{% trans "Titel" %}</option>
-            <option value="Ersteller">{% trans "Ersteller" %}</option>
-            <option value="Erstellt am">{% trans "Erstellt am" %}</option>
-            {% if user.is_authenticated %}
-                <option value="von mir erstellte Posts">{% trans "von mir erstellte Posts" %}</option>
-                <option value="von mir beantwortete Posts">{% trans "von mir beantwortete Posts" %}</option>
-            {% endif %}
+            {% for value, label in order_options.items %}
+                <option value="{{ value }}"{% if value == ordered_by %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
         </select>
 
         <label for="category">{% trans "Kategorie:" %}</label>
-        <select name="category" id="category" required>
-            <option value="Alle" selected>{% trans "Alle" %}</option>
-            {% for category in all_categories %}
-                <option value="{{ category.title }}">{{ category.title }}</option>
+        <select name="category" id="category">
+            <option value="">{% trans "Alle" %}</option>
+            {% for option in all_categories %}
+                <option value="{{ option.pk }}"{% if option == category %} selected{% endif %}>{{ option.title }}</option>
             {% endfor %}
         </select>
 
@@ -66,12 +60,12 @@
             }
         });
     </script>
-    <p>{% blocktrans with ordered=ordered_by %}Sortiert nach: {{ ordered }}{% endblocktrans %}</p>
+    <p>{% blocktrans with ordered=ordered_by_label %}Sortiert nach: {{ ordered }}{% endblocktrans %}</p>
     {% if search_keyword %}
         <p>{% blocktrans with keyword=search_keyword %}Suchwort: {{ keyword }}{% endblocktrans %}</p>
     {% endif %}
-    <p>{% blocktrans with cat=category %}Kategorie: {{ cat }}{% endblocktrans %}</p>
-    <p>{% blocktrans with count=forum_posts.count %}{{ count }} Suchergebnisse{% endblocktrans %}</p>
+    <p>{% if category %}{% blocktrans with cat=category.title %}Kategorie: {{ cat }}{% endblocktrans %}{% else %}{% blocktrans with cat=_("Alle") %}Kategorie: {{ cat }}{% endblocktrans %}{% endif %}</p>
+    <p>{% blocktranslate count count=forum_posts.count %}{{ count }} Suchergebnis{% plural %}{{ count }} Suchergebnisse{% endblocktranslate %}</p>
 
     {% if request.user.is_authenticated %}
         <details>
@@ -88,7 +82,7 @@
             <section
                     class="event-card{% if request.user == post.creator %} event-card-creator{% elif post|request_user_has_answered_post:request.user %} event-card-participant{% endif %}">
                 <div class="event-main">
-                    <h2 class="event-title">{{ post.title }}</h2>
+                    <h2 class="event-title" lang="{{ post|shown_language:'title' }}">{{ post.title }}</h2>
                     <p>{% blocktrans with cat=post.category.title %}Kategorie: {{ cat }}{% endblocktrans %}</p>
                     {% if ordered_by == 'Erstellt am' %}
                         <p><strong>{% trans "Erstellt am:" %}</strong> <span class="event-date"

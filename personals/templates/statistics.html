@@ -153,7 +153,7 @@
             totalDiv.className = 'metric';
             totalDiv.innerHTML = `
     <p class="metric-label">{% trans 'Gesamt' %}</p>
-    <p class="metric-value">{% if request.LANGUAGE_CODE == "de" %}${total.toLocaleString('de-DE')}{% else %}${total.toLocaleString('en-US')}{% endif %}</p>
+    <p class="metric-value">${cqLocale.formatNumber(total)}</p>
   `;
             el.appendChild(totalDiv);
 
@@ -166,7 +166,7 @@
                 d.innerHTML = `
       <p class="metric-label">${cat.name}</p>
       <p class="metric-value-cat">
-            {% if request.LANGUAGE_CODE == "de" %}${sum.toLocaleString('de-DE')}{% else %}${sum.toLocaleString('en-US')}{% endif %}
+            ${cqLocale.formatNumber(sum)}
         <span class="metric-pct">${pct}%</span>
       </p>
     `;
@@ -192,9 +192,9 @@
 
             new Chart(document.getElementById('klimaChart'), {
                 type: 'bar',
-                data: {labels: RAW.labels, datasets},
+                data: {labels: RAW.labels.map((isoDate) => cqLocale.formatDate(isoDate)), datasets},
                 options: {
-                    locale: {% if request.LANGUAGE_CODE == "de" %}'de-DE'{% else %}'en-US'{% endif %},
+                    locale: cqLocale.language,
                     responsive: true,
                     maintainAspectRatio: false,
                     interaction: {
@@ -210,8 +210,8 @@
                             bodyColor: '#c0c0c0',
                             padding: 10,
                             callbacks: {
-                                label: (item) => ` ${item.dataset.label}: {% if request.LANGUAGE_CODE == "de" %}${item.parsed.y.toLocaleString('de-DE')}{% else %}${item.parsed.y.toLocaleString('en-US')}{% endif %} Pkt.`,
-                                footer: (items) => 'Summe: ' + items.reduce((a, i) => a + i.parsed.y, 0).toLocaleString('{% if request.LANGUAGE_CODE == "de" %}de-DE{% else %}en-US{% endif %}') + ' Pkt.',
+                                label: (item) => ' ' + interpolate('{{ _("%(category)s: %(points)s Pkt.")|escapejs }}', {category: item.dataset.label, points: cqLocale.formatNumber(item.parsed.y)}, true),
+                                footer: (items) => interpolate('{{ _("Summe: %(points)s Pkt.")|escapejs }}', {points: cqLocale.formatNumber(items.reduce((a, i) => a + i.parsed.y, 0))}, true),
                             }
                         }
                     },

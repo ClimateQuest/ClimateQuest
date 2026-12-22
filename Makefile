@@ -3,7 +3,7 @@
 PYTHON ?= python
 
 # Third-party apps (e.g. webpush) may ship model changes without migrations; only our own apps are checked.
-PROJECT_APPS = aktionen artikel community core events family forum hall_of_fame home pages personals petitions users
+PROJECT_APPS = aktionen artikel community core events family forum hall_of_fame home newsletter pages personals petitions users
 
 .PHONY: test test-sqlite test-postgres lint format migrations-check
 

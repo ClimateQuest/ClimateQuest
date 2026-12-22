@@ -158,9 +158,78 @@ make lint      # ruff check + ruff format --check
 make format    # Code automatisch formatieren
 ```
 
-Übersetzungen (`gettext` muss installiert sein): nach Änderungen an Texten in jedem App-Verzeichnis
-`django-admin makemessages -a` ausführen, die `.po`-Dateien ergänzen und danach `python manage.py compilemessages`.
+Übersetzungen (`gettext` muss installiert sein): nach Änderungen an Texten im Projektverzeichnis
+`python manage.py makemessages -a` und `python manage.py makemessages -d djangojs -a` ausführen, die `.po`-Dateien
+ergänzen (z. B. mit `/translate-django-i18n`) und danach `python manage.py compilemessages`.
 Die Tests schlagen fehl, wenn Einträge leer, `fuzzy`, veraltet oder nicht kompiliert sind.
+
+## Mehrsprachigkeit
+
+Alle Sprachen kommen aus `LANGUAGES` in `ClimateQuest/base_settings.py`; Quelltexte sind Deutsch. Inhalte
+(Artikel, Petitionen, Events, Newsletter, Forum, Kategorien, Aktionen, Level, Benachrichtigungen) werden mit
+django-modeltranslation pro Sprache gespeichert (`feld_<sprache>`). Fehlt ein Text, wird er in dieser Reihenfolge
+gesucht: aktive Sprache → `FALLBACK_LANGUAGE_CODE` (`en`) → alle weiteren Sprachen; die Seite zeigt dann einen
+Hinweis. Rechts-nach-links-Sprachen (z. B. `ar`, `he`) bekommen automatisch `dir="rtl"`.
+
+Eine neue Sprache hinzufügen:
+
+1. Eintrag in `LANGUAGES` ergänzen, z. B. `("fr", "Français")`.
+2. `python manage.py makemigrations` (legt die Spalten `*_fr` an) und `python manage.py migrate`.
+3. `python manage.py makemessages -a`, `python manage.py makemessages -d djangojs -a`, Texte übersetzen
+   (`/translate-django-i18n`), `python manage.py compilemessages`.
+
+Sonst ist keine Code-Änderung nötig: Sprachwahl, Wizard-Schritte, URL-Präfixe, Fallback und Zahlen-/Datumsformate
+richten sich nach `LANGUAGES`.
+
+Zeitzonen: Zeiten werden in UTC gespeichert und in der Zeitzone der Person angezeigt (Profil-Einstellung, sonst vom
+Browser erkannt und im Cookie `cq_time_zone` gemerkt, sonst `TIME_ZONE`). E-Mails nutzen Sprache und Zeitzone der
+Empfänger:innen.
+
+## iOS-App: Push-Token registrieren
+
+Nach dem Login schickt die Seite der App die Nachricht `logged-in`
+(`window.webkit.messageHandlers["logged-in"]`) mit `user_id` und einem signierten `registration_token`
+(30 Tage gültig, ungültig nach Passwortänderung). Die App muss den Token speichern und bei der Registrierung
+mitsenden:
+
+```http
+POST /personals/api/devices/ios/register/
+Content-Type: application/json
+
+{"apns_token": "...", "registration_token": "...", "bundle_id": "...", "app_version": "...", "user_id": 42}
+```
+
+`user_id` ist optional, muss aber zum Token passen. Ohne gültigen Token antwortet der Server mit `403`; dann den
+Nutzer erneut anmelden lassen, um einen frischen Token zu bekommen. Die Session-Cookies werden hier bewusst nicht
+ausgewertet.
+
+## Deployment der Mehrsprachigkeits-Migrationen
+
+Die Migrationen kopieren bestehende Texte in die Sprachspalten (`RunPython`, umkehrbar). Die alten Spalten bleiben
+erhalten, es geht also nichts verloren. Trotzdem vorher sichern:
+
+```bash
+pg_dump --format=custom --file=climatequest-vor-i18n.dump climatequest
+```
+
+```bash
+python manage.py migrate
+python manage.py compilemessages
+python manage.py collectstatic --noinput
+```
+
+Rollback: auf die Migrationen vor der Umstellung zurückgehen (die Rückwärts-Migrationen schreiben die Texte in die
+alten Spalten zurück) und danach den alten Code ausrollen:
+
+```bash
+python manage.py migrate aktionen 0017 && python manage.py migrate artikel 0012 && python manage.py migrate events 0003 && python manage.py migrate forum 0004 && python manage.py migrate hall_of_fame 0005 && python manage.py migrate home 0007 && python manage.py migrate newsletter 0002 && python manage.py migrate personals 0017 && python manage.py migrate petitions 0027
+```
+
+Schlägt der Rollback fehl, die Sicherung zurückspielen:
+
+```bash
+pg_restore --clean --if-exists --dbname=climatequest climatequest-vor-i18n.dump
+```
 
 Einstellungen: `ClimateQuest.settings` (Entwicklung), `ClimateQuest.settingsprod` (Produktion, Geheimnisse aus
 Umgebungsvariablen/`.env`), `ClimateQuest.settingstest` (Tests).

@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
@@ -6,12 +7,13 @@ from django.db.models import Count, F, Sum
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 
 from aktionen.models import Aktion
 from artikel.models import Artikel
 from community.models import Community
 from core.all_messages import all_messages
+from core.i18n import posted_translations
 from events.models import Event
 from family.models import Family
 from home.models import Benachrichtigung
@@ -70,8 +72,8 @@ def dashboard(request):
     user = request.user
     klimapunkte = get_all_klimapunkte_from_user(user)
     weekly_goal, weekly_klimapunkte, weekly_goal_progress_percent = get_weekly_goal_from_user(user)
-    perfect_week_progress_de, perfect_week_progress_en = get_perfect_week_progress(user, timezone.localdate())
-    perfect_week = weekly_goal_progress_percent >= PERFECT_WEEK_PERCENT and all(perfect_week_progress_de.values())
+    perfect_week_progress = get_perfect_week_progress(user, timezone.localdate())
+    perfect_week = weekly_goal_progress_percent >= PERFECT_WEEK_PERCENT and all(perfect_week_progress.values())
 
     return render(
         request,
@@ -81,8 +83,7 @@ def dashboard(request):
             "weekly_goal_progress_percent": weekly_goal_progress_percent,
             "weekly_klimapunkte": weekly_klimapunkte,
             "streak": get_streak_from_user(user),
-            "perfect_week_progress_de": perfect_week_progress_de,
-            "perfect_week_progress_en": perfect_week_progress_en,
+            "perfect_week_progress": perfect_week_progress,
             "perfect_week": perfect_week,
             "klimapunkte": klimapunkte,
             "level": get_level(user, klimapunkte)["current_level"],
@@ -119,14 +120,13 @@ def admin(request):
     if request.method == "POST":
         receiver = request.POST.get("receiver")
         name = request.POST.get("name")
-        msg_de = request.POST.get("msg_de")
-        msg_en = request.POST.get("msg_en")
+        texts = posted_translations(request.POST, "msg")
         url = request.POST.get("url") or reverse("dashboard")
 
-        if not receiver or not name or not msg_de or not msg_en:
+        if not receiver or not name or not texts:
             messages.error(request, all_messages["missing_required_inputs"])
             return redirect("admin")
-        if len(msg_de) > MAX_NOTIFICATION_LENGTH or len(msg_en) > MAX_NOTIFICATION_LENGTH:
+        if any(len(text) > MAX_NOTIFICATION_LENGTH for text in texts.values()):
             messages.error(request, all_messages["too_long_input"])
             return redirect("admin")
 
@@ -135,7 +135,7 @@ def admin(request):
             messages.error(request, all_messages[error_key])
             return redirect("admin")
         for receiving_user in receivers:
-            create_notification(request, msg_de, msg_en, receiving_user, url)
+            create_notification(request, texts, receiving_user, url)
         messages.success(request, all_messages["admin__successfully_sent_notification"])
 
     return render(request, "admin.html")
@@ -179,7 +179,9 @@ def impressum(request):
 
 
 def companies_and_schools(request):
-    return render(request, "./companies_and_schools.html")
+    language = translation.get_language_info(settings.COOPERATIONS_LANGUAGE_CODE)
+    cooperation_language = {"code": language["code"], "label": language["name_translated"]}
+    return render(request, "./companies_and_schools.html", {"cooperation_language": cooperation_language})
 
 
 def support(request):

@@ -57,10 +57,13 @@ def test_language_helpers():
     assert lm.get_language_code_from_path("/fr/x") is None
     assert lm.strip_language_prefix("/de/x/", "de") == "/x/"
     assert lm.strip_language_prefix("/de", "de") == "/"
-    assert lm.parse_accept_language_header("en;q=0.5, de;q=0.9, 12, ") == [("de", 0.9), ("en", 0.5)]
-    assert lm.parse_accept_language_entry("!!!") is None
+    assert lm.resolve_browser_language_code("en;q=0.5, de;q=0.9") == "de"
+    assert lm.resolve_browser_language_code("de-AT, en;q=0.1") == "de"  # regional variants use the base language
     assert lm.resolve_browser_language_code("fr,de;q=0.5") == "de"
+    assert lm.resolve_browser_language_code("fr, *") == "en"
     assert lm.resolve_browser_language_code("fr") == "en"
+    assert lm.supported_variant("EN-gb") == "en"
+    assert lm.supported_variant(None) is None
 
 
 def test_resolve_user_language_fallbacks(db, caplog):

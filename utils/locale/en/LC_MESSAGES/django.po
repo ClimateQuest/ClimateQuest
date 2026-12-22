@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 16:10+0100\n"
+"POT-Creation-Date: 2026-12-21 15:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,113 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: utils/functions.py:195
+#: utils/action_feedback.py:19
+#, python-brace-format
+msgid ""
+"Du hast eine neue Aktion vom Typen {name} erstellt und bist so ins Level "
+"{level} aufgestiegen."
+msgstr "You created a new {name} action and reached the level {level}."
+
+#: utils/action_feedback.py:20
+#, python-brace-format
+msgid ""
+"Du hast eine Aktion vom Typen {name} bearbeitet und bist so ins Level "
+"{level} aufgestiegen."
+msgstr "You edited a {name} action and reached the level {level}."
+
+#: utils/action_feedback.py:24
+#, python-brace-format
+msgid ""
+"Du hast eine Aktion vom Typen {name} bearbeitet, dadurch Klimapunkte "
+"verloren und bist so ins Level {level} abgestiegen."
+msgstr ""
+"You edited a {name} action, lost climate points and dropped to the level "
+"{level}."
+
+#: utils/action_feedback.py:28
+#, python-brace-format
+msgid ""
+"Du hast eine Aktion vom Typen {name} gelöscht, dadurch Klimapunkte verloren "
+"und bist so ins Level {level} abgestiegen."
+msgstr ""
+"You deleted a {name} action, lost climate points and dropped to the level "
+"{level}."
+
+#: utils/action_feedback.py:33
+#, python-brace-format
+msgid ""
+"Du hast eine neue Aktion vom Typen {name} erstellt und so deine Streak "
+"verlängert."
+msgstr "You created a new {name} action and extended your streak."
+
+#: utils/action_feedback.py:34
+#, python-brace-format
+msgid ""
+"Du hast eine Aktion vom Typen {name} bearbeitet und so deine Streak "
+"verlängert."
+msgstr "You edited a {name} action and extended your streak."
+
+#: utils/action_feedback.py:37
+#, python-brace-format
+msgid ""
+"Du hast eine Aktion vom Typen {name} bearbeitet und so deine Streak verkürzt."
+msgstr "You edited a {name} action and shortened your streak."
+
+#: utils/action_feedback.py:38
+#, python-brace-format
+msgid ""
+"Du hast eine Aktion vom Typen {name} gelöscht und so deine Streak verkürzt."
+msgstr "You deleted a {name} action and shortened your streak."
+
+#: utils/functions.py:79
+#, python-format
+msgid ""
+"<p>Du erhältst diese E-Mail, weil du <i>Benachrichtigungen auch per E-Mail "
+"erhalten</i> aktiviert hast. <a href=\"%(url)s\">Hier abmelden</a>.</p>"
+msgstr ""
+"<p>You are receiving this email because you turned on <i>Also receive "
+"notifications by email</i>. <a href=\"%(url)s\">Unsubscribe here</a>.</p>"
+
+#: utils/functions.py:83
+#, python-format
+msgid ""
+"<p>Du erhältst diese E-Mail, weil du den Newsletter bestellt hast. <a "
+"href=\"%(url)s\">Hier abmelden</a>.</p>"
+msgstr ""
+"<p>You are receiving this email because you subscribed to the newsletter. <a "
+"href=\"%(url)s\">Unsubscribe here</a>.</p>"
+
+#: utils/functions.py:86
+#, python-format
+msgid ""
+"<p><a href=\"%(imprint_url)s\">Impressum</a> • <a "
+"href=\"%(privacy_url)s\">Datenschutz</a></p>"
+msgstr ""
+"<p><a href=\"%(imprint_url)s\">Legal notice</a> • <a "
+"href=\"%(privacy_url)s\">Privacy policy</a></p>"
+
+#: utils/functions.py:88
+msgid "Neue Benachrichtigung"
+msgstr "New notification"
+
+#: utils/functions.py:89
+msgid "Neuer Newsletter"
+msgstr "New newsletter"
+
+#: utils/functions.py:91
+msgid ""
+"Beim Erstellen einer Benachrichtigung ist beim Versenden der E-Mail ein "
+"Fehler aufgetreten. Die Benachrichtigung kann nur in dem "
+"Benachrichtigungsteil hier auf der Webseite gefunden werden!"
+msgstr ""
+"An error occurred while sending the email for a notification. You can only "
+"find the notification in the notifications section here on the website!"
+
+#: utils/functions.py:149
+msgid "Fehler beim E-Mail-Versand"
+msgstr "Error sending email"
+
+#: utils/functions.py:238
 #, python-format
 msgid ""
 "Du hast das höchste Level bereits erreicht: %(level)s <span "
@@ -26,27 +132,33 @@ msgstr ""
 "You have already reached the highest level: %(level)s <span "
 "class=\"emoji\">&#x1F973;</span>"
 
-#: utils/periods.py:16
+#: utils/functions.py:516
+msgid ""
+"Beim Erstellen einer Benachrichtigung an das Gerät ist ein Fehler "
+"aufgetreten."
+msgstr "An error occurred while sending a notification to your device."
+
+#: utils/periods.py:17
 msgid "Gesamt"
 msgstr "Total"
 
-#: utils/periods.py:17
+#: utils/periods.py:18
 msgid "Heute"
 msgstr "Today"
 
-#: utils/periods.py:18
+#: utils/periods.py:19
 msgid "Sieben Tage"
 msgstr "Seven days"
 
-#: utils/periods.py:19
+#: utils/periods.py:20
 msgid "Dreißig Tage"
 msgstr "Thirty days"
 
-#: utils/periods.py:20
+#: utils/periods.py:21
 msgid "Dreihundertfünfundsechzig Tage"
 msgstr "Three hundred sixty-five days"
 
-#: utils/periods.py:70
+#: utils/periods.py:72
 #, python-format
 msgid "%(start)s bis %(end)s"
 msgstr "%(start)s to %(end)s"
