@@ -139,8 +139,14 @@ function addCookieBanner() {
     });
 }
 
+// Consent is only valid for 6 months; after that the banner asks again.
+const CONSENT_MAX_AGE_MS = 183 * 24 * 60 * 60 * 1000;
+
 function setConsent(consent) {
     localStorage.setItem('cookieConsent', JSON.stringify(consent));
+    if (!localStorage.getItem('cookieConsentSavedAt')) {
+        localStorage.setItem('cookieConsentSavedAt', String(Date.now()));
+    }
     ['cookie-banner', 'cookie-overlay'].forEach(id => document.getElementById(id)?.remove());
     document.body.classList.remove('blocked');
     handleCookieBlocks(consent);
@@ -197,6 +203,15 @@ function handleCookieBlocks(consentState) {
 function storedConsent() {
     try {
         const consent = JSON.parse(localStorage.getItem('cookieConsent'));
+        const savedAt = Number(localStorage.getItem('cookieConsentSavedAt'));
+        // Consent saved before the date was recorded starts its 6 months now.
+        if (consent && !savedAt) {
+            localStorage.setItem('cookieConsentSavedAt', String(Date.now()));
+        } else if (savedAt && Date.now() - savedAt > CONSENT_MAX_AGE_MS) {
+            localStorage.removeItem('cookieConsent');
+            localStorage.removeItem('cookieConsentSavedAt');
+            return null;
+        }
         return consent && Object.keys(cookieCategories).every(key => key in consent) ? consent : null;
     } catch (e) {
         return null;
@@ -218,6 +233,7 @@ function openCookieSettings() {
         return;
     }
     localStorage.removeItem('cookieConsent');
+    localStorage.removeItem('cookieConsentSavedAt');
     addCookieBanner();
 }
 

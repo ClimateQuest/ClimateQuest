@@ -46,12 +46,6 @@ are escaped in notifications, the newsletter view checks `is_staff`).
   written from the code; the legal assessment (especially § 25 Abs. 2 Nr. 2 TDDDG for the service worker and
   `messages` cookie, the third-country statement for Mozilla, Art. 6 Abs. 1 lit. c for the consent record) needs
   review by a lawyer or data protection officer. <!-- needs legal sign-off -->
-- personals/adapters.py `_build_username` - sign-in with Google/Apple makes the real name the public username
-  (privacy by default, Art. 25 DSGVO). Documented in the policy (4.4); consider a random or chosen username instead.
-  <!-- needs product decision -->
-- The privacy policy mentions YouTube (sections 3 and "Übermittlung in Drittländer"), but nothing is embedded: the
-  only YouTube reference is a plain link (pages/templates/aknachhaltigkeit.html) and `clean_html` strips iframes.
-  <!-- remove the mention after legal review -->
 - The consent stored in localStorage never expires; supervisory authorities expect asking again after a reasonable
   time (often 6-12 months). <!-- needs product decision -->
 
