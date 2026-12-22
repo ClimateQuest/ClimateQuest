@@ -92,8 +92,10 @@
     <br>
     <p>{% blocktrans with rank=worldwide_ranking_rank %}Du bist auf Platz <strong>#{{ rank }}</strong> im worldwide
         ranking{% endblocktrans %}</p>
-    <p>{% blocktranslate trimmed count entries=hall_of_fame_entries %}Du hast <strong>{{ entries }}</strong> Eintrag in der Hall
-        of Fame{% plural %}Du hast <strong>{{ entries }}</strong> Einträge in der Hall of Fame{% endblocktranslate %}</p>
+    <p>{% blocktranslate trimmed count entries=hall_of_fame_entries %}Du hast <strong>{{ entries }}</strong> Eintrag in
+        der Hall
+        of Fame{% plural %}Du hast <strong>{{ entries }}</strong> Einträge in der Hall of Fame{% endblocktranslate %}
+    </p>
     <hr>
 
 
@@ -446,10 +448,29 @@
     <hr>
 
     <h2>{% trans "Freunde einladen" %}</h2>
-    <p>{% blocktrans %}Lade Freunde zu ClimateQuest ein: Für jeden Freund, der sich über deinen persönlichen Link registriert, erhältst du {{ referral_bonus }} Klimapunkte.{% endblocktrans %}</p>
+    <p>{% blocktrans %}Lade Freunde zu ClimateQuest ein: Für jeden Freund, der sich über deinen persönlichen Link
+        registriert, erhältst du {{ referral_bonus }} Klimapunkte.{% endblocktrans %}</p>
     <p><input type="text" id="invite-link" value="{{ invite_url }}" readonly size="40"
-              aria-label="{% trans 'Dein persönlicher Einladungslink' %}"></p>
-    <hr>
+              aria-label="{% trans 'Dein persönlicher Einladungslink' %}">
+        <button type="button" class="btn" id="copy-invite-link" aria-live="polite">{% trans "Link kopieren" %}</button>
+    </p>
+    <script nonce="{{ request.csp_script_nonce }}">
+        document.getElementById('copy-invite-link').addEventListener('click', (event) => {
+            const button = event.currentTarget;
+            const input = document.getElementById('invite-link');
+            const showResult = (text) => {
+                button.textContent = text;
+                setTimeout(() => button.textContent = "{% trans 'Link kopieren' %}", 1000);
+            };
+
+            navigator.clipboard.writeText(input.value)
+                .then(() => showResult("{% trans 'Link kopiert' %}"))
+                .catch(() => {
+                    input.select();
+                    showResult("{% trans 'Kopieren fehlgeschlagen' %}");
+                });
+        });
+    </script>
 
     <h2>{% trans "Level" %}</h2>
     <p data-tg-order="0"
