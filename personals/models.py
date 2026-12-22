@@ -37,6 +37,8 @@ class UserErweitert(models.Model):
     time_zone = models.CharField(max_length=TIME_ZONE_MAX_LENGTH, blank=True, default="")
     additional_klimapunkte = models.FloatField(default=0)
     show_tour_banner = models.BooleanField(default=True)
+    # The user whose invitation link this user registered with (who received the referral bonus).
+    referred_by = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL, related_name="referrals")
 
     @property
     def given_credits(self):

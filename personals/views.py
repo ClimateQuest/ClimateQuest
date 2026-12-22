@@ -46,6 +46,7 @@ from utils.functions import (
 from utils.groups import escaped
 
 from .models import IOSDevice
+from .referrals import remember_referral, reward_referrer
 from .tokens import email_verification_token
 
 logger = logging.getLogger(__name__)
@@ -136,6 +137,7 @@ def recaptcha_passed(token):
 
 def register_view(request):
     if request.method != "POST":
+        remember_referral(request)
         return render(request, "./register.html")
 
     recaptcha_token = request.POST.get("recaptchaToken")
@@ -438,13 +440,14 @@ def reset_password(request):
 
 
 def actions_after_registration(request, user):
-    """Put a new user into the worldwide ranking and create the extended profile."""
+    """Put a new user into the worldwide ranking, create the extended profile and reward the inviting user."""
     worldwide = Family.objects.filter(name=WORLDWIDE_RANKING_NAME).first()
     if worldwide is None:
         create_internal_error(request, f'Family "{WORLDWIDE_RANKING_NAME}" existiert nicht')
     else:
         worldwide.members.add(user)
     UserErweitert.objects.create(user=user, lang=getattr(request, "LANGUAGE_CODE", settings.LANGUAGE_CODE))
+    reward_referrer(request, user)
 
 
 def check_username(request):
@@ -558,7 +561,7 @@ def statistics_view(request):
     rows = (
         Aktion.objects.filter(user=request.user, date__gte=since)
         .values("date", "aktion__category_id")
-        .annotate(points=Sum(F("quantity") * F("aktion__klimapunkte")))
+        .annotate(points=Sum(F("quantity") * F("aktion__klimapunkte") * F("multiplier")))
         .order_by("date")
     )
     categories = list(Category.objects.order_by("pk"))

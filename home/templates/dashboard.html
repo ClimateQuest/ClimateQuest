@@ -430,6 +430,8 @@
     </div>
     <hr>
 
+    {% include "bonus_event_banner.html" %}
+
     <h2>{% trans "Klimapunkte" %}</h2>
     <p data-tg-order="0"
        data-tg-tour="{% trans 'Die <b>Klimapunkte</b> geben an, wie viele Klimapunkte du insgesamt bereits gesammelt hast.' %}">
@@ -440,6 +442,12 @@
         <span>{% trans "Zu den Klimapunkten" %}</span>
         <span class="redirect-link-icon">→</span>
     </a>
+    <hr>
+
+    <h2>{% trans "Freunde einladen" %}</h2>
+    <p>{% blocktrans %}Lade Freunde zu ClimateQuest ein: Für jeden Freund, der sich über deinen persönlichen Link registriert, erhältst du {{ referral_bonus }} Klimapunkte.{% endblocktrans %}</p>
+    <p><input type="text" id="invite-link" value="{{ invite_url }}" readonly size="40"
+              aria-label="{% trans 'Dein persönlicher Einladungslink' %}"></p>
     <hr>
 
     <h2>{% trans "Level" %}</h2>

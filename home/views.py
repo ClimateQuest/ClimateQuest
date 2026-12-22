@@ -9,7 +9,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone, translation
 
-from aktionen.models import Aktion
+from aktionen.models import Aktion, BonusEvent
 from artikel.models import Artikel
 from community.models import Community
 from core.all_messages import all_messages
@@ -18,6 +18,7 @@ from events.models import Event
 from family.models import Family
 from home.models import Benachrichtigung
 from personals.models import TreeCodes, UserErweitert
+from personals.referrals import REFERRAL_BONUS_KLIMAPUNKTE, referral_path
 from utils.functions import (
     KLIMAPUNKTE_PER_LIKE,
     create_notification,
@@ -40,7 +41,9 @@ HOME_STATISTICS_CACHE_SECONDS = 10 * 60
 
 def total_klimapunkte_of_all_users():
     """Climate points of all actions, plus the bonus points and article likes of every user."""
-    from_actions = Aktion.objects.aggregate(total=Sum(F("quantity") * F("aktion__klimapunkte")))["total"] or 0
+    from_actions = (
+        Aktion.objects.aggregate(total=Sum(F("quantity") * F("aktion__klimapunkte") * F("multiplier")))["total"] or 0
+    )
     bonus = UserErweitert.objects.aggregate(total=Sum("additional_klimapunkte"))["total"] or 0
     likes = Artikel.objects.aggregate(total=Count("like"))["total"]
     return from_actions + bonus + likes * KLIMAPUNKTE_PER_LIKE
@@ -89,6 +92,9 @@ def dashboard(request):
             "level": get_level(user, klimapunkte)["current_level"],
             "hall_of_fame_entries": get_hall_of_fame_entries(user),
             "worldwide_ranking_rank": get_worldwide_rank(user, klimapunkte),
+            "bonus_event": BonusEvent.current(),
+            "invite_url": request.build_absolute_uri(referral_path(user)),
+            "referral_bonus": REFERRAL_BONUS_KLIMAPUNKTE,
         },
     )
 

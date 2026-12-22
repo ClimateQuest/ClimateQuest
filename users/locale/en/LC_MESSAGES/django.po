@@ -445,3 +445,7 @@ msgstr "View details"
 #: users/templates/users_overview.html:45
 msgid "Es wurden keine User gefunden"
 msgstr "No users found"
+
+#: users/templates/action_detail.html:53
+msgid "Bonus-Event: %(factor)s-fach"
+msgstr "Bonus event: %(factor)s times"

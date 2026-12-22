@@ -10,7 +10,7 @@ from core.i18n import user_language, user_time_zone
 from utils.action_feedback import report_action_change
 from utils.functions import get_level, get_streak_from_user, parse_id
 
-from .models import Aktion, AktionenListe, TrackedActions
+from .models import Aktion, AktionenListe, BonusEvent, TrackedActions
 from .services import ActionInputError, action_catalog, action_date_invalid, validate_action_input
 
 METERS_PER_KILOMETER = 1000
@@ -47,7 +47,11 @@ def add(request):
         messages.success(request, all_messages["action_added"])
         return redirect("action_detail", aktion.id, request.user.id)
 
-    return render(request, "./add.html", {"action_catalog": action_catalog()})
+    return render(
+        request,
+        "./add.html",
+        {"action_catalog": action_catalog(), "bonus_event": BonusEvent.current()},
+    )
 
 
 def _toggle_weekly_tracking(request):

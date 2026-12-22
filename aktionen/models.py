@@ -1,4 +1,6 @@
 from django.contrib.auth.models import User
+from django.core.exceptions import ValidationError
+from django.core.validators import MinValueValidator
 from django.db import models
 from django.utils import timezone
 
@@ -46,10 +48,17 @@ class Aktion(models.Model):
     quantity = models.FloatField()
     aktion = models.ForeignKey(AktionenListe, on_delete=models.CASCADE)
     date = models.DateField(default=timezone.now)
+    # Factor of a bonus event that was running when the action was added (see ``BonusEvent``); fixed afterwards.
+    multiplier = models.FloatField(default=1.0)
+
+    def save(self, *args, **kwargs):
+        if self._state.adding and self.multiplier == 1.0:
+            self.multiplier = BonusEvent.current_multiplier()
+        super().save(*args, **kwargs)
 
     @property
     def impact(self):
-        return self.quantity * self.aktion.klimapunkte
+        return self.quantity * self.aktion.klimapunkte * self.multiplier
 
     def __str__(self):
         return f"{self.aktion.name} ({self.user})"
@@ -62,3 +71,37 @@ class TrackedActions(models.Model):
 
     def __str__(self):
         return f"{self.action.name} --> ({self.user})"
+
+
+class BonusEvent(models.Model):
+    """Time-limited bonus: every action added while the event runs earns ``multiplier`` times its climate points."""
+
+    name = models.CharField(max_length=100)
+    start = models.DateTimeField(default=timezone.now)
+    end = models.DateTimeField()
+    multiplier = models.FloatField(default=2.0, validators=[MinValueValidator(1.0)])
+
+    class Meta:
+        ordering = ["-end"]
+
+    def __str__(self):
+        return f"{self.name} (x{self.multiplier:g})"
+
+    def clean(self):
+        if self.start and self.end and self.end <= self.start:
+            raise ValidationError({"end": "The end must be after the start."})
+
+    @classmethod
+    def active(cls, now=None):
+        now = now or timezone.now()
+        return cls.objects.filter(start__lte=now, end__gt=now)
+
+    @classmethod
+    def current(cls, now=None):
+        """The running event with the highest multiplier (overlapping events do not add up), or None."""
+        return cls.active(now).order_by("-multiplier", "end").first()
+
+    @classmethod
+    def current_multiplier(cls, now=None):
+        event = cls.current(now)
+        return event.multiplier if event else 1.0

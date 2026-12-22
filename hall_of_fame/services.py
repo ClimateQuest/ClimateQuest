@@ -30,7 +30,8 @@ VEGETARIAN_ACTION_IDS = [VEGAN_ACTION_ID, 22]
 def _qualified_users_50_points(week_start: date, today: date) -> QuerySet[User]:
     return User.objects.annotate(
         weekly_klimapunkte=Sum(
-            F("aktion__aktion__klimapunkte") * F("aktion__quantity"), filter=Q(aktion__date__gte=week_start)
+            F("aktion__aktion__klimapunkte") * F("aktion__quantity") * F("aktion__multiplier"),
+            filter=Q(aktion__date__gte=week_start),
         )
     ).filter(weekly_klimapunkte__gte=MIN_WEEKLY_KLIMAPUNKTE)
 
@@ -40,7 +41,7 @@ def _qualified_users_top_5(week_start: date, today: date) -> QuerySet[User]:
     return (
         family.members.filter(aktion__date__gte=week_start)
         .annotate(
-            total_klimapunkte=Sum(F("aktion__aktion__klimapunkte") * F("aktion__quantity")),
+            total_klimapunkte=Sum(F("aktion__aktion__klimapunkte") * F("aktion__quantity") * F("aktion__multiplier")),
             rank=Window(expression=Rank(), order_by=F("total_klimapunkte").desc()),
         )
         .filter(rank__lte=TOP_RANK_LIMIT)

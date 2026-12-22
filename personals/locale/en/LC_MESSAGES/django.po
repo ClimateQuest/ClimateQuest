@@ -662,3 +662,8 @@ msgstr ""
 " Log in with it and your username <b>%(username)s</b> <a href=\"https://"
 "climate-quest.de/personals/login/\">here</a> and change your password as "
 "soon as possible under \"edit profile\" for security reasons."
+
+#: personals/referrals.py:16
+#, python-brace-format
+msgid "Dein Freund hat sich bei ClimateQuest registriert. Dafür erhältst du {points} Klimapunkte!"
+msgstr "Your friend has registered at ClimateQuest. You receive {points} climate points for it!"
