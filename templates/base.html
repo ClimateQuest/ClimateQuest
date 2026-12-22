@@ -452,7 +452,7 @@
     const quillHtmlModes = new Map();
 
     // Must mirror ALLOWED_TAGS / ALLOWED_ATTRIBUTES of clean_html (utils/functions.py).
-    const ALLOWED_HTML_TAGS = ["p", "strong", "em", "u", "ol", "ul", "li", "a", "br", "h1", "h2"];
+    const ALLOWED_HTML_TAGS = ["p", "strong", "em", "u", "ol", "ul", "li", "a", "br", "h1", "h2", "h3", "hr"];
     const ALLOWED_HTML_ATTRIBUTES = {a: ["href", "target", "rel"]};
 
     function findDisallowedHtml(html) {
