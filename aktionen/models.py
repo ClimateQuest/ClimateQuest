@@ -80,6 +80,8 @@ class BonusEvent(models.Model):
     start = models.DateTimeField(default=timezone.now)
     end = models.DateTimeField()
     multiplier = models.FloatField(default=2.0, validators=[MinValueValidator(1.0)])
+    # Announcement shown with the countdown on the dashboard, e.g. "Due to Christmas, ..." (translated).
+    text = models.TextField(blank=True)
 
     class Meta:
         ordering = ["-end"]

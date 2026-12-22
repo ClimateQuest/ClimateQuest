@@ -1,0 +1,43 @@
+{% load i18n %}{% load l10n %}
+{% if bonus_event %}
+    <section class="bonus-event-countdown" id="bonus-event-countdown" data-end="{{ bonus_event.end.isoformat }}"
+             aria-label="{{ bonus_event.name }}">
+        <h2>{{ bonus_event.name }}</h2>
+        {% if bonus_event.text %}<p>{{ bonus_event.text|linebreaksbr }}</p>{% endif %}
+        <p>{% trans "Noch verbleibende Zeit:" %}
+            <b id="bonus-event-remaining" role="timer"></b></p>
+    </section>
+    <hr>
+    <script nonce="{{ request.csp_script_nonce }}">
+        (function () {
+            const box = document.getElementById('bonus-event-countdown');
+            const output = document.getElementById('bonus-event-remaining');
+            const end = Date.parse(box.dataset.end);
+            const labels = {
+                days: "{% trans 'Tage' as t %}{{ t|escapejs }}",
+                hours: "{% trans 'Stunden' as t %}{{ t|escapejs }}",
+                minutes: "{% trans 'Minuten' as t %}{{ t|escapejs }}",
+                seconds: "{% trans 'Sekunden' as t %}{{ t|escapejs }}"
+            };
+
+            function tick() {
+                let left = Math.floor((end - Date.now()) / 1000);
+                if (left <= 0) {
+                    box.hidden = true;
+                    clearInterval(timer);
+                    return;
+                }
+                const days = Math.floor(left / 86400);
+                left %= 86400;
+                const hours = Math.floor(left / 3600);
+                left %= 3600;
+                const minutes = Math.floor(left / 60);
+                output.textContent = days + ' ' + labels.days + ', ' + hours + ' ' + labels.hours + ', '
+                    + minutes + ' ' + labels.minutes + ', ' + (left % 60) + ' ' + labels.seconds;
+            }
+
+            const timer = setInterval(tick, 1000);
+            tick();
+        })();
+    </script>
+{% endif %}

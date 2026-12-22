@@ -220,3 +220,23 @@ msgstr "Added by the ClimateQuest Tracking Service"
 #: aktionen/templates/bonus_event_banner.html:5
 msgid "<strong>%(name)s:</strong> Bis %(end)s zählt jede Aktion, die du hinzufügst, %(factor)s-fach!"
 msgstr "<strong>%(name)s:</strong> Until %(end)s, every action you add counts %(factor)s times!"
+
+#: home/templates/dashboard.html:1
+msgid "Noch verbleibende Zeit:"
+msgstr "Time remaining:"
+
+#: aktionen/templates/bonus_event_countdown.html:15
+msgid "Tage"
+msgstr "days"
+
+#: aktionen/templates/bonus_event_countdown.html:16
+msgid "Stunden"
+msgstr "hours"
+
+#: aktionen/templates/bonus_event_countdown.html:17
+msgid "Minuten"
+msgstr "minutes"
+
+#: aktionen/templates/bonus_event_countdown.html:18
+msgid "Sekunden"
+msgstr "seconds"

@@ -1,6 +1,6 @@
 from modeltranslation.translator import TranslationOptions, register
 
-from .models import AktionenListe, Category
+from .models import AktionenListe, BonusEvent, Category
 
 
 @register(AktionenListe)
@@ -11,3 +11,8 @@ class AktionenListeTranslationOptions(TranslationOptions):
 @register(Category)
 class CategoryTranslationOptions(TranslationOptions):
     fields = ("name",)
+
+
+@register(BonusEvent)
+class BonusEventTranslationOptions(TranslationOptions):
+    fields = ("text",)

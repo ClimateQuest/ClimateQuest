@@ -224,3 +224,20 @@ def test_non_integer_payload_is_rejected():
     from personals.referrals import _SALT
 
     assert referrer_from_code(signing.dumps("abc", salt=_SALT)) is None
+
+
+# ---- dashboard countdown ---------------------------------------------------------------------------
+
+
+def test_dashboard_countdown_shows_the_text_of_the_active_language(client, en_client, user, levels):
+    make_event(text_de="Wegen Weihnachten zählt alles doppelt.", text_en="Due to Christmas, everything counts twice.")
+    for c, expected in ((client, "Wegen Weihnachten"), (en_client, "Due to Christmas")):
+        c.force_login(user)
+        html = c.get("/dashboard/").content.decode()
+        assert 'id="bonus-event-countdown"' in html
+        assert expected in html
+        assert "data-end=" in html
+
+
+def test_dashboard_without_event_has_no_countdown(logged_in, levels):
+    assert "bonus-event-countdown" not in logged_in.get("/dashboard/").content.decode()
