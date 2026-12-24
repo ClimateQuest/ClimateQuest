@@ -449,7 +449,10 @@
             categoryLabel.textContent = "{% trans 'Kategorie:' %} " + categories;
 
             action_quantity_label.textContent = mengeBeschreibung + ":";
-            klimapunkte_anzeige.textContent = interpolate('{{ _("Klimapunkte pro %(unit)s: %(points)s")|escapejs }}', {unit: mengeBeschreibungSingular, points: cqLocale.formatNumber(Number(klimapunkte), {maximumFractionDigits: 4})}, true);
+            {% trans 'Klimapunkte pro {unit}: {points}' as points_per_unit %}
+            klimapunkte_anzeige.textContent = '{{ points_per_unit|escapejs }}'
+                .replace('{unit}', mengeBeschreibungSingular.trim())
+                .replace('{points}', cqLocale.formatNumber(Number(klimapunkte), {maximumFractionDigits: 4}));
             calculateImpact();
 
             if (anmerkung !== '-') {
@@ -469,7 +472,7 @@
             const impact_anzeige = document.getElementById('impact_anzeige');
 
             let klimapunkte = action_type.dataset.klimapunkte;
-            klimapunkte = validateNumber(klimapunkte);
+            klimapunkte = Number(klimapunkte);
 
             const quantityInput = document.getElementById('action_quantity');
             let quantity = quantityInput.value.trim();

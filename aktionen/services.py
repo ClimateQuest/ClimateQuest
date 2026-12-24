@@ -10,7 +10,6 @@ from django.utils import timezone
 
 from core import translated_queries
 from core.all_messages import all_messages
-from core.templatetags.klimapunkte_format import kp
 from utils.functions import QUANTITY_DECIMAL_PLACES, parse_id
 
 from .models import Aktion, AktionenListe, Category
@@ -167,7 +166,7 @@ def action_catalog() -> dict[str, dict]:
                 {
                     "id": action.id,
                     "name": action.name,
-                    "klimapunkte": kp(action.klimapunkte),
+                    "klimapunkte": action.klimapunkte,
                     "anmerkung": action.anmerkung,
                     "mengebeschreibung": action.mengeBeschreibung,
                     "mengebeschreibungsingular": action.mengeBeschreibungSingular,

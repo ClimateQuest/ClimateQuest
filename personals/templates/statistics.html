@@ -127,6 +127,8 @@
     </div>
 
     <script src="{% static 'libraries/chartjs/chart.js' %}"></script>
+    {% trans "{category}: {points} Pkt." as category_points %}
+    {% trans "Summe: {points} Pkt." as total_points %}
     <script nonce="{{ request.csp_script_nonce }}">
         const RAW = {{ chart_data|safe }};
 
@@ -210,8 +212,8 @@
                             bodyColor: '#c0c0c0',
                             padding: 10,
                             callbacks: {
-                                label: (item) => ' ' + interpolate('{{ _("%(category)s: %(points)s Pkt.")|escapejs }}', {category: item.dataset.label, points: cqLocale.formatNumber(item.parsed.y)}, true),
-                                footer: (items) => interpolate('{{ _("Summe: %(points)s Pkt.")|escapejs }}', {points: cqLocale.formatNumber(items.reduce((a, i) => a + i.parsed.y, 0))}, true),
+                                label: (item) => ' ' + '{{ category_points|escapejs }}'.replace('{points}', cqLocale.formatNumber(item.parsed.y)).replace('{category}', () => item.dataset.label),
+                                footer: (items) => '{{ total_points|escapejs }}'.replace('{points}', cqLocale.formatNumber(items.reduce((a, i) => a + i.parsed.y, 0))),
                             }
                         }
                     },

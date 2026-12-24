@@ -2,6 +2,7 @@ import datetime
 from unittest import mock
 
 import pytest
+from django.template.defaultfilters import escapejs
 from django.utils import timezone
 
 from aktionen import services
@@ -369,3 +370,21 @@ def test_model_str_and_impact(user, action_type, make_aktion):
     tracked = TrackedActions.objects.create(action=action_type, user=user)
     assert str(tracked) == "Fahrrad --> (alice)"
     assert Category.objects.count() == 1
+
+
+@pytest.mark.parametrize(
+    ("client_fixture", "expected"),
+    [("logged_in", "Klimapunkte pro {unit}: {points}"), ("en_client", "Climate points per {unit}: {points}")],
+)
+def test_add_points_per_unit_text_and_numbers_for_scripts(request, user, action_type, client_fixture, expected):
+    action_type.klimapunkte = 0.5
+    action_type.save()
+    client = request.getfixturevalue(client_fixture)
+    client.force_login(user)
+    response = client.get("/aktionen/add/")
+    html = response.content.decode()
+    # `_()` in templates doubles percent signs, so the script would not find a `%(unit)s` placeholder
+    assert "%%(" not in html
+    assert escapejs(expected) in html
+    # a number, not the localized "0,50", which `Number()` turns into NaN
+    assert response.context["action_catalog"][str(action_type.category_id)]["actions"][0]["klimapunkte"] == 0.5

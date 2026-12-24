@@ -123,9 +123,8 @@ msgid "Kategorie:"
 msgstr "Category:"
 
 #: aktionen/templates/add.html:452
-#, python-format
-msgid "Klimapunkte pro %(unit)s: %(points)s"
-msgstr "Climate points per %(unit)s: %(points)s"
+msgid "Klimapunkte pro {unit}: {points}"
+msgstr "Climate points per {unit}: {points}"
 
 #: aktionen/templates/add.html:489
 msgid "Insgesamt durch diese Aktion gewonnene Klimapunkte:"

@@ -598,14 +598,12 @@ msgid "Gesamt"
 msgstr "Total"
 
 #: personals/templates/statistics.html:213
-#, python-format
-msgid "%(category)s: %(points)s Pkt."
-msgstr "%(category)s: %(points)s pts"
+msgid "{category}: {points} Pkt."
+msgstr "{category}: {points} pts"
 
 #: personals/templates/statistics.html:214
-#, python-format
-msgid "Summe: %(points)s Pkt."
-msgstr "Total: %(points)s pts"
+msgid "Summe: {points} Pkt."
+msgstr "Total: {points} pts"
 
 #: personals/views.py:62
 msgid "ClimateQuest - dein Aktivierungslink ist da!"
