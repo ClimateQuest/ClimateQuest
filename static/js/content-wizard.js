@@ -46,8 +46,15 @@
             }
         }
 
+        // In the HTML view (base.html) the text lives in a textarea; Quill only gets it when switching back.
+        function htmlSource(editor) {
+            return quillHtmlModes.get(editor.closest('.content_editor'));
+        }
+
         function hasVisibleText(editor) {
-            return editor.textContent.replace(/\u00a0/g, ' ').trim() !== '';
+            const source = htmlSource(editor);
+            const content = source ? new DOMParser().parseFromString(source.value, 'text/html').body : editor;
+            return content.textContent.replace(/\u00a0/g, ' ').trim() !== '';
         }
 
         function reportStepError(step, message) {
@@ -82,7 +89,7 @@
             }
             for (const editor of step.querySelectorAll('.ql-editor')) {
                 if (step.dataset.kind === 'translation' && !hasVisibleText(editor)) {
-                    editor.focus();
+                    (htmlSource(editor) || editor).focus();
                     return reportStepError(step, gettext('Bitte fülle alle Felder dieses Schritts aus.'));
                 }
             }
