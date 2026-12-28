@@ -194,5 +194,9 @@ def support(request):
     return render(request, "./support.html")
 
 
+def faq(request):
+    return render(request, "./faq.html", {"referral_bonus": REFERRAL_BONUS_KLIMAPUNKTE})
+
+
 def feedback(request):
     return render(request, "./feedback.html")

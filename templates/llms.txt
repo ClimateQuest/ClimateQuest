@@ -34,5 +34,6 @@ and spreads knowledge about climate change.
 - [Events](https://climate-quest.de/de/events/overview/)
 - [Petitions](https://climate-quest.de/de/petitions/petitions_overview/)
 - [Hall of Fame](https://climate-quest.de/de/hall_of_fame/hall_of_fame/)
+- [FAQ](https://climate-quest.de/de/faq/)
 - [Support](https://climate-quest.de/de/support/)
 - [Sitemap](https://climate-quest.de/sitemap.xml)

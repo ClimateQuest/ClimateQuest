@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block meta %}
+    <meta name="description" content="{% trans 'Antworten auf häufige Fragen zu ClimateQuest: Klimapunkte, Streak, Bäume, Families, Konto und Datenschutz.' %}">
+{% endblock %}
+
+{% block title %}{% trans "Häufige Fragen (FAQ)" %}{% endblock %}
+
+{% block content %}
+    <h1>{% trans "Häufige Fragen (FAQ)" %}</h1>
+    {% if messages %}
+        {% for message in messages %}
+            <p class="{{ message.level_tag }}-message">{{ message|safe_html }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <h2>{% trans "Allgemeines" %}</h2>
+    <details class="faq-item">
+        <summary>{% trans "Was ist ClimateQuest?" %}</summary>
+        <p>{% blocktranslate trimmed %}ClimateQuest macht Klimaschutz zum Spiel: Du trägst ein, was du für das Klima tust, sammelst Klimapunkte, steigst Level auf und vergleichst dich mit anderen. Außerdem findest du Artikel, ein Forum, Events und Petitionen.{% endblocktranslate %}</p>
+    </details>
+    <details class="faq-item">
+        <summary>{% trans "Was kostet ClimateQuest?" %}</summary>
+        <p>{% blocktranslate trimmed %}ClimateQuest ist kostenlos.{% endblocktranslate %}</p>
+    </details>
+    <details class="faq-item">
+        <summary>{% trans "Gibt es eine App?" %}</summary>
+        <p>{% blocktranslate trimmed %}Ja. Du kannst ClimateQuest im Browser, auf iPhone und iPad sowie auf Android nutzen.{% endblocktranslate %}</p>
+        <p><a href="{% url 'mobile_apps' %}">{% trans "ClimateQuest als App downloaden" %}</a></p>
+    </details>
+    <details class="faq-item">
+        <summary>{% trans "Kann ich ClimateQuest mit meiner Schule oder meinem Unternehmen nutzen?" %}</summary>
+        <p>{% blocktranslate trimmed %}Ja, ClimateQuest eignet sich als Klimaprojekt für Klassen und Teams.{% endblocktranslate %}</p>
+        <p><a href="{% url 'companies_and_schools' %}">{% trans "ClimateQuest für Schulen" %}</a></p>
+    </details>
+
+    <h2>{% trans "Klimapunkte und Aktionen" %}</h2>
+    <details class="faq-item">
+        <summary>{% trans "Wie sammle ich Klimapunkte?" %}</summary>
+        <p>{% blocktranslate trimmed %}Vor allem, indem du Aktionen einträgst, zum Beispiel eine Zugfahrt statt eines Flugs. Zusätzliche Punkte gibt es für Likes auf deine Artikel und für eingeladene Freunde. Während eines Bonus-Events bringen neu eingetragene Aktionen ein Vielfaches an Punkten.{% endblocktranslate %}</p>
+        <p><a href="{% url 'add' %}">{% trans "Aktion eintragen" %}</a></p>
+    </details>
+    <details class="faq-item">
+        <summary>{% trans "Kann ich Aktionen automatisch eintragen lassen?" %}</summary>
+        <p>{% blocktranslate trimmed %}Manche Aktionen kannst du wöchentlich automatisch eintragen lassen. Bei anderen kann die App die zurückgelegte Strecke messen.{% endblocktranslate %}</p>
+        <p><a href="{% url 'track_actions' %}">{% trans "Aktionen tracken" %}</a></p>
+    </details>
+    <details class="faq-item">
+        <summary>{% trans "Warum kann ich eine Aktion nicht eintragen?" %}</summary>
+        <p>{% blocktranslate trimmed %}Manche Aktionen zählen nur einmal in einem bestimmten Zeitraum oder schließen sich gegenseitig aus. Außerdem musst du bestätigen, dass deine Angaben der Wahrheit entsprechen.{% endblocktranslate %}</p>
+    </details>
+    <details class="faq-item">
+        <summary>{% trans "Kann ich eine eingetragene Aktion ändern oder löschen?" %}</summary>
+        <p>{% blocktranslate trimmed %}Ja. Öffne die Aktion in deiner Aktions-Historie. Dort kannst du sie bearbeiten oder löschen.{% endblocktranslate %}</p>
+        <p><a href="{% url 'history_me' %}">{% trans "Aktions-Historie" %}</a></p>
+    </details>
+
+    <h2>{% trans "Ziele und Bäume" %}</h2>
+    <details class="faq-item">
+        <summary>{% trans "Was sind das wöchentliche Ziel und die Streak?" %}</summary>
+        <p>{% blocktranslate trimmed %}Das wöchentliche Ziel ist die Anzahl an Klimapunkten, die du pro Woche (Montag bis Sonntag) erreichen möchtest. Du kannst es in den Einstellungen ändern. Die Streak zählt, wie viele Wochen hintereinander du dein Ziel erreicht hast.{% endblocktranslate %}</p>
+        <p><a href="{% url 'settings_view' %}#change_goal_h3">{% trans "Wöchentliches Ziel ändern" %}</a></p>
+    </details>
+    <details class="faq-item">
+        <summary>{% trans "Was ist eine perfekte Woche?" %}</summary>
+        <p>{% blocktranslate trimmed %}In einer perfekten Woche erreichst du dein wöchentliches Ziel und trägst in jeder Kategorie mindestens eine Aktion ein.{% endblocktranslate %}</p>
+    </details>
+    <details class="faq-item">
+        <summary>{% trans "Wie pflanze ich einen Baum?" %}</summary>
+        <p>{% blocktranslate trimmed with klimapunkte=request.GLOBAL_VARIABLES.klimapunkte_for_credit %}Für je {{ klimapunkte }} Klimapunkte erhältst du einen Credit. Mit einem Credit kannst du einen Baum pflanzen lassen. Deine Klimapunkte bleiben dabei erhalten. Die Bäume werden durch Plant-for-the-Planet gepflanzt und du erhältst ein Zertifikat.{% endblocktranslate %}</p>
+        <p><a href="{% url 'credit_view' %}">{% trans "Credits" %}</a></p>
+    </details>
+
+    <h2>{% trans "Gemeinsam" %}</h2>
+    <details class="faq-item">
+        <summary>{% trans "Was ist der Unterschied zwischen Family und Community?" %}</summary>
+        <p>{% blocktranslate trimmed %}Eine Family ist eine Gruppe von Nutzern, zum Beispiel deine Familie oder dein Freundeskreis. Eine Community besteht aus mehreren Families.{% endblocktranslate %}</p>
+    </details>
+    <details class="faq-item">
+        <summary>{% trans "Wie trete ich einer Family bei?" %}</summary>
+        <p>{% blocktranslate trimmed %}Du brauchst den Namen und das Passwort der Family. Du bekommst beides von jemandem aus der Family. Du kannst auch selbst eine neue Family erstellen.{% endblocktranslate %}</p>
+        <p><a href="{% url 'families_view' %}">{% trans "Families" %}</a></p>
+    </details>
+    <details class="faq-item">
+        <summary>{% trans "Wie lade ich Freunde ein?" %}</summary>
+        <p>{% blocktranslate trimmed with bonus=referral_bonus %}Auf deinem Dashboard findest du deinen Einladungslink. Sobald sich jemand darüber registriert, bekommst du {{ bonus }} Klimapunkte.{% endblocktranslate %}</p>
+        <p><a href="{% url 'dashboard' %}">{% trans "Dashboard" %}</a></p>
+    </details>
+
+    <h2>{% trans "Konto und Datenschutz" %}</h2>
+    <details class="faq-item">
+        <summary>{% trans "Wer kann meine Daten sehen?" %}</summary>
+        <p>{% blocktranslate trimmed %}Dein Benutzername, dein Statement, deine Gesamtpunktzahl und deine Platzierungen sind für andere angemeldete Nutzer sichtbar. Details wie deine Aktions-Historie können andere auf deinem Profil nur sehen, wenn du das in den Einstellungen erlaubst.{% endblocktranslate %}</p>
+        <p><a href="{% url 'settings_view' %}#block_data_h3">{% trans "Einsicht persönlicher Daten" %}</a></p>
+    </details>
+    <details class="faq-item">
+        <summary>{% trans "Wird mein Standort gespeichert?" %}</summary>
+        <p>{% blocktranslate trimmed %}Nein. Wenn du eine Strecke trackst, wird dein Standort nur auf deinem Gerät verarbeitet. An unsere Server wird nur die zurückgelegte Distanz übertragen.{% endblocktranslate %}</p>
+        <p><a href="{% url 'datenschutz' %}">{% trans "Datenschutzerklärung" %}</a></p>
+    </details>
+    <details class="faq-item">
+        <summary>{% trans "Ich habe mein Passwort vergessen. Was kann ich tun?" %}</summary>
+        <p>{% blocktranslate trimmed %}Du kannst dir ein neues Passwort an deine E-Mail-Adresse schicken lassen. Wenn du dich mit Google oder Apple registriert hast, melde dich einfach wieder darüber an.{% endblocktranslate %}</p>
+        <p><a href="{% url 'reset_password' %}">{% trans "Passwort resetten" %}</a></p>
+    </details>
+    <details class="faq-item">
+        <summary>{% trans "Wie lösche ich meinen Account?" %}</summary>
+        <p>{% blocktranslate trimmed %}In den Einstellungen kannst du deinen Account löschen. Dabei werden die damit verknüpften Daten wie Aktionen und Chat-Nachrichten gelöscht und die Mitglieder deiner Families und Communities benachrichtigt.{% endblocktranslate %}</p>
+        <p><a href="{% url 'settings_view' %}#delete_h3">{% trans "Account löschen" %}</a></p>
+    </details>
+
+    <h2>{% trans "Deine Frage ist nicht dabei?" %}</h2>
+    <p>{% blocktranslate trimmed %}Schreib einfach eine Mail an <a href="mailto:info@climate-quest.de">info@climate-quest.de</a>!{% endblocktranslate %}</p>
+    <a href="{% url 'feedback' %}" class="redirect-link">
+        <span>{% trans "Feedback geben" %}</span>
+        <span class="redirect-link-icon">→</span>
+    </a>
+{% endblock %}
