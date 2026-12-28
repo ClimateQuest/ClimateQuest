@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 11:33+0100\n"
+"POT-Creation-Date: 2026-12-28 23:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -100,302 +100,314 @@ msgid ""
 "Klimaschutz."
 msgstr ""
 "Welcome to ClimateQuest. Motivate yourself for more climate protection by "
-"collecting climate points and comparing yourself with other users. Share "
-"your knowledge in articles or in the forum and contribute to climate "
-"protection."
+"collecting climate points and comparing yourself with other users. Share your"
+" knowledge in articles or in the forum and contribute to climate protection."
 
 #: templates/base.html:39
 msgid "ClimateQuest – Klimaschutz-App: Klimapunkte sammeln und CO₂ sparen"
 msgstr "ClimateQuest – climate action app: collect climate points and save CO₂"
 
-#: templates/base.html:493
+#: templates/base.html:488
+msgid "HTML-Ansicht umschalten"
+msgstr "Toggle HTML view"
+
+#: templates/base.html:511
+msgid "Warnung: Nicht erlaubte HTML-Elemente werden beim Speichern entfernt:"
+msgstr ""
+"Warning: HTML elements that are not allowed will be removed when saving:"
+
+#: templates/base.html:577
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: templates/base.html:498 templates/base.html:559 templates/base.html:632
-#: templates/base.html:728
+#: templates/base.html:582 templates/base.html:643 templates/base.html:716
+#: templates/base.html:813
 msgid "User"
 msgstr "User"
 
-#: templates/base.html:502 templates/base.html:519 templates/base.html:535
-#: templates/base.html:747
+#: templates/base.html:586 templates/base.html:603 templates/base.html:619
+#: templates/base.html:832
 msgid "Bildung"
 msgstr "Education"
 
-#: templates/base.html:506 templates/base.html:567
+#: templates/base.html:590 templates/base.html:651
 msgid "Schnellzugriff"
 msgstr "Fast Access"
 
-#: templates/base.html:510 templates/base.html:527 templates/base.html:630
+#: templates/base.html:594 templates/base.html:611 templates/base.html:714
 msgid "Mehr"
 msgstr "More"
 
-#: templates/base.html:515
+#: templates/base.html:599
 msgid "Home"
 msgstr "Home"
 
-#: templates/base.html:523 templates/base.html:746
+#: templates/base.html:607 templates/base.html:831
 msgid "Login"
 msgstr "Login"
 
-#: templates/base.html:537 templates/base.html:749
+#: templates/base.html:621 templates/base.html:834
 msgid "Artikel"
 msgstr "Articles"
 
-#: templates/base.html:538 templates/base.html:748
+#: templates/base.html:622 templates/base.html:833
 msgid "Events"
 msgstr "Events"
 
-#: templates/base.html:539 templates/base.html:750
+#: templates/base.html:623 templates/base.html:835
 msgid "Forum"
 msgstr "Forum"
 
-#: templates/base.html:540 templates/base.html:751
+#: templates/base.html:624 templates/base.html:836
 msgid "Petitionen"
 msgstr "Petitions"
 
-#: templates/base.html:551 templates/base.html:738
+#: templates/base.html:635 templates/base.html:823
 msgid "Family"
 msgstr "Family"
 
-#: templates/base.html:555
+#: templates/base.html:639
 msgid "Families"
 msgstr "Families"
 
-#: templates/base.html:557
+#: templates/base.html:641
 msgid "Communities"
 msgstr "Communities"
 
-#: templates/base.html:569
+#: templates/base.html:653
 msgid "Aktion eintragen"
 msgstr "Add Action"
 
-#: templates/base.html:570 templates/base.html:736
+#: templates/base.html:654 templates/base.html:821
 msgid "Aktions-Historie"
 msgstr "Action History"
 
-#: templates/base.html:572 templates/base.html:724
+#: templates/base.html:656 templates/base.html:809
 msgid "Level"
 msgstr "Level"
 
-#: templates/base.html:573 templates/base.html:725
+#: templates/base.html:657 templates/base.html:810
 msgid "Klimapunkte"
 msgstr "Climate Points"
 
-#: templates/base.html:575 templates/base.html:726
+#: templates/base.html:659 templates/base.html:811
 msgid "Credits / Bäume"
 msgstr "Credits / Trees"
 
-#: templates/base.html:587
+#: templates/base.html:671
 msgid "Seite"
 msgstr "Page"
 
-#: templates/base.html:589 templates/base.html:633 templates/base.html:722
+#: templates/base.html:673 templates/base.html:717 templates/base.html:807
 msgid "Teilen"
 msgstr "Share"
 
-#: templates/base.html:592
+#: templates/base.html:676
 msgid "Benachrichtigungen"
 msgstr "Notifications"
 
-#: templates/base.html:595 templates/base.html:723
+#: templates/base.html:679 templates/base.html:808
 msgid "Konto"
 msgstr "Account"
 
-#: templates/base.html:598
+#: templates/base.html:682
 msgid "Einstellungen"
 msgstr "Settings"
 
-#: templates/base.html:600 templates/base.html:729
+#: templates/base.html:684 templates/base.html:814
 msgid "Logout"
 msgstr "Logout"
 
-#: templates/base.html:604
+#: templates/base.html:688
 msgid "Sonstiges"
 msgstr "Other"
 
-#: templates/base.html:606 templates/base.html:737
+#: templates/base.html:690 templates/base.html:822
 msgid "Tracken"
 msgstr "Track"
 
-#: templates/base.html:608 templates/base.html:730
+#: templates/base.html:692 templates/base.html:815
 msgid "Statistiken"
 msgstr "Statistics"
 
-#: templates/base.html:610 templates/base.html:635 templates/base.html:731
+#: templates/base.html:694 templates/base.html:719 templates/base.html:816
 msgid "Fehler melden"
 msgstr "Report error"
 
-#: templates/base.html:616
+#: templates/base.html:700
 msgid "Admin"
 msgstr "Admin"
 
-#: templates/base.html:618
+#: templates/base.html:702
 msgid "Admin (I)"
 msgstr "Admin (I)"
 
-#: templates/base.html:619
+#: templates/base.html:703
 msgid "Admin (II)"
 msgstr "Admin (II)"
 
-#: templates/base.html:649
+#: templates/base.html:733
+msgid "FAQ"
+msgstr "FAQ"
+
+#: templates/base.html:734
 msgid "Nutzungsbedingungen"
 msgstr "Terms of Use"
 
-#: templates/base.html:650
+#: templates/base.html:735
 msgid "Impressum"
 msgstr "Legal Notice"
 
-#: templates/base.html:651
+#: templates/base.html:736
 msgid "Datenschutz"
 msgstr "Privacy Policy"
 
-#: templates/base.html:654
+#: templates/base.html:739
 #, python-format
 msgid "Zeiten werden in deutscher Zeit (%(CURRENT_TIME_ZONE)s) angezeigt."
 msgstr "Times are shown in German time (%(CURRENT_TIME_ZONE)s)."
 
-#: templates/base.html:655
+#: templates/base.html:740
 msgid "Ortszeit in den Cookie-Einstellungen erlauben"
 msgstr "Allow local time in the cookie settings"
 
-#: templates/base.html:657
+#: templates/base.html:742
 msgid "Zeitzone selbst wählen"
 msgstr "Choose your time zone"
 
-#: templates/base.html:665
+#: templates/base.html:750
 msgid "Nach oben"
 msgstr "Up"
 
-#: templates/base.html:727
+#: templates/base.html:812
 msgid "Profil bearbeiten"
 msgstr "Edit Profile"
 
-#: templates/base.html:732
+#: templates/base.html:817
 msgid "Admin-Bereich (I)"
 msgstr "Admin Area (I)"
 
-#: templates/base.html:733
+#: templates/base.html:818
 msgid "Admin-Bereich (II)"
 msgstr "Admin Area (II)"
 
-#: templates/base.html:734
+#: templates/base.html:819
 msgid "Aktionen"
 msgstr "Actions"
 
-#: templates/base.html:735
+#: templates/base.html:820
 msgid "Aktion hinzufügen"
 msgstr "Add action"
 
-#: templates/base.html:739
+#: templates/base.html:824
 msgid "Family erstellen"
 msgstr "Create family"
 
-#: templates/base.html:740
+#: templates/base.html:825
 msgid "Family beitreten"
 msgstr "Join family"
 
-#: templates/base.html:741
+#: templates/base.html:826
 msgid "Meine Families"
 msgstr "My families"
 
-#: templates/base.html:742
+#: templates/base.html:827
 msgid "Community"
 msgstr "Community"
 
-#: templates/base.html:743
+#: templates/base.html:828
 msgid "Community erstellen"
 msgstr "Create community"
 
-#: templates/base.html:744
+#: templates/base.html:829
 msgid "Community beitreten"
 msgstr "Join community"
 
-#: templates/base.html:745
+#: templates/base.html:830
 msgid "Meine Communities"
 msgstr "My communities"
 
-#: templates/base.html:919
+#: templates/base.html:1004
 msgid "Seite teilen"
 msgstr "Share page"
 
-#: templates/base.html:930
+#: templates/base.html:1015
 msgid "Folgende URL teilen:"
 msgstr "Share the following URL:"
 
-#: templates/base.html:934
+#: templates/base.html:1019
 msgid "Teilen über Gerät"
 msgstr "Share via device"
 
-#: templates/base.html:936
+#: templates/base.html:1021
 msgid "ODER"
 msgstr "OR"
 
-#: templates/base.html:940
+#: templates/base.html:1025
 msgid "Facebook"
 msgstr "Facebook"
 
-#: templates/base.html:943
+#: templates/base.html:1028
 msgid "X (Twitter)"
 msgstr "X (Twitter)"
 
-#: templates/base.html:946
+#: templates/base.html:1031
 msgid "LinkedIn"
 msgstr "LinkedIn"
 
-#: templates/base.html:949
+#: templates/base.html:1034
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
-#: templates/base.html:952
+#: templates/base.html:1037
 msgid "E-Mail"
 msgstr "E-Mail"
 
-#: templates/base.html:955 templates/base.html:972
+#: templates/base.html:1040 templates/base.html:1057
 msgid "Link kopieren"
 msgstr "Copy link"
 
-#: templates/base.html:956
+#: templates/base.html:1041
 msgid "QR-Code erstellen"
 msgstr "Create QR-code"
 
-#: templates/base.html:970
+#: templates/base.html:1055
 msgid "Link kopiert"
 msgstr "Copied link"
 
-#: templates/base.html:971
+#: templates/base.html:1056
 msgid "Kopieren fehlgeschlagen"
 msgstr "Copying failed"
 
-#: templates/base.html:973
+#: templates/base.html:1058
 msgid "Teilen wird auf diesem Gerät nicht unterstützt."
 msgstr "Sharing is not supported on this device."
 
-#: templates/base.html:1083
+#: templates/base.html:1168
 msgid "Download"
 msgstr "Download"
 
-#: templates/base.html:1139
+#: templates/base.html:1224
 msgid "Bist du sicher?"
 msgstr "Are you sure?"
 
-#: templates/base.html:1265
+#: templates/base.html:1351
 msgid "Nächste"
 msgstr "Next"
 
-#: templates/base.html:1266 templates/content_wizard/wizard.html:54
+#: templates/base.html:1352 templates/content_wizard/wizard.html:54
 msgid "Zurück"
 msgstr "Back"
 
-#: templates/base.html:1267
+#: templates/base.html:1353
 msgid "Beenden"
 msgstr "Finish"
 
-#: templates/base.html:1273
+#: templates/base.html:1359
 msgid "Tour abgeschlossen"
 msgstr "Tour completed"
 
-#: templates/base.html:1276
+#: templates/base.html:1362
 msgid ""
 "Gehe auf eine einzelne Seite, zum Beispiel <i>Aktion hinzufügen</i>, um noch "
 "eine extra Tour zu diesem Schritt zu erhalten"
@@ -403,24 +415,24 @@ msgstr ""
 "Go to a specific page, for example <i>Add action</i>, to make an extra tour "
 "for this step"
 
-#: templates/base.html:1277
+#: templates/base.html:1363
 msgid ""
-"Wenn du nicht willst, dass weiterhin <i>Tour starten</i> auf vielen Seiten "
-"zu finden ist, gehe in den Einstellungen und deaktiviere <i>Tour-Banner "
+"Wenn du nicht willst, dass weiterhin <i>Tour starten</i> auf vielen Seiten zu"
+" finden ist, gehe in den Einstellungen und deaktiviere <i>Tour-Banner "
 "anzeigen</i>."
 msgstr ""
 "If you do not want <i>Start tour</i> to continue appearing on many pages, go "
 "to the settings and disable <i>Show tour banner</i>."
 
-#: templates/base.html:1337
+#: templates/base.html:1423
 msgid "Gefällt dir ClimateQuest?"
 msgstr "Do you like ClimateQuest?"
 
-#: templates/base.html:1340
+#: templates/base.html:1426
 msgid "Bewerte uns auf Trustpilot"
 msgstr "Rate us on trustpilot"
 
-#: templates/base.html:1344
+#: templates/base.html:1430
 msgid "Wir freuen uns sehr über alle Bewertungen!"
 msgstr "We really appreciate every review!"
 
@@ -439,8 +451,8 @@ msgstr "Step"
 
 #: templates/content_wizard/wizard.html:31
 msgid ""
-"In welchen Sprachen möchtest du schreiben? Für jede Sprache folgt ein "
-"eigener Schritt."
+"In welchen Sprachen möchtest du schreiben? Für jede Sprache folgt ein eigener"
+" Schritt."
 msgstr ""
 "Which languages do you want to write in? Each language gets its own step."
 
@@ -463,8 +475,8 @@ msgstr "You're offline"
 
 #: templates/offline.html:200
 msgid ""
-"Es besteht aktuell keine Verbindung zu unserem Server. Prüfe deine "
-"Verbindung und versuche es erneut."
+"Es besteht aktuell keine Verbindung zu unserem Server. Prüfe deine Verbindung"
+" und versuche es erneut."
 msgstr ""
 "We can't reach our server right now. Check your connection and try again."
 
