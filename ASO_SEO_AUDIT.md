@@ -13,23 +13,23 @@ Priority: 🔴 do first · 🟠 large effect · 🟢 worthwhile
 
 ## A. Right after deploying
 
-1. 🔴 **Check the fixed-address files.** Each must answer `200` with no `Location` header:
+1. [x] **Check the fixed-address files.** Each must answer `200` with no `Location` header:
    `https://climate-quest.de/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/.well-known/assetlinks.json`,
    `/.well-known/apple-app-site-association`. If one still redirects, a reverse proxy (nginx etc.) in front of
    Django is changing it.
-2. 🔴 **Check the Sites framework domain:** Django admin → Sites must say `climate-quest.de`, otherwise the sitemap
+2. [x] 🔴 **Check the Sites framework domain:** Django admin → Sites must say `climate-quest.de`, otherwise the sitemap
    lists wrong addresses.
-3. 🔴 **iOS universal links:** in Xcode, check that the bundle ID matches `B7BTC4NDP8.de.climate-quest` (in
+3. [x] 🔴 **iOS universal links:** in Xcode, check that the bundle ID matches `B7BTC4NDP8.de.climate-quest` (in
    `templates/aasa.json`) and that *Associated Domains* contains `applinks:climate-quest.de`. Apple loads the file
    through its CDN, so changes can take a day or more to arrive.
-4. 🔴 **Android app links:** after deploying, check in the Play Console (Deep links) that `climate-quest.de` is verified.
+4. [x] 🔴 **Android app links:** after deploying, check in the Play Console (Deep links) that `climate-quest.de` is verified.
    Then check that the app no longer shows the browser address bar.
 5. 🟠 **Web push:** subscriptions were never saved before the fix. Check that new ones now appear in Django admin
    (Webpush → Push informations).
 
 ## B. Search engines and AI assistants
 
-6. 🔴 **Google Search Console** and **Bing Webmaster Tools** (Bing also feeds ChatGPT search and Copilot): verify
+6. [x] 🔴 **Google Search Console** and **Bing Webmaster Tools** (Bing also feeds ChatGPT search and Copilot): verify
    the domain, submit `https://climate-quest.de/sitemap.xml`, check the indexing report after 1–2 weeks. Ask Google to
    re-crawl the home page with "URL inspection".
 7. 🟠 **Write a public FAQ page** with short, factual answers: "Was ist ClimateQuest?", "Ist die App kostenlos?",
@@ -42,7 +42,7 @@ Priority: 🔴 do first · 🟠 large effect · 🟢 worthwhile
    of municipalities. Consider a Wikidata entry.
 9. 🟢 **Social media profiles:** once they exist, send me the links. They belong in the `sameAs` list of the structured
    data (`templates/seo/app_structured_data.html`).
-10. 🟢 **Review `llms.txt`** (`templates/llms.txt`): it only contains facts from the site's own texts. Add anything that
+10. [x] 🟢 **Review `llms.txt`** (`templates/llms.txt`): it only contains facts from the site's own texts. Add anything that
     is missing or more precise (founding year, team, sources of the CO₂ values).
 11. 🟢 **Name sources** on facts pages and in articles (e.g. Umweltbundesamt, IPCC). This builds trust with search
     engines and AI assistants.
@@ -99,14 +99,3 @@ Priority: 🔴 do first · 🟠 large effect · 🟢 worthwhile
 35. 🟢 If ClimateQuest is non-profit: **Google Ad Grants** (up to $10k/month in search ads). Otherwise, small budgets for
     Apple Search Ads and Google App Campaigns also give you keyword data.
 36. 🟢 **Cooperations and press:** schools, universities, environmental groups, a press release for each larger feature.
-
-## F. Decisions for you
-
-37. 🟠 **Newsletter recipients:** the newsletter still only goes to the account "Paul" (testing). When it's ready, switch
-    `get_newsletter_recipients()` in `newsletter/views.py` to the subscriber query in its comment. The success message
-    already says "an alle Abonnent:innen".
-38. 🟢 **Pinch zoom:** `user-scalable=no` was removed for accessibility. The apps can now be zoomed with two fingers.
-    If that isn't wanted in the native shells, switch it off there, not on the website.
-39. 🟢 **Play app instead of web install:** the manifest now prefers the Play app (`prefer_related_applications`).
-    Chrome on Android offers the Play app instead of installing the web app, which counts toward Play ranking.
-    Tell me if you'd rather keep the web-app install.

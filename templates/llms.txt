@@ -4,7 +4,7 @@
 > collect climate points (one point stands for about 1 kg of CO₂ saved), level up, keep streaks and compare
 > themselves with friends, families and communities. Available in German and English on the web, iPhone/iPad and Android.
 
-ClimateQuest (German: "die App, die Klimaschutz zum Spiel macht") motivates people to do more for the climate
+ClimateQuest motivates people to do more for the climate
 and spreads knowledge about climate change.
 
 ## Features
