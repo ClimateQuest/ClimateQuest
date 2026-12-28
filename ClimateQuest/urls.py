@@ -33,6 +33,7 @@ from forum.sitemaps import ForumOverviewSitemap, ForumPostDetailSitemap
 from hall_of_fame.sitemaps import HallOfFameDetailSitemap
 from home.sitemaps import (
     CompaniesAndSchoolsSitemap,
+    FaqSitemap,
     FeedbackSitemap,
     HomeSitemap,
     NutzungsbedingungenSitemap,
@@ -51,6 +52,7 @@ raw_sitemap_classes: dict[str, type[Sitemap]] = {
     "nutzungsbedingungen": NutzungsbedingungenSitemap,
     "support": SupportSitemap,
     "feedback": FeedbackSitemap,
+    "faq": FaqSitemap,
     "register": RegisterSitemap,
     "artikel_detail": ArtikelDetailSitemap,
     "artikel_overview": ArtikelOverviewSitemap,

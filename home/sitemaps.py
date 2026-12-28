@@ -35,6 +35,17 @@ class SupportSitemap(Sitemap):
         return reverse(item)
 
 
+class FaqSitemap(Sitemap):
+    changefreq = "monthly"
+    priority = 0.5
+
+    def items(self):
+        return ["faq"]
+
+    def location(self, item):
+        return reverse(item)
+
+
 class FeedbackSitemap(Sitemap):
     changefreq = "yearly"
     priority = 0.5

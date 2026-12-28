@@ -1809,3 +1809,18 @@ footer .time-zone-note {
     text-align: start;
     vertical-align: top;
 }
+
+.faq-item {
+    max-width: 700px;
+    margin: 0.75rem auto;
+    padding: 0 1rem;
+    border-bottom: 1px solid var(--color-divider);
+    text-align: start;
+}
+
+.faq-item summary {
+    cursor: pointer;
+    padding: 0.75rem 0;
+    font-weight: 600;
+    color: var(--color-primary);
+}

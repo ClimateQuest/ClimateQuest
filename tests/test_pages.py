@@ -119,6 +119,7 @@ STATIC_SITEMAP_PAGES = {
     "nutzungsbedingungen": "nutzungsbedingungen",
     "support": "support",
     "feedback": "feedback",
+    "faq": "faq",
     "register": "register_view",
     "artikel_overview": "artikel_overview",
     "events_overview": "events_overview",

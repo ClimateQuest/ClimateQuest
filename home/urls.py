@@ -8,6 +8,7 @@ from .views import (
     dashboard,
     datenschutz,
     delete_benachrichtigung,
+    faq,
     feedback,
     home,
     impressum,
@@ -32,5 +33,6 @@ urlpatterns = [
     path("impressum/", impressum, name="impressum"),
     path("companies-schools", companies_and_schools, name="companies_and_schools"),
     path("support/", support, name="support"),
+    path("faq/", faq, name="faq"),
     path("feedback/", feedback, name="feedback"),
 ]
