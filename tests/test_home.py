@@ -11,14 +11,20 @@ from events.models import Event
 from family.models import Family
 from home.models import Benachrichtigung
 from personals.models import TreeCodes
+from personals.referrals import REFERRAL_BONUS_KLIMAPUNKTE
 from tests.conftest import flash
 
 
 @pytest.mark.parametrize(
-    "url", ["/support/", "/feedback/", "/impressum/", "/datenschutz/", "/nutzungsbedingungen/", "/companies-schools"]
+    "url",
+    ["/support/", "/feedback/", "/faq/", "/impressum/", "/datenschutz/", "/nutzungsbedingungen/", "/companies-schools"],
 )
 def test_static_pages(client, url, db, worldwide):
     assert client.get(url).status_code == 200
+
+
+def test_faq_shows_referral_bonus(client, db, worldwide):
+    assert client.get("/faq/").context["referral_bonus"] == REFERRAL_BONUS_KLIMAPUNKTE
 
 
 def test_home_statistics(client, user, other, action_type, make_aktion, django_assert_max_num_queries):
