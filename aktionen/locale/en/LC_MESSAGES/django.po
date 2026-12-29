@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 13:03+0100\n"
+"POT-Creation-Date: 2026-12-29 12:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -123,10 +123,11 @@ msgid "Kategorie:"
 msgstr "Category:"
 
 #: aktionen/templates/add.html:452
+#, python-brace-format
 msgid "Klimapunkte pro {unit}: {points}"
 msgstr "Climate points per {unit}: {points}"
 
-#: aktionen/templates/add.html:489
+#: aktionen/templates/add.html:492
 msgid "Insgesamt durch diese Aktion gewonnene Klimapunkte:"
 msgstr "Total climate points earned through this action:"
 
@@ -151,36 +152,35 @@ msgid "Sekunden"
 msgstr "seconds"
 
 #: aktionen/templates/bonus_event_banner.html:14
+#, python-format
 msgid "Bis %(end)s zählt jede Aktion, die du hinzufügst, %(factor)s-fach!"
-msgstr ""
-"Until %(end)s, every action you add counts "
-"%(factor)s times!"
+msgstr "Until %(end)s, every action you add counts %(factor)s times!"
 
 #: aktionen/templates/track.html:5
 msgid "Tracke deine Aktionen automatisch!"
 msgstr "Track your actions automatically!"
 
-#: aktionen/templates/track.html:8 aktionen/templates/track.html:52
+#: aktionen/templates/track.html:8 aktionen/templates/track.html:36
 msgid "Tracken"
 msgstr "Tracking"
 
-#: aktionen/templates/track.html:63 aktionen/templates/track.html:231
+#: aktionen/templates/track.html:47 aktionen/templates/track.html:211
 msgid "Stoppen"
 msgstr "Stop"
 
-#: aktionen/templates/track.html:70
+#: aktionen/templates/track.html:52
 msgid "Distanz"
 msgstr "Distance"
 
-#: aktionen/templates/track.html:71
+#: aktionen/templates/track.html:53
 msgid "Wenn du deine Fahrrad-, ÖPNV- oder Zugstrecken tracken willst"
 msgstr "If you want to track your bicycle, public transport, or train routes"
 
-#: aktionen/templates/track.html:80
+#: aktionen/templates/track.html:62
 msgid "Wir speichern keine Standortdaten auf unserem Server!"
 msgstr "We do not store location data on our server!"
 
-#: aktionen/templates/track.html:113
+#: aktionen/templates/track.html:95
 msgid ""
 "Bitte Seite nicht aktualisieren oder verlassen, während die Distanz getrackt "
 "wird!!!"
@@ -188,47 +188,47 @@ msgstr ""
 "Please do not refresh or leave the page while the distance is being "
 "tracked!!!"
 
-#: aktionen/templates/track.html:116 aktionen/templates/track.html:130
+#: aktionen/templates/track.html:98 aktionen/templates/track.html:112
 msgid "Insgesamt getrackte Distanz (Aktion: "
 msgstr "Total tracked distance (action: "
 
-#: aktionen/templates/track.html:116 aktionen/templates/track.html:130
+#: aktionen/templates/track.html:98 aktionen/templates/track.html:112
 msgid "Meter"
 msgstr "Meters"
 
-#: aktionen/templates/track.html:153
+#: aktionen/templates/track.html:135
 msgid "Da du dich nicht bewegt hast, wurde nichts eingetragen."
 msgstr "Since you did not move, nothing was entered."
 
-#: aktionen/templates/track.html:168
+#: aktionen/templates/track.html:150
 msgid "Distanz erfolgreich getrackt!"
 msgstr "Distance successfully tracked!"
 
-#: aktionen/templates/track.html:171
+#: aktionen/templates/track.html:153
 msgid "Fehler beim Eintragen der Aktion:"
 msgstr "Error entering the action:"
 
-#: aktionen/templates/track.html:177
+#: aktionen/templates/track.html:159
 msgid "Fehler beim Eintragen der Aktion."
 msgstr "Error entering the action."
 
-#: aktionen/templates/track.html:214
+#: aktionen/templates/track.html:194
 msgid "Wöchentliche Aktionen"
 msgstr "Weekly Actions"
 
-#: aktionen/templates/track.html:215
+#: aktionen/templates/track.html:195
 msgid ""
 "Wenn du wöchentliche Aktionen immer durchführst und sie nicht jede Woche "
 "eintragen willst"
 msgstr ""
 "If you always perform weekly actions and do not want to enter them every week"
 
-#: aktionen/templates/track.html:227
+#: aktionen/templates/track.html:207
 #, python-format
 msgid "Bist du sicher, dass du das Tracken der Aktion %(name)s beenden willst?"
 msgstr "Are you sure you want to stop tracking the action %(name)s?"
 
-#: aktionen/templates/track.html:229
+#: aktionen/templates/track.html:209
 msgid "wird getrackt seit"
 msgstr "has been tracked since"
 

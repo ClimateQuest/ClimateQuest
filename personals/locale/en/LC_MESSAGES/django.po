@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 13:03+0100\n"
+"POT-Creation-Date: 2026-12-29 12:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -92,46 +92,46 @@ msgstr ""
 "Log in to your ClimateQuest account to access personalized features and "
 "track your progress in the fight against climate change."
 
-#: personals/templates/login.html:13 personals/templates/login.html:25
-#: personals/templates/login.html:79
+#: personals/templates/login.html:12 personals/templates/login.html:24
+#: personals/templates/login.html:78
 msgid "Login"
 msgstr "Login"
 
-#: personals/templates/login.html:70
+#: personals/templates/login.html:69
 msgid "Refresh"
 msgstr "Refresh"
 
-#: personals/templates/login.html:75
+#: personals/templates/login.html:74
 #: personals/templates/personal_settings.html:28
 #: personals/templates/register.html:83
 msgid "Benutzername:"
 msgstr "Username:"
 
-#: personals/templates/login.html:76 personals/templates/register.html:85
+#: personals/templates/login.html:75 personals/templates/register.html:85
 msgid "Benutzername"
 msgstr "Username"
 
-#: personals/templates/login.html:77 personals/templates/register.html:87
+#: personals/templates/login.html:76 personals/templates/register.html:87
 msgid "Passwort:"
 msgstr "Password:"
 
-#: personals/templates/login.html:78 personals/templates/register.html:89
+#: personals/templates/login.html:77 personals/templates/register.html:89
 msgid "Passwort"
 msgstr "Password"
 
-#: personals/templates/login.html:81
+#: personals/templates/login.html:80
 msgid "Du hast noch kein Konto?"
 msgstr "You don't have an account yet?"
 
-#: personals/templates/login.html:81
+#: personals/templates/login.html:80
 msgid "Jetzt registrieren"
 msgstr "Register now"
 
-#: personals/templates/login.html:83
+#: personals/templates/login.html:82
 msgid "Benutzername / Passwort vergessen?"
 msgstr "Forgot username / password?"
 
-#: personals/templates/login.html:84
+#: personals/templates/login.html:83
 msgid "Passwort resetten"
 msgstr "Reset password"
 
@@ -593,17 +593,19 @@ msgstr "Chart of climate points by category and time"
 msgid "Klimapunkte nach Kategorie über Zeit."
 msgstr "Climate points by category over time."
 
-#: personals/templates/statistics.html:155
-msgid "Gesamt"
-msgstr "Total"
-
-#: personals/templates/statistics.html:213
+#: personals/templates/statistics.html:130
+#, python-brace-format
 msgid "{category}: {points} Pkt."
 msgstr "{category}: {points} pts"
 
-#: personals/templates/statistics.html:214
+#: personals/templates/statistics.html:131
+#, python-brace-format
 msgid "Summe: {points} Pkt."
 msgstr "Total: {points} pts"
+
+#: personals/templates/statistics.html:157
+msgid "Gesamt"
+msgstr "Total"
 
 #: personals/views.py:62
 msgid "ClimateQuest - dein Aktivierungslink ist da!"

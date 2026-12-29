@@ -32,7 +32,7 @@ Priority: 🔴 do first · 🟠 large effect · 🟢 worthwhile
 6. [x] 🔴 **Google Search Console** and **Bing Webmaster Tools** (Bing also feeds ChatGPT search and Copilot): verify
    the domain, submit `https://climate-quest.de/sitemap.xml`, check the indexing report after 1–2 weeks. Ask Google to
    re-crawl the home page with "URL inspection".
-7. 🟠 **Write a public FAQ page** with short, factual answers: "Was ist ClimateQuest?", "Ist die App kostenlos?",
+7. [x] 🟠 **Write a public FAQ page** with short, factual answers: "Was ist ClimateQuest?", "Ist die App kostenlos?",
    "Wie werden Klimapunkte berechnet?", "Gibt es ClimateQuest für Schulen?", "Was passiert mit meinen Daten?".
    AI assistants quote answers like these. Once the text exists, the page and its `FAQPage` structured data are
    quick to build.

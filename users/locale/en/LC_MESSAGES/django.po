@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 13:03+0100\n"
+"POT-Creation-Date: 2026-12-29 12:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -112,19 +112,20 @@ msgid "Zurück"
 msgstr "Back"
 
 #: users/templates/action_detail.html:479
-#, python-format
-msgid "Klimapunkte pro %(unit)s: %(points)s"
+#, fuzzy, python-brace-format
+#| msgid "Klimapunkte pro %(unit)s: %(points)s"
+msgid "Klimapunkte pro {unit}: {points}"
 msgstr "Climate points per %(unit)s: %(points)s"
 
-#: users/templates/action_detail.html:516
+#: users/templates/action_detail.html:519
 msgid "Insgesamt durch diese Aktion gewonnene Klimapunkte:"
 msgstr "Total climate points earned through this action:"
 
-#: users/templates/action_detail.html:525
+#: users/templates/action_detail.html:528
 msgid "Willst du diese Aktion wirklich löschen?"
 msgstr "Are you sure you want to delete this action?"
 
-#: users/templates/action_detail.html:527
+#: users/templates/action_detail.html:530
 msgid "Diese Aktion löschen"
 msgstr "Delete this action"
 
