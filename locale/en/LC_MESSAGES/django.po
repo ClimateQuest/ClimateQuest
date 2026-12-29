@@ -50,17 +50,6 @@ msgstr ""
 msgid "Erstellen und senden"
 msgstr "Create and send"
 
-#: newsletter/templates/newsletter_detail.html:5
-#, python-format
-msgid "Lies den Newsletter %(title)s"
-msgstr "Read the newsletter %(title)s"
-
-#: newsletter/templates/newsletter_detail.html:8
-#: newsletter/templates/newsletter_detail.html:11
-#, python-format
-msgid "Newsletter %(title)s"
-msgstr "Newsletter %(title)s"
-
 #: newsletter/templates/newsletter_detail.html:16
 #: newsletter/templates/newsletter_overview.html:9
 #: newsletter/templates/newsletter_overview.html:12

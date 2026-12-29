@@ -9,6 +9,7 @@ from django.utils.translation import gettext_lazy as _
 
 from core import translated_queries
 from core.all_messages import all_messages
+from core.content_pages import language_urls, redirect_to_current_address
 from core.content_wizard import ContentWizard
 from core.i18n import escaped_translation
 from core.overviews import order_label, order_options
@@ -127,7 +128,7 @@ EVENT_ACTIONS = {
 }
 
 
-def event_detail(request, event_id):
+def event_detail(request, event_id, slug=None):
     event = (
         Event.objects.select_related("creator")
         .prefetch_related("participants", "questions__user", "questions__answers__user")
@@ -138,12 +139,16 @@ def event_detail(request, event_id):
         messages.error(request, all_messages["event_not_existing"])
         return redirect("events_overview")
 
+    if response := redirect_to_current_address(request, event, slug):
+        return response
+
     if request.method == "POST" and request.user.is_authenticated:
         for button, handler in EVENT_ACTIONS.items():
             if button in request.POST:
                 handler(request, event)
-                return redirect("event_detail", event_id)
-    return render(request, "./event_detail.html", {"event": event})
+                return redirect(event)
+    context = {"event": event, "long_excerpt": event.excerpt(300), **language_urls(request, event)}
+    return render(request, "./event_detail.html", context)
 
 
 def _event_wizard(request, event=None) -> ContentWizard:
@@ -166,7 +171,7 @@ def add_event(request):
     if request.method == "POST" and wizard.is_valid():
         event = _save_event(wizard, Event(creator=request.user))
         messages.success(request, all_messages["successfully_created_event"])
-        return redirect("event_detail", event.id)
+        return redirect(event)
     return render(request, "./add_event.html", {"wizard": wizard})
 
 
@@ -211,5 +216,5 @@ def edit_event(request, event_id):
             reverse("event_detail", args=[event_id]),
         )
         messages.success(request, all_messages["successfully_edited_event"])
-        return redirect("event_detail", event_id)
+        return redirect(event)
     return render(request, "./edit_event.html", {"event": event, "wizard": wizard})

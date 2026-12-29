@@ -2,6 +2,8 @@ from django.contrib.auth.models import User
 from django.db import models
 from django.utils import timezone
 
+from core.content_pages import ContentPage
+
 
 # Create your models here.
 class Answer(models.Model):
@@ -23,7 +25,11 @@ class Question(models.Model):
         return self.question
 
 
-class Event(models.Model):
+class Event(ContentPage, models.Model):
+    detail_url_name = "event_detail"
+    title_field = "name"
+    text_field = "description"
+
     name = models.CharField(max_length=100)
     description = models.TextField()
     adress = models.CharField(max_length=100)

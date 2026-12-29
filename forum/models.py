@@ -2,6 +2,8 @@ from django.contrib.auth.models import User
 from django.db import models
 from django.utils import timezone
 
+from core.content_pages import ContentPage
+
 
 # Create your models here.
 class Category(models.Model):
@@ -11,7 +13,9 @@ class Category(models.Model):
         return self.title
 
 
-class ForumPost(models.Model):
+class ForumPost(ContentPage, models.Model):
+    detail_url_name = "post_detail"
+
     title = models.CharField(max_length=100)
     content = models.TextField()
     date_time = models.DateTimeField(default=timezone.now)

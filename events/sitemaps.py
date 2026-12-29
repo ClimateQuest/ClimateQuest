@@ -15,7 +15,7 @@ class EventDetailSitemap(Sitemap):
         return obj.last_modified
 
     def location(self, obj):
-        return reverse("event_detail", args=[obj.id])
+        return obj.get_absolute_url()
 
 
 class EventsOverviewSitemap(Sitemap):

@@ -15,7 +15,7 @@ class ForumPostDetailSitemap(Sitemap):
         return obj.date_time
 
     def location(self, obj):
-        return reverse("post_detail", args=[obj.id])
+        return obj.get_absolute_url()
 
 
 class ForumOverviewSitemap(Sitemap):

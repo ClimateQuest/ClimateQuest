@@ -8,6 +8,7 @@ from django.utils.translation import gettext_lazy as _
 
 from core import translated_queries
 from core.all_messages import all_messages
+from core.content_pages import language_urls, redirect_to_current_address
 from core.content_wizard import ContentWizard
 from core.i18n import escaped_translation
 from core.overviews import order_label, order_options, selected_category
@@ -50,7 +51,7 @@ def add_petition(request):
     if request.method == "POST" and wizard.is_valid():
         petition = _save_petition(wizard, Petition(creator=request.user))
         messages.success(request, all_messages["petition_added"])
-        return redirect("petition_detail", petition.id)
+        return redirect(petition)
     return render(request, "./add_petition.html", {"wizard": wizard})
 
 
@@ -88,7 +89,7 @@ def _answer_comment(request, petition):
 PETITION_ACTIONS = {"sign": _toggle_signature, "add_comment": _comment, "answer_comment": _answer_comment}
 
 
-def petition_detail(request, petition_id):
+def petition_detail(request, petition_id, slug=None):
     petition = (
         Petition.objects.select_related("creator", "category")
         .prefetch_related("signs", "updates", "comments__user", "comments__answers__user")
@@ -99,12 +100,16 @@ def petition_detail(request, petition_id):
         messages.error(request, all_messages["petition_not_found"])
         return redirect("petitions_overview")
 
+    if response := redirect_to_current_address(request, petition, slug):
+        return response
+
     if request.method == "POST" and request.user.is_authenticated:
         for button, handler in PETITION_ACTIONS.items():
             if button in request.POST:
                 handler(request, petition)
-                return redirect("petition_detail", petition_id)
-    return render(request, "./petition_detail.html", {"petition": petition})
+                return redirect(petition)
+    context = {"petition": petition, **language_urls(request, petition)}
+    return render(request, "./petition_detail.html", context)
 
 
 def _notify_signers(request, petition, message):
@@ -165,7 +170,7 @@ def edit_petition(request, petition_id):
     if request.method == "POST" and wizard.is_valid():
         _save_petition(wizard, petition)
         messages.success(request, all_messages["successfully_edited_petition"])
-        return redirect("petition_detail", petition_id)
+        return redirect(petition)
     return render(request, "./edit_petition.html", {"petition": petition, "wizard": wizard})
 
 
@@ -189,7 +194,7 @@ def petition_update(request, petition_id, update_id=None):
             message = _("Der Petition {petition}, die du unterschrieben hast, wurde ein Update hinzugefügt!")
             _notify_signers(request, petition, format_lazy(message, petition=escaped_translation(petition, "title")))
         messages.success(request, all_messages["successfully_saved_update"])
-        return redirect("petition_detail", petition_id)
+        return redirect(petition)
     return render(request, "./petition_update.html", {"petition": petition, "update": update, "wizard": wizard})
 
 

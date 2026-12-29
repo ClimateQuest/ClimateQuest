@@ -2,6 +2,8 @@ from django.contrib.auth.models import User
 from django.db import models
 from django.utils import timezone
 
+from core.content_pages import ContentPage
+
 
 # Create your models here.
 class Update(models.Model):
@@ -39,7 +41,9 @@ class Comment(models.Model):
         return self.comment
 
 
-class Petition(models.Model):
+class Petition(ContentPage, models.Model):
+    detail_url_name = "petition_detail"
+
     title = models.CharField(max_length=100)
     content = models.TextField()
     goal = models.IntegerField()
