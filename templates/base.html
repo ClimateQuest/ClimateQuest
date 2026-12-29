@@ -1455,9 +1455,33 @@
                                 } catch (e) {
                                     console.warn("request-review postMessage failed:", e);
                                 }
-                            } else {
-                                console.log("iOS message handler 'request-review' nicht verfügbar.");
+                            } else if (/Android/i.test(navigator.userAgent)) {
+                                requestAndroidReviewOnNextTap();
                             }
+                        }
+
+                        // Chrome only opens another app from a tap, so the request to the Android app
+                        // (ReviewActivity) waits for the next one on a link or on plain content.
+                        function requestAndroidReviewOnNextTap() {
+                            document.addEventListener('click', function onTap(event) {
+                                const control = event.target.closest('a, button, input, select, textarea, label, summary');
+                                const isLink = control !== null && control.matches('a[href]')
+                                    && /^https?:$/.test(control.protocol) && ['', '_self'].includes(control.target)
+                                    && !control.hasAttribute('download');
+                                if (event.defaultPrevented || (control && !isLink)) {
+                                    return;
+                                }
+                                document.removeEventListener('click', onTap);
+                                event.preventDefault();
+                                const next = isLink ? control.href : window.location.href;
+                                // The fallback covers app versions without ReviewActivity and web apps without the app.
+                                window.location.href = 'intent://review#Intent;scheme=climatequest;'
+                                    + 'package=de.climate_quest.climatequest;'
+                                    + 'S.browser_fallback_url=' + encodeURIComponent(next) + ';end';
+                                if (isLink) {
+                                    setTimeout(() => window.location.assign(next), 300);
+                                }
+                            });
                         }
                     </script>
                 {% endif %}

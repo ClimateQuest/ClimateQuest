@@ -108,5 +108,6 @@ def test_rating_prompt_is_rendered_only_when_the_server_asks(logged_in, user, ac
 
     page = logged_in.post("/aktionen/add/", form(action_type, action_quantity="50"), follow=True).content.decode()
     assert "rating-modal" in page and "modal.classList.add('visible')" in page
+    assert "intent://review#Intent;scheme=climatequest;" in page  # asks the Android app
     page = logged_in.post("/aktionen/add/", form(action_type, action_quantity="1"), follow=True).content.decode()
     assert "modal.classList.add('visible')" not in page

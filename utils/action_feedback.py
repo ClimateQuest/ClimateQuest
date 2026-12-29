@@ -47,7 +47,7 @@ def _announce(request, template, emoji, level_url, flash, **values):
 
 
 def request_review(request, level_number):
-    """Ask for a review after a level-up: the iOS app asks on every one, the website on reaching REVIEW_PROMPT_LEVEL.
+    """Ask for a review after a level-up: the apps are asked on every one, the website on reaching REVIEW_PROMPT_LEVEL.
 
     Decided on the server so that no counter has to be stored in the browser (§ 25 TDDDG).
     """
