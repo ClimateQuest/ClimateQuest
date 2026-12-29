@@ -49,16 +49,16 @@ Priority: 🔴 do first · 🟠 large effect · 🟢 worthwhile
 
 ## C. App Store (App Store Connect)
 
-12. 🟠 **App name (30 characters) with a keyword**, e.g. `ClimateQuest: Klimaschutz-App`.
-13. 🟠 **Subtitle (30 characters):** a benefit with keywords that are not in the name, e.g. `CO₂ sparen & nachhaltig leben`.
-14. 🟠 **Keyword field (100 characters):** commas, no spaces, no words from the name or subtitle, singular forms, no "app".
+12. ❌ **App name (30 characters) with a keyword**, e.g. `ClimateQuest: Klimaschutz-App`.
+13. [x] 🟠 **Subtitle (30 characters):** a benefit with keywords that are not in the name, e.g. `CO₂ sparen & nachhaltig leben`.
+14. [x] 🟠 **Keyword field (100 characters):** commas, no spaces, no words from the name or subtitle, singular forms, no "app".
     Example: `nachhaltigkeit,umwelt,klima,co2-rechner,fußabdruck,challenge,gewohnheit,grün,vegan,bäume,streak,schule`
-15. 🟠 **Add an English (UK) localization.** The German storefront also searches English (UK) metadata, so you get a
+15. [x] 🟠 **Add an English (UK) localization.** The German storefront also searches English (UK) metadata, so you get a
     second keyword field (`climate,sustainability,carbon,footprint,eco,green,habit,…`). Austria and Switzerland use
     the same German listing.
-16. 🟠 **Screenshots:** the first three decide most downloads. Give each a short benefit caption ("Sammle Klimapunkte
+16. [x] 🟠 **Screenshots:** the first three decide most downloads. Give each a short benefit caption ("Sammle Klimapunkte
     für jede Aktion", "Tritt gegen Freunde & Familie an", "Pflanze Bäume"). Add an app preview video (15–30 s).
-17. 🟠 **Ratings:** the website already asks the iOS app for a review (`request-review` message). Check in the iOS project
+17. [x] 🟠 **Ratings:** the website already asks the iOS app for a review (`request-review` message). Check in the iOS project
     that the handler calls `SKStoreReviewController.requestReview` / `AppStore.requestReview`, and reply to every review.
 18. 🟢 **In-App Events** for real dates (Earth Hour, Earth Day, climate strikes, your own challenges). They appear in
     search and on the product page.
@@ -71,13 +71,13 @@ Priority: 🔴 do first · 🟠 large effect · 🟢 worthwhile
 
 ## D. Google Play (Play Console)
 
-23. 🟠 **Title (30 characters)** with a keyword, as in 12. **Short description (80 characters)** with the main keywords,
+23. [x] 🟠 **Title (30 characters)** with a keyword, as in 12. **Short description (80 characters)** with the main keywords,
     e.g. `Klimaschutz als Spiel: CO₂ sparen, Klimapunkte sammeln, Bäume pflanzen`.
-24. 🟠 **Long description (4000 characters):** Google indexes it. Use the important terms (Klimaschutz,
+24. [x] 🟠 **Long description (4000 characters):** Google indexes it. Use the important terms (Klimaschutz,
     Nachhaltigkeit, CO₂-Fußabdruck, Umwelt, Challenge, Familie, Schule) naturally 3–5 times each, with bullet lists
     and no keyword stuffing.
-25. 🟠 **A real English translation** (en-US and en-GB), not the German text.
-26. 🟠 **Feature graphic (1024×500), promo video, screenshots** with captions as in 16, plus tablet screenshots.
+25. [x] 🟠 **A real English translation** (en-US and en-GB), not the German text.
+26. [x] 🟠 **Feature graphic (1024×500), promo video (❌), screenshots** with captions as in 16, plus tablet screenshots.
 27. 🟠 **In-app review on Android:** the website can only ask the iOS app. Add the Play In-App Review API to the Android
     app (TWA/native shell). Trigger it at the same moments as on iOS, and reply to reviews.
 28. 🟢 **Custom store listings** (schools, companies, countries) and **store listing experiments** (A/B tests for icon,
@@ -99,3 +99,4 @@ Priority: 🔴 do first · 🟠 large effect · 🟢 worthwhile
 35. 🟢 If ClimateQuest is non-profit: **Google Ad Grants** (up to $10k/month in search ads). Otherwise, small budgets for
     Apple Search Ads and Google App Campaigns also give you keyword data.
 36. 🟢 **Cooperations and press:** schools, universities, environmental groups, a press release for each larger feature.
+37. [x] 🟠 **SEO-friendly links**
