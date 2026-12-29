@@ -112,10 +112,9 @@ msgid "Zurück"
 msgstr "Back"
 
 #: users/templates/action_detail.html:479
-#, fuzzy, python-brace-format
-#| msgid "Klimapunkte pro %(unit)s: %(points)s"
+#, python-brace-format
 msgid "Klimapunkte pro {unit}: {points}"
-msgstr "Climate points per %(unit)s: %(points)s"
+msgstr "Climate points per {unit}: {points}"
 
 #: users/templates/action_detail.html:519
 msgid "Insgesamt durch diese Aktion gewonnene Klimapunkte:"

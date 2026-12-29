@@ -57,7 +57,7 @@ def test_canonical_drops_query_strings_and_follows_the_language(en_client, db):
 
 def test_home_title_and_single_h1(client, db):
     html = client.get("/").content.decode()
-    assert "<title>Die Klimaschutz-App: Klimapunkte sammeln und CO₂ sparen - ClimateQuest</title>" in html
+    assert "<title>Klimapunkte sammeln und CO₂ sparen - ClimateQuest</title>" in html
     assert html.count("<h1") == 1
 
 
