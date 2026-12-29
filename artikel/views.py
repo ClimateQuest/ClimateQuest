@@ -1,16 +1,13 @@
-from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count
-from django.http import HttpResponsePermanentRedirect
 from django.shortcuts import redirect, render
-from django.utils import translation
 from django.utils.translation import gettext_lazy as _
 
 from core import translated_queries
 from core.all_messages import all_messages
+from core.content_pages import language_urls, redirect_to_current_address
 from core.content_wizard import ContentWizard
-from core.context_processors import SITE_URL
 from core.overviews import order_label, order_options, selected_category
 from utils.functions import parse_id
 
@@ -186,19 +183,6 @@ def _toggle_blocked(request, artikel):
     artikel.save()
 
 
-def _language_urls(request, artikel):
-    """Canonical and hreflang addresses: the words in the address differ between the languages."""
-    alternates = {}
-    for code, _name in settings.LANGUAGES:
-        with translation.override(code):
-            alternates[code] = f"{SITE_URL}/{code}{artikel.get_absolute_url()}"
-    return {
-        "canonical_url": alternates[request.LANGUAGE_CODE],
-        "alternate_urls": alternates,
-        "x_default_url": alternates[settings.LANGUAGE_CODE],
-    }
-
-
 def artikel_detail(request, artikel_id, slug=None):
     artikel = (
         Artikel.objects.select_related("creator", "category")
@@ -210,11 +194,8 @@ def artikel_detail(request, artikel_id, slug=None):
         messages.error(request, all_messages["artikel_not_existing"])
         return redirect("artikel_overview")
 
-    # Old addresses without words and outdated titles move permanently to the current address.
-    if request.method in ("GET", "HEAD") and (slug or "") != artikel.slug:
-        query = request.META.get("QUERY_STRING", "")
-        suffix = f"?{query}" if query else ""
-        return HttpResponsePermanentRedirect(f"/{request.LANGUAGE_CODE}{artikel.get_absolute_url()}{suffix}")
+    if response := redirect_to_current_address(request, artikel, slug):
+        return response
 
     if request.method == "POST" and request.user.is_authenticated:
         post = request.POST
@@ -232,7 +213,7 @@ def artikel_detail(request, artikel_id, slug=None):
             return redirect(artikel)
 
     has_liked = request.user.is_authenticated and artikel.like.filter(id=request.user.id).exists()
-    context = {"artikel": artikel, "has_liked": has_liked, **_language_urls(request, artikel)}
+    context = {"artikel": artikel, "has_liked": has_liked, **language_urls(request, artikel)}
     return render(request, "artikel_detail.html", context)
 
 

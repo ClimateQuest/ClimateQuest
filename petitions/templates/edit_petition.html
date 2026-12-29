@@ -5,8 +5,7 @@
 {% block title %}{% blocktrans with petition_name=petition.title %}Petition {{ petition_name }} bearbeiten{% endblocktrans %}{% endblock %}
 
 {% block content %}
-    {% url 'petition_detail' petition.id as petition_detail_url %}
-    <h1>{% blocktrans with url=petition_detail_url petition=petition.title %}Petition <a href="{{ url }}">{{ petition }}</a> bearbeiten{% endblocktrans %}</h1>
+    <h1>{% blocktrans with url=petition.get_absolute_url petition=petition.title %}Petition <a href="{{ url }}">{{ petition }}</a> bearbeiten{% endblocktrans %}</h1>
     {% include "content_wizard/messages.html" %}
 
     {% trans "Speichern" as submit_label %}

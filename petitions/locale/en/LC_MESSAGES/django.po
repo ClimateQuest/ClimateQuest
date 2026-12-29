@@ -107,12 +107,6 @@ msgstr "Delete petition success"
 msgid "Petition zum Erfolg erklären"
 msgstr "Declare petition successful"
 
-#: petitions/templates/petition_detail.html:11
-#: petitions/templates/petition_detail.html:14
-#, python-format
-msgid "Petition %(petition_title)s"
-msgstr "Petition %(petition_title)s"
-
 #: petitions/templates/petition_detail.html:32
 msgid "Petition"
 msgstr "Petition"

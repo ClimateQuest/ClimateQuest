@@ -26,4 +26,4 @@ class PetitionDetailSitemap(Sitemap):
         return obj.created_at
 
     def location(self, obj):
-        return reverse("petition_detail", args=[obj.id])
+        return obj.get_absolute_url()

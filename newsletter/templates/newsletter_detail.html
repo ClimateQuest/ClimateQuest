@@ -2,14 +2,14 @@
 {% load i18n %}
 
 {% block meta %}
-    <meta name="description" content="{% blocktranslate with title=newsletter.title %}Lies den Newsletter {{ title }}{% endblocktranslate %}">
+    <meta name="description" content="{{ newsletter.excerpt|default:newsletter.title }}">
 {% endblock %}
 
-{% block title %}{% blocktranslate with title=newsletter.title %}Newsletter {{ title }}{% endblocktranslate %}{% endblock %}
+{% block title %}{{ newsletter.title }}{% endblock %}
 {% block social %}
     <meta property="og:type" content="article">
-    <meta property="og:title" content="{% blocktranslate with title=newsletter.title %}Newsletter {{ title }}{% endblocktranslate %}">
-    <meta property="og:description" content="{{ newsletter.content|striptags|truncatechars:155 }}">
+    <meta property="og:title" content="{{ newsletter.title }}">
+    <meta property="og:description" content="{{ newsletter.excerpt|default:newsletter.title }}">
 {% endblock %}
 
 {% block content %}

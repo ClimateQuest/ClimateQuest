@@ -6,6 +6,7 @@ from django.utils.translation import gettext_lazy as _
 
 from core import translated_queries
 from core.all_messages import all_messages
+from core.content_pages import language_urls, redirect_to_current_address
 from core.content_wizard import ContentWizard
 from core.overviews import order_label, order_options, selected_category
 from utils.functions import clean_html, create_notification
@@ -90,7 +91,7 @@ def add_forum_post(request):
     wizard = _forum_post_wizard(request)
     if request.method == "POST" and wizard.is_valid():
         post = _save_forum_post(wizard, ForumPost(creator=request.user))
-        return redirect("post_detail", post.id)
+        return redirect(post)
     return render(request, "./add_forum_post.html", {"wizard": wizard})
 
 
@@ -105,24 +106,27 @@ def edit_forum_post(request, post_id):
     if request.method == "POST" and wizard.is_valid():
         _save_forum_post(wizard, post)
         messages.success(request, all_messages["successfully_edited_post"])
-        return redirect("post_detail", post.id)
+        return redirect(post)
     return render(request, "./edit_forum_post.html", {"post": post, "wizard": wizard})
 
 
-def post_detail(request, post_id):
+def post_detail(request, post_id, slug=None):
     post = ForumPost.objects.select_related("creator", "category").filter(id=post_id).first()
     if post is None:
         messages.error(request, all_messages["post_not_found"])
         return redirect("forum_overview")
 
+    if response := redirect_to_current_address(request, post, slug):
+        return response
+
     if request.method == "POST" and request.user.is_authenticated:
         if request.POST.get("is_truth") != "on":
             messages.error(request, all_messages["not_is_truth"])
-            return redirect("post_detail", post_id=post_id)
+            return redirect(post)
         content = request.POST.get("content")
         if not content:
             messages.error(request, all_messages["missing_required_inputs"])
-            return redirect("post_detail", post_id=post_id)
+            return redirect(post)
         Answer.objects.create(content=clean_html(content), creator=request.user, forum_post=post)
         create_notification(
             request=request,
@@ -130,10 +134,11 @@ def post_detail(request, post_id):
             user=post.creator,
             url=reverse("post_detail", args=[post_id]),
         )
-        return redirect("post_detail", post_id=post_id)
+        return redirect(post)
 
-    return render(
-        request,
-        "./forum_detail.html",
-        {"post": post, "answers": post.answers.select_related("creator").order_by("date_time", "id")},
-    )
+    context = {
+        "post": post,
+        "answers": post.answers.select_related("creator").order_by("date_time", "id"),
+        **language_urls(request, post),
+    }
+    return render(request, "./forum_detail.html", context)

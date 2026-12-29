@@ -225,7 +225,7 @@ def test_newsletter_goes_to_every_subscriber_in_their_language(client, staff, ma
         ),
     )
     newsletter = Newsletter.objects.get()
-    assert response.url == f"/newsletter/newsletter_detail/{newsletter.id}"
+    assert response.url == newsletter.get_absolute_url()
     assert not Benachrichtigung.objects.filter(user=unsubscribed).exists()
     assert Benachrichtigung.objects.get(user=german).benachrichtigung_de == "Titel"
     bodies = {message.to[0]: message.body for message in mail.outbox}
@@ -243,7 +243,7 @@ def test_newsletter_needs_confirmation_and_texts(client, staff):
 def test_newsletter_pages(client, db):
     newsletter = Newsletter.objects.create(title_de="Alt", content_de="<p>a</p>")
     assert list(client.get("/newsletter/newsletter_overview/").context["newsletters"]) == [newsletter]
-    assert client.get(f"/newsletter/newsletter_detail/{newsletter.id}").status_code == 200
+    assert client.get(newsletter.get_absolute_url()).status_code == 200
     assert client.get("/newsletter/newsletter_detail/999").status_code == 404
 
 

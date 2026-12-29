@@ -1,20 +1,9 @@
-import html
-import re
-
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.db import models
-from django.urls import reverse
 from django.utils import timezone
-from django.utils.html import strip_tags
-from django.utils.text import Truncator, slugify
 
-# slugify() only drops the dots of umlauts and loses "ß" completely.
-TRANSLITERATIONS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ß": "ss"})
-# Tags that separate words although the HTML has no space between them.
-BLOCK_BREAKS = re.compile(r"<(?:br|/p|/h[1-6]|/li|/div|/td|/th|/blockquote)\b[^>]*>", re.IGNORECASE)
-MAX_SLUG_LENGTH = 80
-EXCERPT_LENGTH = 155
+from core.content_pages import ContentPage
 
 
 # Create your models here.
@@ -44,7 +33,10 @@ class Category(models.Model):
         return self.title
 
 
-class Artikel(models.Model):
+class Artikel(ContentPage, models.Model):
+    detail_url_name = "artikel_detail"
+    title_field = "name"
+
     name = models.CharField(max_length=100)  # translated (see translation.py)
     content = models.TextField()  # translated
     comments = models.ManyToManyField(Comment, related_name="artikel", blank=True)
@@ -68,21 +60,6 @@ class Artikel(models.Model):
 
     def like_count(self):
         return self.like.count()
-
-    @property
-    def slug(self) -> str:
-        """Words of the title in the active language, for a readable address. Empty without Latin letters."""
-        return slugify((self.name or "").translate(TRANSLITERATIONS))[:MAX_SLUG_LENGTH].strip("-_")
-
-    def get_absolute_url(self) -> str:
-        if not self.slug:
-            return reverse("artikel_detail", args=[self.pk])
-        return reverse("artikel_detail_slug", args=[self.pk, self.slug])
-
-    def excerpt(self) -> str:
-        """Beginning of the text as plain text, for search results and social media previews."""
-        text = html.unescape(strip_tags(BLOCK_BREAKS.sub(" ", self.content or "")))
-        return Truncator(" ".join(text.split())).chars(EXCERPT_LENGTH)
 
     def __str__(self):
         return self.name

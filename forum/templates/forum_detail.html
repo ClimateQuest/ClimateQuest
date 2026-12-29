@@ -2,14 +2,14 @@
 {% load i18n %}
 
 {% block meta %}
-    <meta name="description" content="{{ post.content|striptags|truncatechars:155 }}">
+    <meta name="description" content="{{ post.excerpt|default:post.title }}">
 {% endblock %}
 
-{% block title %}{% blocktrans with title=post.title %}Post {{ title }}{% endblocktrans %}{% endblock %}
+{% block title %}{{ post.title }}{% endblock %}
 {% block social %}
     <meta property="og:type" content="article">
     <meta property="og:title" content="{{ post.title }}">
-    <meta property="og:description" content="{{ post.content|striptags|truncatechars:155 }}">
+    <meta property="og:description" content="{{ post.excerpt|default:post.title }}">
 {% endblock %}
 
 {% block content %}
