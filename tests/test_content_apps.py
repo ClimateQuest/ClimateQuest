@@ -136,7 +136,7 @@ def test_add_artikel(logged_in, user, artikel_category):
     assert page.context["wizard"].selected_languages == ["de"]  # the visitor's language is preselected
     response = logged_in.post("/artikel/add_artikel/", artikel_form(content="<p>hi</p><script>x</script>"))
     created = Artikel.objects.get()
-    assert response.url == f"/artikel/artikel_detail/{created.id}"
+    assert response.url == created.get_absolute_url()
     assert created.creator == user and "<script" not in created.content_de and "<script" not in created.content_en
     assert (created.name_de, created.name_en, created.category) == ("N", "N en", artikel_category)
 
@@ -219,7 +219,7 @@ def test_artikel_detail_and_comments(logged_in, user, other, artikel, django_ass
     comment.answers.add(ArtikelAnswer.objects.create(answer="a", user=user))
     artikel.comments.add(comment)
     with django_assert_max_num_queries(12):
-        response = logged_in.get(f"/artikel/artikel_detail/{artikel.id}")
+        response = logged_in.get(artikel.get_absolute_url())
     assert response.context["has_liked"] is False
     response = logged_in.post(f"/artikel/artikel_detail/{artikel.id}", {"add_comment": "1", "comment": "  hello  "})
     assert flash(response)[-1] == msg("successfully_asked_comment")
@@ -243,7 +243,7 @@ def test_artikel_detail_validation(logged_in, artikel, other):
         f"/artikel/artikel_detail/{artikel.id}",
         {"answer_comment": "1", "comment_id": foreign_comment.id, "answer": "x"},
     )
-    assert response.url == f"/artikel/artikel_detail/{artikel.id}"
+    assert response.url == artikel.get_absolute_url()
     assert flash(response)[-1] == msg("internal_error")
     assert not foreign_comment.answers.exists()
     for comment_id in ("999", "abc", ""):
@@ -282,7 +282,7 @@ def test_artikel_moderation(client, staff, artikel):
     assert flash(client.post(url, {"block": "1"}))[-1] == msg("successfully_blocked_article")
     artikel.refresh_from_db()
     assert artikel.blocked and artikel.msg_if_wrong is None  # the generic, translated message is shown
-    assert "Dieser Artikel enthält Fake News" in client.get(url).content.decode()
+    assert "Dieser Artikel enthält Fake News" in client.get(artikel.get_absolute_url()).content.decode()
     assert flash(client.post(url, {"block": "1"}))[-1] == msg("successfully_unblocked_article")
     client.post(url, {"block": "1", "block_msg": "wrong!"})
     artikel.refresh_from_db()
@@ -301,7 +301,7 @@ def test_non_staff_cannot_moderate(logged_in, artikel):
 def test_like_artikel(client, user, other, artikel):
     client.force_login(other)
     assert flash(client.get(f"/artikel/add_like/{artikel.id}"))[-1] == msg("successfully_added_like")
-    assert client.get(f"/artikel/artikel_detail/{artikel.id}").context["has_liked"] is True
+    assert client.get(artikel.get_absolute_url()).context["has_liked"] is True
     assert flash(client.get(f"/artikel/add_like/{artikel.id}"))[-1] == msg("successfully_removed_like")
     client.force_login(user)
     assert flash(client.get(f"/artikel/add_like/{artikel.id}"))[-1] == msg("not_allowed_to_like_own_article")
