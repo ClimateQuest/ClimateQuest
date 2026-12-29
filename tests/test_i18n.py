@@ -35,13 +35,13 @@ def german_only(user):
 
 
 def test_missing_language_falls_back_and_says_so(en_client, german_only):
-    html = en_client.get(f"/artikel/artikel_detail/{german_only.id}").content.decode()
+    html = en_client.get(german_only.get_absolute_url()).content.decode()
     assert "Nur Deutsch" in html and 'class="fallback-notice"' in html
     assert 'lang="de"' in html  # the German text is marked as German for screen readers
 
 
 def test_no_notice_when_the_language_exists(client, german_only):
-    html = client.get(f"/artikel/artikel_detail/{german_only.id}").content.decode()
+    html = client.get(german_only.get_absolute_url()).content.decode()
     assert 'class="fallback-notice"' not in html
 
 

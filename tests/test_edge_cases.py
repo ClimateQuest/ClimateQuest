@@ -47,7 +47,7 @@ def test_all_sitemaps_with_data(db, user, worldwide, client):
             assert sitemap.location(item).startswith("/de/")
             if hasattr(sitemap, "lastmod"):
                 sitemap.lastmod(item)
-    assert sitemaps["artikel_detail"].location(artikel).endswith(f"/{artikel.id}")
+    assert sitemaps["artikel_detail"].location(artikel).endswith(artikel.get_absolute_url())
     assert sitemaps["event_detail"].location(event)
     assert sitemaps["forum_post_detail"].location(post)
     assert client.get("/sitemap.xml").status_code == 200

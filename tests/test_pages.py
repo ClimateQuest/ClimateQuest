@@ -193,7 +193,8 @@ def test_detail_sitemaps_list_every_object_with_its_modification_date(
     obj = factory(user)
     sitemap = sitemaps[sitemap_name]
     assert list(sitemap.items()) == [obj]
-    assert sitemap.location(obj) == f"/de{reverse(url_name, args=[obj.id])}"
+    expected = obj.get_absolute_url() if url_name == "artikel_detail" else reverse(url_name, args=[obj.id])
+    assert sitemap.location(obj) == f"/de{expected}"
     assert sitemap.lastmod(obj) == getattr(obj, lastmod_field)
 
 

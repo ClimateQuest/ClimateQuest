@@ -57,15 +57,6 @@ msgstr "Add Article"
 msgid "Speichern"
 msgstr "Save"
 
-#: artikel/templates/artikel_detail.html:5
-#, python-format
-msgid ""
-"Lies den Artikel '%(name)s' bei ClimateQuest. Hinterlasse Kommentare oder "
-"Antworten, um konstruktive Kritik, Fragen oder Anmerkungen hinzuzufügen."
-msgstr ""
-"Read the article '%(name)s' on ClimateQuest. Leave comments or replies to "
-"share constructive criticism, questions or remarks."
-
 #: artikel/templates/artikel_detail.html:8
 #: artikel/templates/artikel_detail.html:80
 msgid "Artikel"

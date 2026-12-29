@@ -4,8 +4,7 @@
 {% block title %}{% blocktranslate with name=artikel.name %}Artikel {{ name }} bearbeiten{% endblocktranslate %}{% endblock %}
 
 {% block content %}
-    {% url 'artikel_detail' artikel.id as detail_url %}
-    <h1>{% blocktranslate with name=artikel.name %}Artikel <a href="{{ detail_url }}">{{ name }}</a> bearbeiten{% endblocktranslate %}</h1>
+    <h1>{% blocktranslate with name=artikel.name %}Artikel <a href="{{ artikel.get_absolute_url }}">{{ name }}</a> bearbeiten{% endblocktranslate %}</h1>
     {% include "content_wizard/messages.html" %}
     {% trans 'Speichern' as submit_label %}
     {% include "content_wizard/wizard.html" with submit_name="edit_artikel" submit_label=submit_label %}

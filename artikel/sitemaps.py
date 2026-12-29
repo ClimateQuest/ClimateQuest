@@ -16,7 +16,7 @@ class ArtikelDetailSitemap(Sitemap):
         return obj.updated_at
 
     def location(self, obj):
-        return reverse("artikel_detail", args=[obj.id])
+        return obj.get_absolute_url()
 
 
 class ArtikelOverviewSitemap(Sitemap):

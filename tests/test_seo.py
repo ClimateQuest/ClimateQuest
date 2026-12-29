@@ -140,16 +140,41 @@ def artikel(user: User) -> Artikel:
 
 
 def test_article_page_describes_itself(client, en_client, artikel):
-    response = client.get(f"/artikel/artikel_detail/{artikel.id}")
+    response = client.get(f"/artikel/artikel_detail/{artikel.id}-tipps-co2")
     head = head_of(response)
-    assert 'content="Spare CO2 im Alltag."' in head  # og:description
-    assert "<title>Artikel Tipps" in head
+    assert head.count('content="Spare CO2 im Alltag."') == 2  # description and og:description
+    assert "<title>Tipps &quot;CO2&quot; - ClimateQuest</title>" in head
     assert '<meta property="og:type" content="article">' in head
+    german = f"https://climate-quest.de/de/artikel/artikel_detail/{artikel.id}-tipps-co2"
+    assert f'<link rel="canonical" href="{german}">' in head
+    assert (
+        f'<link rel="alternate" hreflang="en" href="https://climate-quest.de/en/artikel/artikel_detail/{artikel.id}-tips">'
+        in head
+    )
     (data,) = structured_data(response)
     assert (data["@type"], data["headline"], data["author"]["name"]) == ("Article", 'Tipps "CO2"', "alice")
-    english = head_of(en_client.get(f"/artikel/artikel_detail/{artikel.id}"))
-    assert "<title>Articles Tips - ClimateQuest</title>" in english
+    assert data["mainEntityOfPage"] == german
+    english = head_of(en_client.get(f"/artikel/artikel_detail/{artikel.id}-tips"))
+    assert "<title>Tips - ClimateQuest</title>" in english
     assert "Save CO2 every day." in english
+
+
+@pytest.mark.parametrize("suffix", ["", "-old-title"])
+def test_old_article_addresses_move_permanently(client, artikel, suffix):
+    response = client.get(f"/artikel/artikel_detail/{artikel.id}{suffix}?a=1")
+    assert response.status_code == 301
+    assert response.url == f"/de/artikel/artikel_detail/{artikel.id}-tipps-co2?a=1"
+
+
+def test_article_slug_and_excerpt(artikel):
+    artikel.name_de = "Über Straßen: CO₂ sparen"
+    assert artikel.slug == "ueber-strassen-co2-sparen"
+    artikel.content_de = "<h2>Titel</h2><p>A&nbsp;&amp;<br>B</p>"
+    assert artikel.excerpt() == "Titel A & B"
+    artikel.content_de = f"<p>{'wort ' * 100}</p>"
+    assert len(artikel.excerpt()) <= 155
+    artikel.name_de = "气候"
+    assert artikel.get_absolute_url() == f"/artikel/artikel_detail/{artikel.id}"
 
 
 def test_event_page_has_event_structured_data(client, user):
