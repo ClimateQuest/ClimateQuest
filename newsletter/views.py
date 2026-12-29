@@ -5,6 +5,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 
 from core.all_messages import all_messages
+from core.content_pages import language_urls, redirect_to_current_address
 from core.content_wizard import ContentWizard
 from core.i18n import translated_value, translations_of
 from utils.functions import create_notification
@@ -18,9 +19,13 @@ def newsletter_overview(request):
     return render(request, "./newsletter_overview.html", {"newsletters": newsletters})
 
 
-def newsletter_detail(request, newsletter_id):
+def newsletter_detail(request, newsletter_id, slug=None):
     newsletter = get_object_or_404(Newsletter, id=newsletter_id)
-    return render(request, "./newsletter_detail.html", {"newsletter": newsletter})
+    if response := redirect_to_current_address(request, newsletter, slug):
+        return response
+
+    context = {"newsletter": newsletter, **language_urls(request, newsletter)}
+    return render(request, "./newsletter_detail.html", context)
 
 
 @login_required
@@ -36,7 +41,7 @@ def add_newsletter(request):
         newsletter.save()
         send_newsletter(request, newsletter)
         messages.success(request, all_messages["newsletter_created"])
-        return redirect("newsletter_detail", newsletter.id)
+        return redirect(newsletter)
     return render(request, "./add_newsletter.html", {"wizard": wizard})
 
 

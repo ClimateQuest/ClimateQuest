@@ -178,22 +178,22 @@ def make_petition(user: User) -> Petition:
 
 
 @pytest.mark.parametrize(
-    "sitemap_name, factory, url_name, lastmod_field",
+    "sitemap_name, factory, lastmod_field",
     [
-        ("artikel_detail", make_artikel, "artikel_detail", "updated_at"),
-        ("event_detail", make_event, "event_detail", "last_modified"),
-        ("forum_post_detail", make_post, "post_detail", "date_time"),
-        ("newsletter_detail", make_newsletter, "newsletter_detail", "created_at"),
-        ("petition_detail", make_petition, "petition_detail", "created_at"),
+        ("artikel_detail", make_artikel, "updated_at"),
+        ("event_detail", make_event, "last_modified"),
+        ("forum_post_detail", make_post, "date_time"),
+        ("newsletter_detail", make_newsletter, "created_at"),
+        ("petition_detail", make_petition, "created_at"),
     ],
 )
 def test_detail_sitemaps_list_every_object_with_its_modification_date(
-    user: User, sitemap_name: str, factory: Callable, url_name: str, lastmod_field: str
+    user: User, sitemap_name: str, factory: Callable, lastmod_field: str
 ) -> None:
     obj = factory(user)
     sitemap = sitemaps[sitemap_name]
     assert list(sitemap.items()) == [obj]
-    assert sitemap.location(obj) == f"/de{reverse(url_name, args=[obj.id])}"
+    assert sitemap.location(obj) == f"/de{obj.get_absolute_url()}"
     assert sitemap.lastmod(obj) == getattr(obj, lastmod_field)
 
 

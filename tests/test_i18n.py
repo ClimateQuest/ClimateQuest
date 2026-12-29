@@ -35,13 +35,13 @@ def german_only(user):
 
 
 def test_missing_language_falls_back_and_says_so(en_client, german_only):
-    html = en_client.get(f"/artikel/artikel_detail/{german_only.id}").content.decode()
+    html = en_client.get(german_only.get_absolute_url()).content.decode()
     assert "Nur Deutsch" in html and 'class="fallback-notice"' in html
     assert 'lang="de"' in html  # the German text is marked as German for screen readers
 
 
 def test_no_notice_when_the_language_exists(client, german_only):
-    html = client.get(f"/artikel/artikel_detail/{german_only.id}").content.decode()
+    html = client.get(german_only.get_absolute_url()).content.decode()
     assert 'class="fallback-notice"' not in html
 
 
@@ -225,7 +225,7 @@ def test_newsletter_goes_to_every_subscriber_in_their_language(client, staff, ma
         ),
     )
     newsletter = Newsletter.objects.get()
-    assert response.url == f"/newsletter/newsletter_detail/{newsletter.id}"
+    assert response.url == newsletter.get_absolute_url()
     assert not Benachrichtigung.objects.filter(user=unsubscribed).exists()
     assert Benachrichtigung.objects.get(user=german).benachrichtigung_de == "Titel"
     bodies = {message.to[0]: message.body for message in mail.outbox}
@@ -243,7 +243,7 @@ def test_newsletter_needs_confirmation_and_texts(client, staff):
 def test_newsletter_pages(client, db):
     newsletter = Newsletter.objects.create(title_de="Alt", content_de="<p>a</p>")
     assert list(client.get("/newsletter/newsletter_overview/").context["newsletters"]) == [newsletter]
-    assert client.get(f"/newsletter/newsletter_detail/{newsletter.id}").status_code == 200
+    assert client.get(newsletter.get_absolute_url()).status_code == 200
     assert client.get("/newsletter/newsletter_detail/999").status_code == 404
 
 

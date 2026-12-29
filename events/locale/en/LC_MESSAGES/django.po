@@ -92,11 +92,6 @@ msgstr "Do you really want to delete this event?"
 msgid "Event löschen"
 msgstr "Delete Event"
 
-#: events/templates/event_detail.html:6
-#, python-format
-msgid "Event %(name)s"
-msgstr "Event %(name)s"
-
 #: events/templates/event_detail.html:45
 #, python-format
 msgid ""

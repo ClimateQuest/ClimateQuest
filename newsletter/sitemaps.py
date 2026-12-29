@@ -26,4 +26,4 @@ class NewsletterDetailSitemap(Sitemap):
         return obj.created_at
 
     def location(self, obj):
-        return reverse("newsletter_detail", args=[obj.id])
+        return obj.get_absolute_url()

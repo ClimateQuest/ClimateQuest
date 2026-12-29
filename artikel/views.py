@@ -6,6 +6,7 @@ from django.utils.translation import gettext_lazy as _
 
 from core import translated_queries
 from core.all_messages import all_messages
+from core.content_pages import language_urls, redirect_to_current_address
 from core.content_wizard import ContentWizard
 from core.overviews import order_label, order_options, selected_category
 from utils.functions import parse_id
@@ -107,7 +108,7 @@ def add_artikel(request):
     if request.method == "POST" and wizard.is_valid():
         artikel = _save_artikel(wizard, Artikel(creator=request.user))
         messages.success(request, all_messages["successfully_created_artikel"])
-        return redirect("artikel_detail", artikel.id)
+        return redirect(artikel)
     return render(request, "add_artikel.html", {"wizard": wizard})
 
 
@@ -119,7 +120,7 @@ def edit_artikel(request, artikel_id):
         return redirect("artikel_overview")
     if artikel.creator != request.user:
         messages.error(request, all_messages["not_authorized_to_visit"])
-        return redirect("artikel_detail", artikel.id)
+        return redirect(artikel)
 
     if request.method == "POST" and "delete_artikel" in request.POST:
         artikel.delete()
@@ -129,7 +130,7 @@ def edit_artikel(request, artikel_id):
     if request.method == "POST" and wizard.is_valid():
         _save_artikel(wizard, artikel)
         messages.success(request, all_messages["successfully_edited_artikel"])
-        return redirect("artikel_detail", artikel_id=artikel.id)
+        return redirect(artikel)
     return render(request, "edit_artikel.html", {"artikel": artikel, "wizard": wizard})
 
 
@@ -182,7 +183,7 @@ def _toggle_blocked(request, artikel):
     artikel.save()
 
 
-def artikel_detail(request, artikel_id):
+def artikel_detail(request, artikel_id, slug=None):
     artikel = (
         Artikel.objects.select_related("creator", "category")
         .prefetch_related("comments__user", "comments__answers__user")
@@ -192,6 +193,9 @@ def artikel_detail(request, artikel_id):
     if artikel is None:
         messages.error(request, all_messages["artikel_not_existing"])
         return redirect("artikel_overview")
+
+    if response := redirect_to_current_address(request, artikel, slug):
+        return response
 
     if request.method == "POST" and request.user.is_authenticated:
         post = request.POST
@@ -206,10 +210,11 @@ def artikel_detail(request, artikel_id):
             handler = _toggle_blocked
         if handler:
             handler(request, artikel)
-            return redirect("artikel_detail", artikel_id)
+            return redirect(artikel)
 
     has_liked = request.user.is_authenticated and artikel.like.filter(id=request.user.id).exists()
-    return render(request, "artikel_detail.html", {"artikel": artikel, "has_liked": has_liked})
+    context = {"artikel": artikel, "has_liked": has_liked, **language_urls(request, artikel)}
+    return render(request, "artikel_detail.html", context)
 
 
 @login_required
@@ -226,4 +231,4 @@ def add_like(request, artikel_id):
     else:
         artikel.like.add(request.user)
         messages.success(request, all_messages["successfully_added_like"])
-    return redirect("artikel_detail", artikel_id)
+    return redirect(artikel)

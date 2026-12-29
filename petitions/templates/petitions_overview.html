@@ -134,7 +134,7 @@
                 </details>
 
                 <a class="event-link"
-                   href="{% url 'petition_detail' single_petition.id %}">{% trans "Details ansehen" %}</a>
+                   href="{{ single_petition.get_absolute_url }}">{% trans "Details ansehen" %}</a>
             </section>
         {% endfor %}
     {% else %}

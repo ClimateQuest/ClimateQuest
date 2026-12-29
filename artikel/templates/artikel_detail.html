@@ -1,16 +1,14 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block meta %}
-    <meta name="description"
-          content="{% blocktranslate with name=artikel.name %}Lies den Artikel '{{ name }}' bei ClimateQuest. Hinterlasse Kommentare oder Antworten, um konstruktive Kritik, Fragen oder Anmerkungen hinzuzufügen.{% endblocktranslate %}">
+    <meta name="description" content="{{ artikel.excerpt|default:artikel.name }}">
 {% endblock %}
 
-{% block title %}{% trans 'Artikel' %} {{ artikel.name }}{% endblock %}
+{% block title %}{{ artikel.name }}{% endblock %}
 {% block social %}
     <meta property="og:type" content="article">
     <meta property="og:title" content="{{ artikel.name }}">
-    <meta property="og:description"
-          content="{{ artikel.content|striptags|truncatechars:155 }}">
+    <meta property="og:description" content="{{ artikel.excerpt|default:artikel.name }}">
 {% endblock %}
 {% block structured_data %}
     <script type="application/ld+json">

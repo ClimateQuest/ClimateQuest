@@ -136,7 +136,7 @@ def test_add_artikel(logged_in, user, artikel_category):
     assert page.context["wizard"].selected_languages == ["de"]  # the visitor's language is preselected
     response = logged_in.post("/artikel/add_artikel/", artikel_form(content="<p>hi</p><script>x</script>"))
     created = Artikel.objects.get()
-    assert response.url == f"/artikel/artikel_detail/{created.id}"
+    assert response.url == created.get_absolute_url()
     assert created.creator == user and "<script" not in created.content_de and "<script" not in created.content_en
     assert (created.name_de, created.name_en, created.category) == ("N", "N en", artikel_category)
 
@@ -219,7 +219,7 @@ def test_artikel_detail_and_comments(logged_in, user, other, artikel, django_ass
     comment.answers.add(ArtikelAnswer.objects.create(answer="a", user=user))
     artikel.comments.add(comment)
     with django_assert_max_num_queries(12):
-        response = logged_in.get(f"/artikel/artikel_detail/{artikel.id}")
+        response = logged_in.get(artikel.get_absolute_url())
     assert response.context["has_liked"] is False
     response = logged_in.post(f"/artikel/artikel_detail/{artikel.id}", {"add_comment": "1", "comment": "  hello  "})
     assert flash(response)[-1] == msg("successfully_asked_comment")
@@ -243,7 +243,7 @@ def test_artikel_detail_validation(logged_in, artikel, other):
         f"/artikel/artikel_detail/{artikel.id}",
         {"answer_comment": "1", "comment_id": foreign_comment.id, "answer": "x"},
     )
-    assert response.url == f"/artikel/artikel_detail/{artikel.id}"
+    assert response.url == artikel.get_absolute_url()
     assert flash(response)[-1] == msg("internal_error")
     assert not foreign_comment.answers.exists()
     for comment_id in ("999", "abc", ""):
@@ -282,7 +282,7 @@ def test_artikel_moderation(client, staff, artikel):
     assert flash(client.post(url, {"block": "1"}))[-1] == msg("successfully_blocked_article")
     artikel.refresh_from_db()
     assert artikel.blocked and artikel.msg_if_wrong is None  # the generic, translated message is shown
-    assert "Dieser Artikel enthält Fake News" in client.get(url).content.decode()
+    assert "Dieser Artikel enthält Fake News" in client.get(artikel.get_absolute_url()).content.decode()
     assert flash(client.post(url, {"block": "1"}))[-1] == msg("successfully_unblocked_article")
     client.post(url, {"block": "1", "block_msg": "wrong!"})
     artikel.refresh_from_db()
@@ -301,7 +301,7 @@ def test_non_staff_cannot_moderate(logged_in, artikel):
 def test_like_artikel(client, user, other, artikel):
     client.force_login(other)
     assert flash(client.get(f"/artikel/add_like/{artikel.id}"))[-1] == msg("successfully_added_like")
-    assert client.get(f"/artikel/artikel_detail/{artikel.id}").context["has_liked"] is True
+    assert client.get(artikel.get_absolute_url()).context["has_liked"] is True
     assert flash(client.get(f"/artikel/add_like/{artikel.id}"))[-1] == msg("successfully_removed_like")
     client.force_login(user)
     assert flash(client.get(f"/artikel/add_like/{artikel.id}"))[-1] == msg("not_allowed_to_like_own_article")
@@ -423,7 +423,7 @@ def test_events_overview_invalid_participant_search(client, event):
 
 def test_event_detail_participation_and_questions(client, user, other, event):
     client.force_login(other)
-    url = f"/events/detail/{event.id}/"
+    url = event.get_absolute_url()
     assert client.get(url).status_code == 200
     assert flash(client.post(url, {"become_member": "1"}))[-1] == msg("joined_event")
     assert event.participants.filter(id=other.id).exists()
@@ -449,10 +449,10 @@ def test_event_detail_participation_and_questions(client, user, other, event):
 
 
 def test_event_detail_anonymous_cannot_participate(client, event):
-    response = client.post(f"/events/detail/{event.id}/", {"become_member": "1"})
+    response = client.post(event.get_absolute_url(), {"become_member": "1"})
     assert response.status_code == 200
     assert not event.participants.exists()
-    assert client.post(f"/events/detail/{event.id}/", {"ask_question": "1", "question": "x"}).status_code == 200
+    assert client.post(event.get_absolute_url(), {"ask_question": "1", "question": "x"}).status_code == 200
     assert not Question.objects.exists()
     assert flash(client.get("/events/detail/999/"))[-1] == msg("event_not_existing")
 
@@ -460,7 +460,7 @@ def test_event_detail_anonymous_cannot_participate(client, event):
 def test_event_answer_must_belong_to_event(logged_in, event, other):
     foreign = Question.objects.create(question="q", user=other)
     response = logged_in.post(
-        f"/events/detail/{event.id}/", {"answer_question": "1", "question_id": foreign.id, "answer": "x"}
+        event.get_absolute_url(), {"answer_question": "1", "question_id": foreign.id, "answer": "x"}
     )
     assert flash(response)[-1] == msg("internal_error")
     assert not foreign.answers.exists()
@@ -470,7 +470,7 @@ def test_add_event(logged_in, user):
     assert logged_in.get("/events/add/").status_code == 200
     response = logged_in.post("/events/add/", event_form(description="<p>x</p><script>y</script>"))
     event = Event.objects.get()
-    assert response.url == f"/events/detail/{event.id}/"
+    assert response.url == event.get_absolute_url()
     assert (event.creator, event.duration) == (user, 2.5)
     assert "<script" not in event.description
 
@@ -513,7 +513,7 @@ def test_edit_event(logged_in, other, event):
     assert event.name == "Renamed"
     assert "Renamed" in Benachrichtigung.objects.get(user=other).benachrichtigung_de
     bad = logged_in.post(f"/events/edit/{event.id}/", {"edit": "1", **event_form(name="")})
-    assert response.url == f"/events/detail/{event.id}/" and wizard_messages(bad)
+    assert response.url == event.get_absolute_url() and wizard_messages(bad)
     deleted = logged_in.post(f"/events/edit/{event.id}/", {"delete": "1"})
     assert deleted.url == "/events/overview/"
     assert not Event.objects.exists()
@@ -628,7 +628,7 @@ def test_add_forum_post_sanitizes_content(logged_in, user, forum_category):
         forum_form(content="<p>ok</p><script>alert(1)</script><img src=x onerror=alert(1)>"),
     )
     created = ForumPost.objects.get()
-    assert response.url == f"/forum/post_detail/{created.id}/"
+    assert response.url == created.get_absolute_url()
     assert "<script" not in created.content and "onerror" not in created.content
     assert "<p>ok</p>" in created.content
 
@@ -665,23 +665,21 @@ def test_edit_forum_post_adds_a_language(logged_in, post, other):
 def test_post_detail_and_answer(logged_in, user, other, post):
     client = logged_in
     client.force_login(other)
-    assert client.get(f"/forum/post_detail/{post.id}/").status_code == 200
-    response = client.post(
-        f"/forum/post_detail/{post.id}/", {"is_truth": "on", "content": "<p>a</p><script>x</script>"}
-    )
-    assert response.url == f"/forum/post_detail/{post.id}/"
+    assert client.get(post.get_absolute_url()).status_code == 200
+    response = client.post(post.get_absolute_url(), {"is_truth": "on", "content": "<p>a</p><script>x</script>"})
+    assert response.url == post.get_absolute_url()
     answer = ForumAnswer.objects.get()
     assert "<script" not in answer.content
     assert Benachrichtigung.objects.get(user=user).benachrichtigung_de == "Deine Forumsfrage wurde beantwortet"
-    assert flash(client.post(f"/forum/post_detail/{post.id}/", {"content": "x"}))[-1] == msg("not_is_truth")
-    assert flash(client.post(f"/forum/post_detail/{post.id}/", {"is_truth": "on", "content": ""}))[-1] == msg(
+    assert flash(client.post(post.get_absolute_url(), {"content": "x"}))[-1] == msg("not_is_truth")
+    assert flash(client.post(post.get_absolute_url(), {"is_truth": "on", "content": ""}))[-1] == msg(
         "missing_required_inputs"
     )
     assert str(answer) == "Antwort von bob auf Frage"
 
 
 def test_post_detail_anonymous_and_missing(client, post):
-    assert client.post(f"/forum/post_detail/{post.id}/", {"is_truth": "on", "content": "x"}).status_code == 200
+    assert client.post(post.get_absolute_url(), {"is_truth": "on", "content": "x"}).status_code == 200
     assert not ForumAnswer.objects.exists()
     assert flash(client.get("/forum/post_detail/999/"))[-1] == msg("post_not_found")
 
@@ -721,7 +719,7 @@ def test_add_petition(logged_in, user, petition_category):
     assert logged_in.get("/petitions/add_petition/").status_code == 200
     response = logged_in.post("/petitions/add_petition/", petition_form(content="<p>x</p><script>y</script>"))
     created = Petition.objects.get()
-    assert response.url == f"/petitions/petition_detail/{created.id}/"
+    assert response.url == created.get_absolute_url()
     assert created.goal == 25 and "<script" not in created.content_de
 
 
@@ -748,7 +746,7 @@ def test_add_petition_requires_texts_and_a_category(logged_in, petition_category
 
 def test_petition_detail_sign_and_comment(client, user, other, petition, django_assert_max_num_queries):
     client.force_login(other)
-    url = f"/petitions/petition_detail/{petition.id}/"
+    url = petition.get_absolute_url()
     with django_assert_max_num_queries(14):
         assert client.get(url).status_code == 200
     assert flash(client.post(url, {"sign": "1"}))[-1] == msg("petition_signed")
@@ -769,7 +767,7 @@ def test_petition_detail_sign_and_comment(client, user, other, petition, django_
 
 
 def test_petition_detail_anonymous_and_missing(client, petition):
-    assert client.post(f"/petitions/petition_detail/{petition.id}/", {"sign": "1"}).status_code == 200
+    assert client.post(petition.get_absolute_url(), {"sign": "1"}).status_code == 200
     assert not petition.signs.exists()
     assert flash(client.get("/petitions/petition_detail/999/"))[-1] == msg("petition_not_found")
 
@@ -795,7 +793,7 @@ def test_petition_updates(logged_in, other, petition):
     url = f"/petitions/edit_petition/{petition.id}/update/"
     assert logged_in.get(url).status_code == 200
     response = logged_in.post(url, update_form())
-    assert response.url == f"/petitions/petition_detail/{petition.id}/"
+    assert response.url == petition.get_absolute_url()
     assert flash(response)[-1] == msg("successfully_saved_update")
     update = petition.updates.get()
     assert "Update" in Benachrichtigung.objects.get(user=other).benachrichtigung_de

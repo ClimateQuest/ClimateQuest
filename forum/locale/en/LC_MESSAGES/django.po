@@ -71,11 +71,6 @@ msgstr "Edit post"
 msgid "Beitrag <a href=\"%(detail_url)s\">%(title)s</a> bearbeiten"
 msgstr "Edit post <a href=\"%(detail_url)s\">%(title)s</a>"
 
-#: forum/templates/forum_detail.html:8
-#, python-format
-msgid "Post %(title)s"
-msgstr "Post %(title)s"
-
 #: forum/templates/forum_detail.html:34
 #, python-format
 msgid "<a href=\"%(url)s\">Post</a> <i>%(title)s</i>"

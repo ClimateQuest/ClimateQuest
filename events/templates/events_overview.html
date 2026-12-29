@@ -147,8 +147,7 @@
                     </div>
                 </details>
 
-                {% url 'event_detail' event.id as event_detail_url %}
-                <a class="event-link" href="{{ event_detail_url }}">{% trans "Details ansehen" %}</a>
+                <a class="event-link" href="{{ event.get_absolute_url }}">{% trans "Details ansehen" %}</a>
             </section>
         {% endfor %}
     {% else %}

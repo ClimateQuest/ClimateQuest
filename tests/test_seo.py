@@ -17,6 +17,9 @@ from django.utils import timezone
 from artikel.models import Artikel
 from artikel.models import Category as ArtikelCategory
 from events.models import Event
+from forum.models import Category as ForumCategory
+from forum.models import ForumPost
+from newsletter.models import Newsletter
 from petitions.models import Category as PetitionCategory
 from petitions.models import Petition
 
@@ -140,16 +143,41 @@ def artikel(user: User) -> Artikel:
 
 
 def test_article_page_describes_itself(client, en_client, artikel):
-    response = client.get(f"/artikel/artikel_detail/{artikel.id}")
+    response = client.get(f"/artikel/artikel_detail/{artikel.id}-tipps-co2")
     head = head_of(response)
-    assert 'content="Spare CO2 im Alltag."' in head  # og:description
-    assert "<title>Artikel Tipps" in head
+    assert head.count('content="Spare CO2 im Alltag."') == 2  # description and og:description
+    assert "<title>Tipps &quot;CO2&quot; - ClimateQuest</title>" in head
     assert '<meta property="og:type" content="article">' in head
+    german = f"https://climate-quest.de/de/artikel/artikel_detail/{artikel.id}-tipps-co2"
+    assert f'<link rel="canonical" href="{german}">' in head
+    assert (
+        f'<link rel="alternate" hreflang="en" href="https://climate-quest.de/en/artikel/artikel_detail/{artikel.id}-tips">'
+        in head
+    )
     (data,) = structured_data(response)
     assert (data["@type"], data["headline"], data["author"]["name"]) == ("Article", 'Tipps "CO2"', "alice")
-    english = head_of(en_client.get(f"/artikel/artikel_detail/{artikel.id}"))
-    assert "<title>Articles Tips - ClimateQuest</title>" in english
+    assert data["mainEntityOfPage"] == german
+    english = head_of(en_client.get(f"/artikel/artikel_detail/{artikel.id}-tips"))
+    assert "<title>Tips - ClimateQuest</title>" in english
     assert "Save CO2 every day." in english
+
+
+@pytest.mark.parametrize("suffix", ["", "-old-title"])
+def test_old_article_addresses_move_permanently(client, artikel, suffix):
+    response = client.get(f"/artikel/artikel_detail/{artikel.id}{suffix}?a=1")
+    assert response.status_code == 301
+    assert response.url == f"/de/artikel/artikel_detail/{artikel.id}-tipps-co2?a=1"
+
+
+def test_article_slug_and_excerpt(artikel):
+    artikel.name_de = "Über Straßen: CO₂ sparen"
+    assert artikel.slug == "ueber-strassen-co2-sparen"
+    artikel.content_de = "<h2>Titel</h2><p>A&nbsp;&amp;<br>B</p>"
+    assert artikel.excerpt() == "Titel A & B"
+    artikel.content_de = f"<p>{'wort ' * 100}</p>"
+    assert len(artikel.excerpt()) <= 155
+    artikel.name_de = "气候"
+    assert artikel.get_absolute_url() == f"/artikel/artikel_detail/{artikel.id}"
 
 
 def test_event_page_has_event_structured_data(client, user):
@@ -161,7 +189,7 @@ def test_event_page_has_event_structured_data(client, user):
         duration=1,
         creator=user,
     )
-    response = client.get(f"/events/detail/{event.id}/")
+    response = client.get(event.get_absolute_url())
     assert '<meta name="description" content="Müll sammeln">' in head_of(response)
     (data,) = structured_data(response)
     assert (data["@type"], data["name"], data["location"]["name"]) == ("Event", "Clean-up", "Berlin")
@@ -177,9 +205,9 @@ def test_petition_description_contains_the_petition(client, user):
         creator=user,
         category=PetitionCategory.objects.create(title="Umwelt"),
     )
-    head = head_of(client.get(f"/petitions/petition_detail/{petition.id}/"))
+    head = head_of(client.get(petition.get_absolute_url()))
     assert '<meta name="description" content="Bitte unterschreiben.">' in head
-    assert '<meta property="og:title" content="Petition Rettet den Wald">' in head
+    assert '<meta property="og:title" content="Rettet den Wald">' in head
 
 
 # ---- crawler files ---------------------------------------------------------------------------------------
@@ -207,3 +235,62 @@ def test_manifest_points_to_the_store_apps():
     assert manifest["prefer_related_applications"] is True
     assert {app["platform"] for app in manifest["related_applications"]} == {"play", "itunes"}
     assert all(icon["type"] == "image/png" for icon in manifest["icons"])
+
+
+def _newsletter(user: User) -> Newsletter:
+    return Newsletter.objects.create(title_de="Grüße", title_en="Greetings", content_de="<p>Hallo</p><p>Welt</p>")
+
+
+def _petition(user: User) -> Petition:
+    category = PetitionCategory.objects.create(title="c")
+    return Petition.objects.create(
+        title_de="Grüße",
+        title_en="Greetings",
+        content_de="<p>Hallo</p><p>Welt</p>",
+        goal=1,
+        creator=user,
+        category=category,
+    )
+
+
+def _post(user: User) -> ForumPost:
+    category = ForumCategory.objects.create(title="c")
+    return ForumPost.objects.create(
+        title_de="Grüße", title_en="Greetings", content_de="<p>Hallo</p><p>Welt</p>", creator=user, category=category
+    )
+
+
+def _event(user: User) -> Event:
+    return Event.objects.create(
+        name_de="Grüße",
+        name_en="Greetings",
+        description_de="<p>Hallo</p><p>Welt</p>",
+        adress="Berlin",
+        date_time=timezone.now(),
+        duration=1,
+        creator=user,
+    )
+
+
+@pytest.mark.parametrize(
+    "factory, path, end",
+    [
+        (_newsletter, "/newsletter/newsletter_detail/", ""),
+        (_petition, "/petitions/petition_detail/", "/"),
+        (_post, "/forum/post_detail/", "/"),
+        (_event, "/events/detail/", "/"),
+    ],
+)
+def test_content_pages_have_readable_addresses_and_descriptions(client, user, factory, path, end):
+    page = factory(user)
+    german = f"{path}{page.pk}-gruesse{end}"
+    for old in (f"{path}{page.pk}{end}", f"{path}{page.pk}-old{end}"):
+        response = client.get(old)
+        assert (response.status_code, response.url) == (301, f"/de{german}")
+    head = head_of(client.get(german))
+    assert "<title>Grüße - ClimateQuest</title>" in head
+    assert '<meta property="og:title" content="Grüße">' in head
+    assert head.count('content="Hallo Welt"') == 2  # description and og:description
+    assert f'<link rel="canonical" href="https://climate-quest.de/de{german}">' in head
+    english = f"https://climate-quest.de/en{path}{page.pk}-greetings{end}"
+    assert f'<link rel="alternate" hreflang="en" href="{english}">' in head

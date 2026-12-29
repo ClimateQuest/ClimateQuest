@@ -3,6 +3,8 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
 
+from core.content_pages import ContentPage
+
 
 # Create your models here.
 class Answer(models.Model):
@@ -31,7 +33,10 @@ class Category(models.Model):
         return self.title
 
 
-class Artikel(models.Model):
+class Artikel(ContentPage, models.Model):
+    detail_url_name = "artikel_detail"
+    title_field = "name"
+
     name = models.CharField(max_length=100)  # translated (see translation.py)
     content = models.TextField()  # translated
     comments = models.ManyToManyField(Comment, related_name="artikel", blank=True)
