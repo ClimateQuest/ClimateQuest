@@ -78,7 +78,7 @@ Priority: 🔴 do first · 🟠 large effect · 🟢 worthwhile
     and no keyword stuffing.
 25. [x] 🟠 **A real English translation** (en-US and en-GB), not the German text.
 26. [x] 🟠 **Feature graphic (1024×500), promo video (❌), screenshots** with captions as in 16, plus tablet screenshots.
-27. 🟠 **In-app review on Android:** the website can only ask the iOS app. Add the Play In-App Review API to the Android
+27. [x] 🟠 **In-app review on Android:** the website can only ask the iOS app. Add the Play In-App Review API to the Android
     app (TWA/native shell). Trigger it at the same moments as on iOS, and reply to reviews.
 28. 🟢 **Custom store listings** (schools, companies, countries) and **store listing experiments** (A/B tests for icon,
     screenshots, short description).
@@ -91,7 +91,7 @@ Priority: 🔴 do first · 🟠 large effect · 🟢 worthwhile
 
 ## E. Growth and content
 
-33. 🟠 **Landing pages and articles for search queries** (public, German and English, each linking to the app):
+33. [x] 🟠 **Landing pages and articles for search queries** (public, German and English, each linking to the app):
     "CO₂ im Alltag sparen – Tipps", "Klimaschutz in der Schule – Projektideen", "Nachhaltigkeits-Challenge für
     Familien", "CO₂-Fußabdruck berechnen", "Klimaschutz im Unternehmen".
 34. 🟢 **Seasonal content** (Earth Hour, Buy Nothing Day, a climate-friendly Christmas) at the right time, combined with
