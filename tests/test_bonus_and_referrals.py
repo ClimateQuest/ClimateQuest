@@ -1,15 +1,18 @@
 import datetime
 from unittest import mock
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.utils import timezone
+from django.utils.html import escapejs
 
 from aktionen.models import Aktion, BonusEvent
 from home.models import Benachrichtigung
 from personals.referrals import (
     REFERRAL_BONUS_KLIMAPUNKTE,
+    REFERRAL_QUERY_PARAMETER,
     REFERRAL_SESSION_KEY,
     referral_code,
     referral_path,
@@ -125,9 +128,15 @@ def test_add_view_without_event_has_no_banner(logged_in, action_type):
 
 def test_dashboard_shows_banner_and_invite_link(logged_in, user, levels):
     make_event()
-    html = logged_in.get("/dashboard/").content.decode()
+    response = logged_in.get("/dashboard/")
+    html = response.content.decode()
     assert "bonus-event-banner" in html
-    assert referral_path(user).replace("&", "&amp;") in html
+    # The link is only handed to the share button's script, escaped for JavaScript.
+    invite_url = response.context["invite_url"]
+    assert f"shareDifferentLink('{escapejs(invite_url)}')" in html
+    # The code is timestamped, so compare whom the link invites instead of the link itself.
+    query = parse_qs(urlsplit(invite_url).query)
+    assert referrer_from_code(query[REFERRAL_QUERY_PARAMETER][0]) == user
 
 
 def test_admin_can_create_events(client, staff):

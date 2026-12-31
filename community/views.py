@@ -376,7 +376,7 @@ def community_detail(request, community_id, family_id):
 
     families = list(community.members.prefetch_related("members"))
     user_ids = {member.id for family_ in families for member in family_.members.all()}
-    points = get_klimapunkte_by_user(user_ids, period.start, period.end)
+    points = get_klimapunkte_by_user(user_ids, period.start, period.end, include_additional=period.is_total)
     ranking = [
         {
             "member": family_,
