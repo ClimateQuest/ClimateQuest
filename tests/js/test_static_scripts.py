@@ -253,7 +253,9 @@ def test_christmas_waits_for_the_document_and_loads_once(make_site):
     site.serve("/head", "<html><head><script>window.gettext = (t) => t;</script>"
                "<script src='/static/js/christmas.js'></script></head><body></body></html>")  # fmt: skip
     expect(site.open("/head").locator("#xmas-snow")).to_have_count(1)
-    site.serve("/twice", "<html><body><button id='xmas-toggle'></button><script src='/static/js/christmas.js'></script>")
+    site.serve(
+        "/twice", "<html><body><button id='xmas-toggle'></button><script src='/static/js/christmas.js'></script>"
+    )
     page = site.open("/twice")
     expect(page.locator("#xmas-snow")).to_have_count(0)
 
@@ -347,9 +349,7 @@ def test_wizard_without_a_select_all_box(member, forum_category):
 
 def test_wizard_checks_the_browser_validity(member, forum_category):
     page = member.open("/de/forum/add_forum_post/")
-    page.evaluate(
-        "document.querySelector('#wizard-step-de input[name=de-title]').setAttribute('pattern', 'a+')"
-    )
+    page.evaluate("document.querySelector('#wizard-step-de input[name=de-title]').setAttribute('pattern', 'a+')")
     next_step(page, "languages")
     step(page, "de").locator(".ql-editor").fill("Inhalt")
     step(page, "de").locator("input[name=de-title]").fill("b")
@@ -364,8 +364,8 @@ def test_wizard_opens_the_first_step_with_an_error(member, forum_category):
         "const form = document.querySelector('[data-content-wizard]');"
         "form.dataset.initialStep = 'details';"
         "form.insertAdjacentHTML('afterbegin', '<div data-wizard-error-summary tabindex=\"-1\">"
-        "<a data-wizard-goto href=\"#wizard-step-languages\">l</a>"
-        "<a data-wizard-goto href=\"#wizard-step-en\">en</a></div>');"
+        '<a data-wizard-goto href="#wizard-step-languages">l</a>'
+        '<a data-wizard-goto href="#wizard-step-en">en</a></div>\');'
         "document.dispatchEvent(new Event('DOMContentLoaded'));"
     )
     expect(step(page, "details")).to_be_visible()

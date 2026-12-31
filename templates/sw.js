@@ -52,8 +52,8 @@ self.addEventListener('fetch', (event) => {
 });
 
 self.addEventListener('push', function (event) {
-    const eventInfo = event.data.text();
-    const data = JSON.parse(eventInfo);
+    // A push service may wake the worker without a payload.
+    const data = event.data ? JSON.parse(event.data.text()) : {};
     const head = data.head || 'New Notification';
     const body = data.body || 'New notification';
     const url = data.url || '/benachrichtigungen/'

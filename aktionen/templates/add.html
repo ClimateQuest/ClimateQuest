@@ -408,7 +408,8 @@
         };
 
         document.addEventListener('DOMContentLoaded', function () {
-            const today = new Date().toISOString().split("T")[0];
+            // The date in the user's time zone, which the server validates against (not the UTC date).
+            const today = '{% now "Y-m-d" %}';
             let dateInput = document.getElementById('action_date');
             dateInput.setAttribute('max', today);
             dateInput.setAttribute('value', today)

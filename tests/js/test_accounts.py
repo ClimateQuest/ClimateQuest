@@ -218,7 +218,6 @@ def test_browser_time_zone_is_taken_over(member, zone, selected):
 def test_messages_scroll_to_the_top(member):
     member.flash("Gespeichert")
     page = member.prepare()
-    page.clock.install()
+    page.add_init_script("window.scrolledTo = []; window.scrollTo = (options) => window.scrolledTo.push(options.top);")
     member.open("/de/personals/settings/#email_h3", page)
-    page.clock.run_for(200)
-    page.wait_for_function("location.hash === '' && window.scrollY === 0")
+    page.wait_for_function("location.hash === '' && window.scrolledTo.includes(0)")

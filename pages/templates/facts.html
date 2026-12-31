@@ -1188,11 +1188,6 @@
                 ticker.textContent = fmt(Math.floor((performance.now() - startedAt) / 1000 * 1185), 0) + ' t';
             }, 100);
 
-            const appLink = document.getElementById('hq-app-link');
-            if (appLink && typeof isStandalone !== 'undefined' && !isStandalone) {
-                appLink.hidden = false;
-            }
-
             try {
                 stage.focus({preventScroll: true});
             } catch (e) {

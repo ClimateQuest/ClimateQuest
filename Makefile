@@ -10,12 +10,16 @@ PROJECT_APPS = aktionen artikel community core events family forum hall_of_fame 
 test: migrations-check test-sqlite test-postgres
 
 test-sqlite:
+	$(PYTHON) -m tests.js.coverage erase
 	TEST_DB=sqlite $(PYTHON) -m coverage run -m pytest -q
 	$(PYTHON) -m coverage report --fail-under=100
+	$(PYTHON) -m tests.js.coverage
 
 test-postgres:
+	$(PYTHON) -m tests.js.coverage erase
 	TEST_DB=postgres $(PYTHON) -m coverage run -m pytest -q
 	$(PYTHON) -m coverage report --fail-under=100
+	$(PYTHON) -m tests.js.coverage
 
 lint:
 	$(PYTHON) -m ruff check .

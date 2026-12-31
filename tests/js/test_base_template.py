@@ -103,7 +103,7 @@ def test_mobile_navigation_overlays(make_site, user):
     # Triggers and close buttons without an overlay do nothing.
     page.evaluate(
         "document.getElementById('header').insertAdjacentHTML('beforeend', "
-        "'<a class=\"mobile-menu-trigger\" data-menu=\"none\">n</a><a class=\"mobile-menu-close\">c</a>');"
+        '\'<a class="mobile-menu-trigger" data-menu="none">n</a><a class="mobile-menu-close">c</a>\');'
         "renderMobileNav();"
     )
     page.locator(".mobile-menu-trigger[data-menu=none]").dispatch_event("click")
@@ -289,8 +289,7 @@ def test_confirmation_without_own_text(member, user):
     asked = []
     page.on("dialog", lambda dialog: (asked.append(dialog.message), dialog.dismiss()))
     page.evaluate(
-        "const form = document.querySelector('form.form-confirm');"
-        "delete form.dataset.confirm; form.requestSubmit()"
+        "const form = document.querySelector('form.form-confirm');delete form.dataset.confirm; form.requestSubmit()"
     )
     assert asked == ["Bist du sicher?"]
 
@@ -307,9 +306,7 @@ def forum_post(user):
 
 
 def test_disallowed_html_is_listed(page):
-    found = page.evaluate(
-        "findDisallowedHtml('<style>a{}</style><p class=\"x\">a<img src=\"y\"></p><a href=\"/\">l</a>')"
-    )
+    found = page.evaluate('findDisallowedHtml(\'<style>a{}</style><p class="x">a<img src="y"></p><a href="/">l</a>\')')
     assert found == ["p[class]", "<img>", "<style>"]
 
 

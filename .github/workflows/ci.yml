@@ -26,5 +26,6 @@ jobs:
           python-version: "3.13"
       - run: sudo apt-get update && sudo apt-get install -y gettext
       - run: pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
       - run: make lint
       - run: make test

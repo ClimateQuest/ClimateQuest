@@ -54,7 +54,8 @@
 
     <script nonce="{{ request.csp_script_nonce }}">
         document.addEventListener('DOMContentLoaded', function () {
-            const today = new Date().toISOString().split("T")[0];
+            // The date in the user's time zone, which the server validates against (not the UTC date).
+            const today = '{% now "Y-m-d" %}';
             let startDate = document.getElementById('start_date');
             startDate.setAttribute('max', today);
             startDate.setAttribute('value', today);

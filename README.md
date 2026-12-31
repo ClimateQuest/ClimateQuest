@@ -131,10 +131,15 @@ Dies startet den integrierten Django‑Entwicklungsserver, ideal für lokale Ent
 
 ## Tests, Linter und Übersetzungen
 
-Entwicklungs-Abhängigkeiten installieren (enthält pytest, coverage, ruff, polib):
+Entwicklungs-Abhängigkeiten installieren (enthält pytest, coverage, Playwright, ruff, polib) und einmalig den
+Browser für die JavaScript-Tests laden:
 
 ```bash
 pip install -r requirements-dev.txt
+```
+
+```bash
+python -m playwright install --with-deps chromium
 ```
 
 Alle Tests inklusive 100 % Coverage auf SQLite **und** PostgreSQL ausführen:
@@ -152,6 +157,25 @@ bash scripts/test_coverage.sh
 
 Für PostgreSQL werden `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` (und optional `PGDATABASE`) gelesen; der Benutzer
 braucht das Recht, die Test-Datenbank anzulegen. Nur eine Datenbank testen: `make test-sqlite` bzw. `make test-postgres`. Zuvor ausführen: `export PGHOST=localhost PGUSER=tester PGPASSWORD=testpw123 PGDATABASE=postgres`!
+
+**JavaScript:** Die Tests in `tests/js` bedienen die echten Seiten in einem Chromium-Browser. Beide Befehle oben
+verlangen auch für das JavaScript 100 % Coverage (Dateien in `static/js` außer der Fremdbibliothek `qrcode.min.js`,
+der Service Worker und alle `<script>`-Blöcke der Templates). Nur diese Tests ausführen:
+
+```bash
+python -m tests.js.coverage erase
+```
+
+```bash
+pytest tests/js
+```
+
+```bash
+python -m tests.js.coverage
+```
+
+Gemessen werden ausgeführte Zeilen und Blöcke; ein `if` ohne `else` gilt als abgedeckt, sobald sein Rumpf lief.
+Bewusst abgeschalteter Code steht zwischen `// js-coverage: off` und `// js-coverage: on`.
 
 ```bash
 make lint      # ruff check + ruff format --check

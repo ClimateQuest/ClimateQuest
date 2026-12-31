@@ -1,6 +1,7 @@
 """Adding and editing actions, distance tracking, the bonus event countdown and the statistics charts."""
 
 import datetime
+from zoneinfo import ZoneInfo
 
 import pytest
 from django.utils import timezone
@@ -29,9 +30,6 @@ def choose(page, category, name: str) -> None:
 def test_action_picker(member, category, action_type, noted_type):
     page = member.open("/de/aktionen/add/")
     modal = page.locator("#modal")
-    today = page.evaluate("new Date().toISOString().split('T')[0]")
-    expect(page.locator("#action_date")).to_have_value(today)
-
     page.locator("#openModal").dispatch_event("click")
     expect(modal).to_have_class("modal active")
     page.locator("#closeModal").dispatch_event("click")
@@ -52,6 +50,17 @@ def test_action_picker(member, category, action_type, noted_type):
     page.locator(".item-btn", has_text="Fahrrad").click()
     expect(page.locator("#action_type_id")).to_have_value(str(action_type.id))
     expect(page.locator("#klimapunkte_anzeige")).to_have_text("Klimapunkte pro Kilometer: 2")
+
+
+def test_new_actions_are_dated_today_in_the_users_time_zone(member, user, action_type):
+    # A zone whose date differs from the UTC date right now.
+    zone = "Pacific/Kiritimati" if timezone.now().hour >= 10 else "Pacific/Pago_Pago"
+    user.usererweitert.time_zone = zone
+    user.usererweitert.save()
+    page = member.open("/de/aktionen/add/")
+    today = datetime.datetime.now(ZoneInfo(zone)).date().isoformat()
+    expect(page.locator("#action_date")).to_have_value(today)
+    expect(page.locator("#action_date")).to_have_attribute("max", today)
 
 
 def test_impact_and_note(member, category, action_type, noted_type):
@@ -232,7 +241,9 @@ def test_tracking_starts_from_the_address(member, distance_type):
 
 def countdown_page(member, seconds: int, **options):
     now = timezone.now().replace(microsecond=0)
-    BonusEvent.objects.create(name="Aktion", start=now - datetime.timedelta(days=1), end=now + datetime.timedelta(days=2))
+    BonusEvent.objects.create(
+        name="Aktion", start=now - datetime.timedelta(days=1), end=now + datetime.timedelta(days=2)
+    )
     page = member.prepare()
     page.clock.install(time=now)
     member.open("/de/aktionen/add/", page)
