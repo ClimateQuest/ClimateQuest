@@ -87,10 +87,11 @@
 
             const btn = document.getElementById('distance-tracking-button');
             btn.style.display = 'block';
-            btn.addEventListener('click', () => {
+            // Replaces the handler of an earlier session, which would record its distance again.
+            btn.onclick = () => {
                 navigator.geolocation.clearWatch(watchId);
                 stopTracking(distance.toFixed(0), id);
-            });
+            };
 
             document.getElementById('distance-tracking-alert').textContent = '{% trans 'Bitte Seite nicht aktualisieren oder verlassen, während die Distanz getrackt wird!!!' %}';
 

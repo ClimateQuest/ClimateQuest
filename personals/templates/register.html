@@ -196,9 +196,7 @@
             number.className = /\d/.test(password) ? "success-message" : "error-message"
             punctuation.className = /[!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~]/.test(password) ? "success-message" : "error-message";
 
-            if (password_lenght.className == "success-message" && uppercase.className == "success-message" && lowercase.className == "success-message" && number.className == "success-message" && punctuation.className == "success-message") {
-                passwordRecommendation = true
-            }
+            passwordRecommendation = password_lenght.className === "success-message" && uppercase.className == "success-message" && lowercase.className == "success-message" && number.className == "success-message" && punctuation.className == "success-message";
         });
 
         document.getElementById('username').addEventListener('input', function () {
