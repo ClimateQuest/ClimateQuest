@@ -5,6 +5,7 @@ from playwright.sync_api import expect
 
 from hall_of_fame.models import HallOfFameEntry
 from home.models import Benachrichtigung
+from tests.js.browser import wait_until
 from tests.js.fakes import STANDALONE
 
 pytestmark = pytest.mark.django_db(transaction=True)
@@ -209,7 +210,7 @@ def test_dashboard_without_a_permission_to_ask_for(dashboard, init):
 def test_dashboard_shares_the_invite_link(dashboard, member):
     member.flash("Angemeldet")
     page = dashboard(path="/de/dashboard/#_=_")
-    page.wait_for_function("location.hash === ''")
+    wait_until(page, "location.hash === ''")
     page.click("#copy-invite-link")
     expect(page.locator("#share-url-display")).to_contain_text("ref=")
 
@@ -263,3 +264,11 @@ def test_hall_of_fame_jumps_to_me(member, user):
     page.locator("#me").evaluate("me => { me.scrollIntoView = () => { window.scrolled = true; }; }")
     page.locator("#to-me").dispatch_event("click")
     assert page.evaluate("window.scrolled")
+
+
+def test_waiting_for_a_late_condition_respects_the_content_security_policy(site):
+    page = site.open("/de/pages/facts/")
+    page.evaluate("setTimeout(() => { window.late = true; }, 300)")
+    wait_until(page, "window.late === true")
+    with pytest.raises(AssertionError, match="never became true"):
+        wait_until(page, "window.never === true", timeout_ms=100)

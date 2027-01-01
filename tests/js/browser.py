@@ -28,6 +28,19 @@ def _is_top_level(request: Request) -> bool:
         return True
 
 
+def wait_until(page: Page, expression: str, timeout_ms: int = 5000) -> None:
+    """Wait until the JavaScript ``expression`` is true.
+
+    Use this instead of ``page.wait_for_function``: that one evaluates a string inside the page, which the content
+    security policy forbids, so it fails whenever the expression is not already true on the first check.
+    """
+    for _attempt in range(timeout_ms // 20):
+        if page.evaluate(expression):
+            return
+        page.wait_for_timeout(20)
+    raise AssertionError(f"never became true: {expression}")
+
+
 class Site:
     """One browser context (its own cookies and storage) on the live server.
 

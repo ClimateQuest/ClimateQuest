@@ -5,6 +5,8 @@ import json
 import pytest
 from playwright.sync_api import expect
 
+from tests.js.browser import wait_until
+
 pytestmark = pytest.mark.django_db(transaction=True)
 
 # Stand-ins for the push APIs of a browser; ``options`` switches single features off or makes them fail.
@@ -102,7 +104,7 @@ def test_page_without_user_meta_tag(site):
     page.add_init_script(f"({BROWSER_FAKES})({json.dumps({'subscribed': True})})")
     site.open("/push", page)
     page.add_script_tag(url="/static/pwa/register_sw.js")
-    page.wait_for_function("localStorage.getItem('push-subscription-synced') === '|https://push.example/abc'")
+    wait_until(page, "localStorage.getItem('push-subscription-synced') === '|https://push.example/abc'")
 
 
 def test_blocked_storage_syncs_every_time(site):
