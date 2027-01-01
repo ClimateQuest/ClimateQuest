@@ -9,7 +9,7 @@ from core.all_messages import all_messages
 from core.content_pages import language_urls, redirect_to_current_address
 from core.content_wizard import ContentWizard
 from core.overviews import order_label, order_options, selected_category
-from utils.functions import clean_html, create_notification
+from utils.functions import clean_html, create_notification, has_visible_text
 
 from .forms import FORUM_POST_FIELDS, ForumPostDetailsForm
 from .models import Answer, Category, ForumPost
@@ -123,11 +123,11 @@ def post_detail(request, post_id, slug=None):
         if request.POST.get("is_truth") != "on":
             messages.error(request, all_messages["not_is_truth"])
             return redirect(post)
-        content = request.POST.get("content")
-        if not content:
+        content = clean_html(request.POST.get("content") or "")
+        if not has_visible_text(content):
             messages.error(request, all_messages["missing_required_inputs"])
             return redirect(post)
-        Answer.objects.create(content=clean_html(content), creator=request.user, forum_post=post)
+        Answer.objects.create(content=content, creator=request.user, forum_post=post)
         create_notification(
             request=request,
             message=_("Deine Forumsfrage wurde beantwortet"),

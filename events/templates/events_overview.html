@@ -175,31 +175,13 @@
             return "{% trans 'noch über ein Jahr entfernt' %}";
         }
 
-        document.querySelectorAll('.event-card').forEach(div => {
+        document.querySelectorAll('section.event-card').forEach(div => {
             const dateSpan = div.querySelector('.event-date');
             const labelSpan = div.querySelector('.event-date-relative');
             const dateStr = dateSpan.dataset.date;
 
             const label = getLabel(dateStr);
             labelSpan.textContent = label;
-        });
-
-        document.addEventListener("DOMContentLoaded", function () {
-            const descriptions = document.querySelectorAll(".description");
-
-            descriptions.forEach(description => {
-                const button = description.querySelector(".toggle-button");
-
-                let shouldBlur = false;
-
-                const textLength = description.textContent.trim().length;
-                if (textLength > 100) {
-                    shouldBlur = true;
-                    description.classList.add("blur-enabled");
-                } else {
-                    description.classList.remove("blur-enabled");
-                }
-            });
         });
     </script>
 {% endblock %}

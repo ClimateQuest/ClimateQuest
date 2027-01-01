@@ -50,6 +50,7 @@ footer{border-top:3px dashed var(--xmas-red);margin-top:24px}
         }
     }
 
+    // js-coverage: off (only used by the switched-off garland and toggle button, see enable() and init())
     function removeCss() {
         if (sheet) {
             document.adoptedStyleSheets = document.adoptedStyleSheets.filter(function (s) {
@@ -73,15 +74,18 @@ footer{border-top:3px dashed var(--xmas-red);margin-top:24px}
         }
         document.body.appendChild(garland);
     }
+    // js-coverage: on
 
     function changePropertyColors() {
         document.documentElement.style.setProperty('--color-primary', '#1c6030');
                 document.documentElement.style.setProperty('--color-header-bg', '#1c6030');
     }
 
+    // js-coverage: off (only used by the switched-off garland and toggle button, see enable() and init())
     function resetPropertyColors() {
         document.documentElement.style.removeProperty('--color-header-bg');
     }
+    // js-coverage: on
 
     function startSnow() {
         if (reduceMotion) {
@@ -142,6 +146,7 @@ footer{border-top:3px dashed var(--xmas-red);margin-top:24px}
         tick();
     }
 
+    // js-coverage: off (only used by the switched-off garland and toggle button, see enable() and init())
     function stopSnow() {
         cancelAnimationFrame(rafId);
         if (canvas) {
@@ -150,6 +155,7 @@ footer{border-top:3px dashed var(--xmas-red);margin-top:24px}
             canvas = null;
         }
     }
+    // js-coverage: on
 
     function enable() {
         applyCss();
@@ -158,6 +164,7 @@ footer{border-top:3px dashed var(--xmas-red);margin-top:24px}
         changePropertyColors();
     }
 
+    // js-coverage: off (only used by the switched-off garland and toggle button, see enable() and init())
     function disable() {
         removeCss();
         stopSnow();
@@ -198,6 +205,7 @@ footer{border-top:3px dashed var(--xmas-red);margin-top:24px}
         document.body.appendChild(btn);
         sync();
     }
+    // js-coverage: on
 
     function init() {
         if (document.getElementById('xmas-toggle')) {

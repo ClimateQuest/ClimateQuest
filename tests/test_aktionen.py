@@ -114,6 +114,15 @@ def test_forbidden_actions_conflict_both_directions(user, day_type, week_type, m
     assert not services.action_date_invalid(day_type, today, 1, user, exclude_id=Aktion.objects.get().id)
 
 
+@pytest.mark.parametrize("days_before, blocked", [(0, True), (6, True), (7, False)])
+def test_every_day_of_a_later_period_is_blocked(user, day_type, week_type, make_aktion, days_before, blocked):
+    day_type.forbidden_in_same_period.add(week_type)
+    today = TODAY()
+    make_aktion(user, week_type, 1, date=today)  # covers today and the six days before
+    day = today - datetime.timedelta(days=days_before)
+    assert services.action_date_invalid(day_type, day, 1, user) is blocked
+
+
 def test_non_timely_actions_never_conflict(user, action_type, make_aktion):
     make_aktion(user, action_type, 1)
     assert not services.action_date_invalid(action_type, TODAY(), 1, user)

@@ -1,3 +1,4 @@
+import html
 import logging
 import re
 import secrets
@@ -19,7 +20,7 @@ from django.db.models import Count, F, QuerySet, Sum
 from django.db.models.functions import TruncWeek
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.html import escape
+from django.utils.html import escape, strip_tags
 from django.utils.translation import get_language, get_language_bidi, gettext_lazy
 from django.utils.translation import gettext as _
 from webpush import send_user_notification
@@ -401,6 +402,11 @@ ALLOWED_ATTRIBUTES = {"a": ["href", "target", "rel"]}
 def clean_html(html):
     cleaned = bleach.clean(html, tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRIBUTES, strip=True)
     return bleach.linkify(cleaned, callbacks=[bleach.callbacks.nofollow])
+
+
+def has_visible_text(rich_text):
+    """False for empty rich text; an empty editor submits ``<p><br></p>``."""
+    return bool(html.unescape(strip_tags(rich_text)).strip())  # str.strip() also removes no-break spaces
 
 
 def parse_id(raw):

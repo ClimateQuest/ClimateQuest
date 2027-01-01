@@ -487,6 +487,18 @@ def test_community_detail(logged_in, user, other, family, community, action_type
     assert flash(response)[-1] == msg("invalid_time_period")
 
 
+def test_community_detail_bonus_points_only_in_total(logged_in, user, family, community):
+    user.usererweitert.additional_klimapunkte = 8
+    user.usererweitert.save()
+
+    def family_points(response):
+        return response.context["members_with_klimapunkte"][0]["klimapunkte"]
+
+    total = family_points(logged_in.get(url(community, family)))
+    week = family_points(logged_in.post(url(community, family), {"zeitraum": "Sieben Tage"}))
+    assert (total, week) == (4, 0)  # averaged over the two family members
+
+
 def test_community_access_rules(logged_in, user, family, community, make_user):
     unrelated = Family.objects.create(name="Unrelated", password="p", admin_password="a")
     unrelated.members.add(user)

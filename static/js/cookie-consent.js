@@ -169,14 +169,6 @@ function handleCookieBlocks(consentState) {
                     return;
                 }
 
-                const inlineMatch = content.match(/<script nonce="{{ request.csp_script_nonce }}">([\s\S]*?)<\/script>/i);
-                if (inlineMatch) {
-                    const script = document.createElement("script");
-                    script.textContent = inlineMatch[1];
-                    document.body.appendChild(script);
-                    return;
-                }
-
                 console.warn("Unbekanntes Skriptformat:", content);
             } else if (content.startsWith("<link")) {
                 const linkMatch = content.match(/<link\s+[^>]*href=["']([^"']+)["'][^>]*rel=["']stylesheet["'][^>]*>/i);

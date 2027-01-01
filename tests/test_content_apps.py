@@ -678,6 +678,13 @@ def test_post_detail_and_answer(logged_in, user, other, post):
     assert str(answer) == "Antwort von bob auf Frage"
 
 
+@pytest.mark.parametrize("content", ["<p><br></p>", "<p>  </p>", "<p>&nbsp;</p>", "<script></script>", "   "])
+def test_post_detail_rejects_an_answer_without_visible_text(logged_in, post, content):
+    response = logged_in.post(post.get_absolute_url(), {"is_truth": "on", "content": content})
+    assert flash(response)[-1] == msg("missing_required_inputs")
+    assert not ForumAnswer.objects.exists() and not Benachrichtigung.objects.exists()
+
+
 def test_post_detail_anonymous_and_missing(client, post):
     assert client.post(post.get_absolute_url(), {"is_truth": "on", "content": "x"}).status_code == 200
     assert not ForumAnswer.objects.exists()

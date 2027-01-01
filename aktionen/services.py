@@ -82,7 +82,7 @@ def action_is_in_different_action_period(action_type, end_date, user, exclude_id
     )
     for existing in later_actions:
         start = get_period_start(existing["date"], existing["quantity"], existing["aktion__period_days"])
-        if start is not None and end_date > start + timedelta(days=1):
+        if start is not None and end_date > start:  # ``start`` itself is not covered
             return True
     return False
 

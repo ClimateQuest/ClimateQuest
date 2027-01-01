@@ -10,7 +10,6 @@ The languages come from ``settings.LANGUAGES``; a new language appears here with
 
 from __future__ import annotations
 
-import html
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from functools import cached_property
@@ -19,7 +18,7 @@ from django import forms
 from django.urls import reverse
 from django.utils import translation
 from django.utils.functional import Promise, lazy
-from django.utils.html import escape, strip_tags
+from django.utils.html import escape
 from django.utils.safestring import SafeString, mark_safe
 from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
@@ -27,7 +26,7 @@ from modeltranslation.utils import build_localized_fieldname
 
 from core.all_messages import all_messages
 from core.i18n import language_choices, language_codes, translations_of
-from utils.functions import clean_html
+from utils.functions import clean_html, has_visible_text
 
 TEXT = "text"
 RICH_TEXT = "rich_text"
@@ -131,12 +130,9 @@ def _is_rich_text(field: forms.Field) -> bool:
 
 
 def _has_text(value: str | None, field: forms.Field) -> bool:
-    """Rich text counts as empty when it has no visible characters (an empty editor submits ``<p><br></p>``)."""
     if not value:
         return False
-    if _is_rich_text(field):
-        return bool(html.unescape(strip_tags(value)).strip())  # str.strip() also removes no-break spaces
-    return True
+    return has_visible_text(value) if _is_rich_text(field) else True
 
 
 def _error_label(field: forms.Field | None) -> str:

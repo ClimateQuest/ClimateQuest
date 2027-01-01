@@ -751,18 +751,11 @@
     <button id="up-btn" class="emoji">&#x2B06;</button>
 </nav>
 <script nonce="{{ request.csp_script_nonce }}">
-    let timeoutId;
-
     const header = document.getElementById('header');
 
     const mobileHeader = document.getElementById('header').innerHTML;
 
     const renderMobileNavComplete = () => {
-        try {
-            clearTimeout(timeoutId);
-        } catch (error) {
-        }
-
         header.innerHTML = mobileHeader;
         renderMobileNav();
     };

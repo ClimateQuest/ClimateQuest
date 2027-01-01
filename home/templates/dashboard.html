@@ -51,7 +51,9 @@
 
     <script nonce="{{ request.csp_script_nonce }}">
         async function requestPermissionNotification() {
-            if (Notification.permission === 'default' || Notification.permission === 'denied') {
+            // Not every browser has notifications (iOS Safari outside an installed app), and only an undecided
+            // permission can still be asked for.
+            if ('Notification' in window && Notification.permission === 'default') {
                 const div = document.getElementById('request_permission_notification');
                 div.innerHTML = `
                     <button id="reqBtnMsg" class="btn">{% trans "Benachrichtigungen anfordern" %}</button>
