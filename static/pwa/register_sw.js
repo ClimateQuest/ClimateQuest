@@ -9,13 +9,13 @@ const registerSw = async () => {
         // WICHTIG: Auf aktiven SW warten
         const reg = await navigator.serviceWorker.ready;
 
-        initialiseState(reg);
+        await initialiseState(reg);
     } else {
         showNotAllowed("You can't send push notifications ☹️😢");
     }
 };
 
-const initialiseState = (reg) => {
+const initialiseState = async (reg) => {
     if (!reg.showNotification) {
         showNotAllowed('Showing notifications isn\'t supported ☹️😢');
         return
@@ -31,7 +31,7 @@ const initialiseState = (reg) => {
         showNotAllowed("Push isn't allowed in your browser 🤔");
         return
     }
-    subscribe(reg);
+    await subscribe(reg);
 }
 
 const showNotAllowed = (message) => {
@@ -56,7 +56,7 @@ function urlB64ToUint8Array(base64String) {
 const subscribe = async (reg) => {
     const subscription = await reg.pushManager.getSubscription();
     if (subscription) {
-        sendSubData(subscription);
+        await sendSubData(subscription);
         return;
     }
 
@@ -69,7 +69,7 @@ const subscribe = async (reg) => {
     };
 
     const sub = await reg.pushManager.subscribe(options);
-    sendSubData(sub)
+    await sendSubData(sub);
 };
 
 // The server only needs to hear about a push subscription when it is new or the user changed.
@@ -128,4 +128,5 @@ const handleResponse = (res) => {
 
 };
 
-registerSw();
+// Push notifications are optional: a refused registration or permission must not surface as an uncaught error.
+registerSw().catch((error) => console.warn('Push notifications are not available:', error));

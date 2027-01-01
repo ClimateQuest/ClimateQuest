@@ -260,6 +260,15 @@ def test_christmas_waits_for_the_document_and_loads_once(make_site):
     expect(page.locator("#xmas-snow")).to_have_count(0)
 
 
+def test_christmas_starts_at_once_when_loaded_late(make_site):
+    # The base template only includes the script in December, so the other pages do not cover this all year round.
+    site = make_site()
+    site.serve("/late", "<html><body><script>window.gettext = (text) => text;</script></body></html>")
+    page = site.open("/late")
+    page.add_script_tag(url="/static/js/christmas.js")
+    expect(page.locator("#xmas-snow")).to_have_count(1)
+
+
 # ---- confetti.js -----------------------------------------------------------------------------------
 
 

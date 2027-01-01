@@ -65,6 +65,9 @@ def test_story_without_motion(make_site, path):
     page.locator("#hq-dots button").nth(1).dispatch_event("click")
     page.locator("#hq-stage [data-next]").nth(2).dispatch_event("click")
     expect(page.locator("#hq-dots button").nth(3)).to_have_attribute("aria-current", "true")
+    number = page.locator("[data-count]").first
+    number.evaluate("element => element.closest('.hq-panel').scrollIntoView()")
+    expect(number).to_have_attribute("data-done", "1")  # entered, so the count-up was skipped
     assert page.evaluate("[...document.querySelectorAll('.hq-panel')].every((p) => !p.style.getPropertyValue('--p'))")
 
 
@@ -117,6 +120,16 @@ def open_animations(site):
     return page, page.locator(".lottie-anim")
 
 
+def scroll_until_loaded(page, animation, attempts: int = 50):
+    """Scroll again while loading: animations rendering above (their placeholders have no height) move it away."""
+    for _attempt in range(attempts):
+        animation.scroll_into_view_if_needed()
+        if animation.get_attribute("role") == "button":
+            break
+        page.wait_for_timeout(100)
+    expect(animation).to_have_attribute("role", "button")
+
+
 @pytest.mark.parametrize("start_view", ["true", "false"])
 def test_companies_animation_plays_on_request(site, start_view):
     page, animations = open_animations(site)
@@ -141,8 +154,7 @@ def test_companies_animation_plays_on_request(site, start_view):
 def test_companies_animations_load_one_library(site):
     page, animations = open_animations(site)
     for animation in animations.all():
-        animation.scroll_into_view_if_needed()
-        expect(animation).to_have_attribute("role", "button")
+        scroll_until_loaded(page, animation)
     expect(page.locator("script[src*=lottie]")).to_have_count(1)
 
 

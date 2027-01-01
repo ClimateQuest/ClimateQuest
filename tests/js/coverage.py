@@ -1,4 +1,4 @@
-"""Coverage of the project's own JavaScript: the files in ``static/js`` and the scripts inside templates.
+"""Coverage of the project's own JavaScript: the files in ``static/js`` and ``static/pwa`` and the scripts inside templates.
 
 While the browser tests run, ``record`` stores for every executed script which characters never ran (Chromium's
 block coverage). ``python -m tests.js.coverage`` maps that back to the source files and fails below 100 %.
@@ -15,10 +15,12 @@ import shutil
 import sys
 import uuid
 from functools import cache
+from itertools import accumulate
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / ".js-coverage"
+STATIC_DIRS = ("js", "pwa")  # static/<dir> with the project's own scripts; file names must be unique
 THIRD_PARTY = {"qrcode.min.js"}
 SCRIPT_BLOCK = re.compile(r"<script([^>]*)>(.*?)</script>", re.DOTALL)
 TEMPLATE_TAG = re.compile(r"\{\{.*?\}\}|\{%.*?%\}")
@@ -54,11 +56,13 @@ def record(scripts: list[tuple[str | None, str, list[dict]]], templates: list[st
         for line in source.split("\n"):
             indent = len(line) - len(line.lstrip())
             stripped = line.strip()
+            # V8 counts UTF-16 code units: characters outside the basic plane (most emoji) take two.
+            offsets = list(accumulate((2 if char > "\uffff" else 1 for char in line), initial=offset))
             columns = [
-                index for index, char in enumerate(stripped) if not char.isspace() and offset + indent + index in missed
+                index for index, char in enumerate(stripped) if not char.isspace() and offsets[indent + index] in missed
             ]
             lines.append((stripped, columns))
-            offset += len(line) + 1
+            offset = offsets[-1] + 1
         entries.append({"file": name, "lines": lines, "templates": templates})
     (DATA_DIR / f"{uuid.uuid4().hex}.json").write_text(json.dumps(entries), encoding="utf-8")
 
@@ -85,7 +89,7 @@ def _code_lines(source: str, first_line: int) -> list[tuple[int, str]]:
 def source_blocks() -> dict[str, list[tuple[int, str]]]:
     """``{"file" or "template:line": code lines}`` of every script the project wrote."""
     blocks = {}
-    for path in sorted((ROOT / "static" / "js").glob("*.js")):
+    for path in sorted(path for directory in STATIC_DIRS for path in (ROOT / "static" / directory).glob("*.js")):
         if path.name not in THIRD_PARTY:
             blocks[path.name] = _code_lines(path.read_text(encoding="utf-8"), 1)
     for path in sorted(ROOT.glob("**/templates/**/*")):
