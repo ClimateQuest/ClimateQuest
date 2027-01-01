@@ -88,8 +88,14 @@ def test_points_by_user_include_article_likes(user, other):
 
 def test_parse_id():
     assert fn.parse_id("12") == 12
-    for bad in (None, "", "-1", "1.5", "abc", "١٢"):
+    assert fn.parse_id("9" * fn.MAX_ID_DIGITS) == int("9" * fn.MAX_ID_DIGITS)
+    for bad in (None, "", "-1", "1.5", "abc", "١٢", "9" * (fn.MAX_ID_DIGITS + 1), "9" * 5000):
         assert fn.parse_id(bad) is None
+
+
+def test_an_overlong_id_is_not_a_server_error(logged_in):
+    response = logged_in.post("/aktionen/add/", {"action_type_id": "9" * 5000, "is_truth": "on"})
+    assert response.status_code < 500
 
 
 def test_statistics_ignores_actions_without_category(logged_in, user, action_type, make_aktion):

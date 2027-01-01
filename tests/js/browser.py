@@ -16,7 +16,7 @@ from playwright.sync_api import Browser, Error, Page, Request, Route
 from tests.js import coverage
 
 ALL_CONSENT = {"essential": True, "recaptcha": True, "timezone": True}
-STATIC_PREFIX = "/static/js/"
+STATIC_PREFIXES = tuple(f"/static/{directory}/" for directory in coverage.STATIC_DIRS)
 TEMPLATE_PATH = "/__template__/"
 SECURE_ORIGIN = "https://secure.test"
 
@@ -162,9 +162,9 @@ class Site:
             if url is None:
                 continue
             path = urlsplit(url).path
-            if path.startswith("/static/") and not path.startswith(STATIC_PREFIX):
+            if path.startswith("/static/") and not path.startswith(STATIC_PREFIXES):
                 continue  # third-party libraries
-            name = path.removeprefix(STATIC_PREFIX) if path.startswith(STATIC_PREFIX) else None
+            name = path.rsplit("/", 1)[1] if path.startswith(STATIC_PREFIXES) else None
             if name in coverage.THIRD_PARTY:
                 continue
             try:

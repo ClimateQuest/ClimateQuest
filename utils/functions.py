@@ -38,6 +38,7 @@ from personals.models import IOSDevice, Level, UserErweitert
 QUANTITY_DECIMAL_PLACES = 4
 KLIMAPUNKTE_PER_LIKE = 0.1
 WORLDWIDE_RANKING_NAME = "worldwide ranking"
+MAX_ID_DIGITS = 18  # always fits the database's 64-bit ids
 PASSWORD_LENGTH = 12
 PASSWORD_ALPHABET = string.ascii_letters + string.digits + string.punctuation.replace('"', "").replace("'", "")
 APNS_TIMEOUT_SECONDS = 10
@@ -411,7 +412,9 @@ def has_visible_text(rich_text):
 
 def parse_id(raw):
     """Integer id from user input, or None if it is not a plain (non-negative) integer."""
-    return int(raw) if isinstance(raw, str) and raw.isdecimal() and raw.isascii() else None
+    if not isinstance(raw, str) or not (raw.isdecimal() and raw.isascii()) or len(raw) > MAX_ID_DIGITS:
+        return None
+    return int(raw)
 
 
 def ist_email_gueltig(email):
