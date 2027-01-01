@@ -3,6 +3,8 @@
 import pytest
 from playwright.sync_api import expect
 
+from tests.js.browser import wait_until
+
 pytestmark = pytest.mark.django_db(transaction=True)
 
 STRONG = "Abcdefg1!"
@@ -191,7 +193,7 @@ def test_registration_needs_the_recaptcha_cookies(make_site):
 def test_address_fragment_is_removed_after_a_message(member):
     member.flash("Angemeldet")
     page = member.open("/de/personals/settings/#_=_")
-    page.wait_for_function("location.hash === ''")
+    wait_until(page, "location.hash === ''")
 
 
 # ---- settings --------------------------------------------------------------------------------------
@@ -220,4 +222,4 @@ def test_messages_scroll_to_the_top(member):
     page = member.prepare()
     page.add_init_script("window.scrolledTo = []; window.scrollTo = (options) => window.scrolledTo.push(options.top);")
     member.open("/de/personals/settings/#email_h3", page)
-    page.wait_for_function("location.hash === '' && window.scrolledTo.includes(0)")
+    wait_until(page, "location.hash === '' && window.scrolledTo.includes(0)")
